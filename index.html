@@ -172,16 +172,43 @@
       margin-bottom: 4px;
     }
 
+    /* Distance & Fare Box */
     .distance-box {
       background: #f0f7ff;
       border: 1.5px dashed #93c5fd;
-      padding: 12px;
+      padding: 14px 12px;
       border-radius: 10px;
       margin: 14px 0;
       text-align: center;
     }
-    .distance-text { font-size: 18px; font-weight: 800; color: var(--primary); }
-    .distance-note { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .distance-text { font-size: 16px; font-weight: 800; color: var(--primary); }
+    .fare-box-highlight {
+      margin-top: 6px;
+      padding: 8px 12px;
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      display: inline-block;
+    }
+    .fare-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .fare-amount {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f766e;
+      line-height: 1.2;
+    }
+    .fare-subtext {
+      font-size: 11px;
+      color: #475569;
+      margin-top: 2px;
+    }
+    .distance-note { font-size: 11px; color: var(--text-muted); margin-top: 6px; }
     .negotiable-tag {
       display: inline-block;
       margin-top: 6px;
@@ -210,7 +237,7 @@
       transition: 0.2s;
     }
     .submit-btn:hover { background: var(--whatsapp-dark); }
-    .hidden { display: none; }
+    .hidden { display: none !important; }
 
     /* Sections */
     .section { max-width: 1140px; margin: 50px auto; padding: 0 20px; }
@@ -294,7 +321,7 @@
     <div class="nav-container">
       <a href="#" class="logo">True<span>Way</span> Cabs</a>
       <div class="nav-actions">
-        <a href="tel:+919876543210" id="headerCallBtn" class="call-btn">Call Now</a>
+        <a href="tel:+919592910864" id="headerCallBtn" class="call-btn">Call Now</a>
       </div>
     </div>
   </header>
@@ -431,9 +458,16 @@
             </div>
           </div>
 
-          <!-- Distance Box (No Price Shown) -->
+          <!-- Distance & Estimated Fare Box -->
           <div class="distance-box">
-            <div class="distance-text" id="distanceDisplay">Select Pickup & Drop to Check Distance</div>
+            <div class="distance-text" id="distanceDisplay">Select Pickup & Drop to Check Distance & Fare</div>
+            
+            <div class="fare-box-highlight hidden" id="fareBox">
+              <div class="fare-label">Estimated Fare (<span id="fareCabLabel">Sedan</span>)</div>
+              <div class="fare-amount" id="fareDisplay">₹0</div>
+              <div class="fare-subtext" id="fareBreakdown"></div>
+            </div>
+
             <div class="distance-note">Toll, Parking & State Tax Extra as applicable</div>
             <span class="negotiable-tag">Price will be negotiable — Get Quote on WhatsApp</span>
           </div>
@@ -554,6 +588,28 @@
 
     let selectedTripType = "One Way";
 
+    // CAB RATES CONFIGURATION (Yahan se rates apne hisaab se change kar sakte hain)
+    const CAB_RATES = {
+      "Sedan (Dzire / Etios)": {
+        oneWayPerKm: 13,
+        roundTripPerKm: 11,
+        minOneWayFare: 1500,
+        tourStartingFare: 14500
+      },
+      "SUV (Ertiga / Innova)": {
+        oneWayPerKm: 17,
+        roundTripPerKm: 15,
+        minOneWayFare: 2200,
+        tourStartingFare: 19500
+      },
+      "Innova Crysta": {
+        oneWayPerKm: 21,
+        roundTripPerKm: 18,
+        minOneWayFare: 2800,
+        tourStartingFare: 24500
+      }
+    };
+
     const TOUR_ROADMAP_SUMMARY =
       "Dharamshala, McLeodganj & Dalhousie (5–8 Days) — Tibetan monasteries, Bhagsu Waterfall, Triund or cafe-hopping in Dharamshala/McLeodganj, and pine forests around Dalhousie & Khajjiar.";
 
@@ -597,9 +653,225 @@
     const packageField = document.getElementById("packageField");
     const tourPackageSelect = document.getElementById("tourPackage");
     const returnDateField = document.getElementById("returnDateField");
+    const returnDateInput = document.getElementById("returnDate");
     const cabTypeSelect = document.getElementById("cabType");
     const distanceDisplay = document.getElementById("distanceDisplay");
+    const fareBox = document.getElementById("fareBox");
+    const fareCabLabel = document.getElementById("fareCabLabel");
+    const fareDisplay = document.getElementById("fareDisplay");
+    const fareBreakdown = document.getElementById("fareBreakdown");
 
     const today = new Date().toISOString().split("T")[0];
-    document.getElementById("pickupDate").setAttribute("min", today);
-    document.get
+    const pickupDateInput = document.getElementById("pickupDate");
+    pickupDateInput.setAttribute("min", today);
+    returnDateInput.setAttribute("min", today);
+
+    // Get actual pickup/drop text
+    function getLocationValue(selectEl, customEl) {
+      if (selectEl.value === "Other") {
+        return customEl.value.trim();
+      }
+      return selectEl.value.trim();
+    }
+
+    // Find route distance (both directions)
+    function findDistanceKm(p, d) {
+      if (!p || !d) return null;
+      const pLow = p.toLowerCase();
+      const dLow = d.toLowerCase();
+      if (pLow === dLow) return 0;
+
+      const key1 = `${pLow}-${dLow}`;
+      const key2 = `${dLow}-${pLow}`;
+      return routeKm[key1] || routeKm[key2] || null;
+    }
+
+    // Update Distance & Fare Box
+    function updateDistanceAndFare() {
+      const selectedCab = cabTypeSelect.value;
+      const rateInfo = CAB_RATES[selectedCab];
+      fareCabLabel.textContent = selectedCab.split(" (")[0];
+
+      // Tour Package mode
+      if (selectedTripType === "Tour Package") {
+        distanceDisplay.textContent = "5–8 Days Himachal Tour Package";
+        fareBox.classList.remove("hidden");
+        fareDisplay.textContent = `Starting ₹${rateInfo.tourStartingFare.toLocaleString("en-IN")}`;
+        fareBreakdown.textContent = "Includes cab, fuel & driver allowance (5 Days base)";
+        return;
+      }
+
+      const pickup = getLocationValue(pickupSelect, pickupCustom);
+      const drop = getLocationValue(dropSelect, dropCustom);
+
+      if (!pickup || !drop) {
+        distanceDisplay.textContent = "Select Pickup & Drop to Check Distance & Fare";
+        fareBox.classList.add("hidden");
+        return;
+      }
+
+      const oneWayKm = findDistanceKm(pickup, drop);
+
+      if (oneWayKm === 0) {
+        distanceDisplay.textContent = "Pickup & Drop locations are same";
+        fareBox.classList.add("hidden");
+        return;
+      }
+
+      if (!oneWayKm) {
+        distanceDisplay.textContent = `${pickup} → ${drop} (Custom Route)`;
+        fareBox.classList.remove("hidden");
+        const rate = selectedTripType === "Round Trip" ? rateInfo.roundTripPerKm : rateInfo.oneWayPerKm;
+        fareDisplay.textContent = `₹${rate}/km`;
+        fareBreakdown.textContent = `${selectedTripType} rate • Exact fare on WhatsApp`;
+        return;
+      }
+
+      if (selectedTripType === "Round Trip") {
+        const totalKm = oneWayKm * 2;
+        const estimatedFare = Math.round(totalKm * rateInfo.roundTripPerKm);
+        distanceDisplay.textContent = `Approx. ${totalKm} km (Round Trip: ${oneWayKm} km × 2)`;
+        fareBox.classList.remove("hidden");
+        fareDisplay.textContent = `₹${estimatedFare.toLocaleString("en-IN")}`;
+        fareBreakdown.textContent = `@ ₹${rateInfo.roundTripPerKm}/km (${totalKm} km total)`;
+      } else {
+        const rawFare = oneWayKm * rateInfo.oneWayPerKm;
+        const estimatedFare = Math.max(rateInfo.minOneWayFare, Math.round(rawFare));
+        distanceDisplay.textContent = `Approx. ${oneWayKm} km (One Way)`;
+        fareBox.classList.remove("hidden");
+        fareDisplay.textContent = `₹${estimatedFare.toLocaleString("en-IN")}`;
+        fareBreakdown.textContent = `@ ₹${rateInfo.oneWayPerKm}/km (${oneWayKm} km)`;
+      }
+    }
+
+    // Tab switching
+    tabButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedTripType = btn.dataset.type;
+
+        if (selectedTripType === "One Way") {
+          dropField.classList.remove("hidden");
+          dropSelect.setAttribute("required", "required");
+          packageField.classList.add("hidden");
+          returnDateField.classList.add("hidden");
+          returnDateInput.removeAttribute("required");
+        } else if (selectedTripType === "Round Trip") {
+          dropField.classList.remove("hidden");
+          dropSelect.setAttribute("required", "required");
+          packageField.classList.add("hidden");
+          returnDateField.classList.remove("hidden");
+          returnDateInput.setAttribute("required", "required");
+        } else if (selectedTripType === "Tour Package") {
+          dropField.classList.add("hidden");
+          dropSelect.removeAttribute("required");
+          packageField.classList.remove("hidden");
+          returnDateField.classList.add("hidden");
+          returnDateInput.removeAttribute("required");
+        }
+
+        updateDistanceAndFare();
+      });
+    });
+
+    // Show/hide custom input when "Other" is selected
+    pickupSelect.addEventListener("change", () => {
+      if (pickupSelect.value === "Other") {
+        pickupCustom.classList.remove("hidden");
+        pickupCustom.setAttribute("required", "required");
+      } else {
+        pickupCustom.classList.add("hidden");
+        pickupCustom.removeAttribute("required");
+      }
+      updateDistanceAndFare();
+    });
+
+    dropSelect.addEventListener("change", () => {
+      if (dropSelect.value === "Other") {
+        dropCustom.classList.remove("hidden");
+        dropCustom.setAttribute("required", "required");
+      } else {
+        dropCustom.classList.add("hidden");
+        dropCustom.removeAttribute("required");
+      }
+      updateDistanceAndFare();
+    });
+
+    pickupCustom.addEventListener("input", updateDistanceAndFare);
+    dropCustom.addEventListener("input", updateDistanceAndFare);
+    cabTypeSelect.addEventListener("change", updateDistanceAndFare);
+
+    pickupDateInput.addEventListener("change", () => {
+      returnDateInput.setAttribute("min", pickupDateInput.value || today);
+    });
+
+    // Quick Chips handler
+    document.querySelectorAll(".chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        const target = chip.dataset.target;
+        const val = chip.dataset.val;
+        if (target === "pickup") {
+          pickupSelect.value = val;
+          pickupCustom.classList.add("hidden");
+          pickupCustom.removeAttribute("required");
+        } else {
+          dropSelect.value = val;
+          dropCustom.classList.add("hidden");
+          dropCustom.removeAttribute("required");
+        }
+        updateDistanceAndFare();
+      });
+    });
+
+    // Popular Route Cards auto-fill
+    function quickRoute(pickup, drop) {
+      tabButtons[0].click(); // Switch to One Way
+      pickupSelect.value = pickup;
+      dropSelect.value = drop;
+      pickupCustom.classList.add("hidden");
+      dropCustom.classList.add("hidden");
+      updateDistanceAndFare();
+      document.getElementById("book-now").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // WhatsApp Form Submission
+    document.getElementById("bookingForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const pickup = getLocationValue(pickupSelect, pickupCustom);
+      const drop = getLocationValue(dropSelect, dropCustom);
+      const cab = cabTypeSelect.value;
+      const pickupDate = pickupDateInput.value;
+      const returnDate = returnDateInput.value;
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const distanceText = distanceDisplay.textContent;
+      const fareText = fareBox.classList.contains("hidden") ? "Ask on WhatsApp" : fareDisplay.textContent;
+
+      let msg = `*New Cab Booking Inquiry - TrueWay Cabs*\n\n`;
+      msg += `*Trip Type:* ${selectedTripType}\n`;
+      msg += `*Pickup:* ${pickup}\n`;
+
+      if (selectedTripType === "Tour Package") {
+        msg += `*Package:* ${tourPackageSelect.value}\n`;
+      } else {
+        msg += `*Drop:* ${drop}\n`;
+      }
+
+      msg += `*Cab Type:* ${cab}\n`;
+      msg += `*Pickup Date:* ${pickupDate}\n`;
+      if (selectedTripType === "Round Trip" && returnDate) {
+        msg += `*Return Date:* ${returnDate}\n`;
+      }
+      msg += `*Distance:* ${distanceText}\n`;
+      msg += `*Estimated Fare:* ${fareText} (+ Toll, Parking & State Tax)\n\n`;
+      msg += `*Customer Name:* ${name}\n`;
+      msg += `*Mobile:* ${phone}`;
+
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(whatsappUrl, "_blank");
+    });
+  </script>
+</body>
+</html>
