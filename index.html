@@ -79,4 +79,1056 @@
       font-weight: 600;
     }
 
-    /* Hero
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(15, 41, 66, 0.82), rgba(15, 41, 66, 0.88)),
+                  url('https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      color: #fff;
+      padding: 50px 20px 70px;
+    }
+    .hero-grid {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .hero h1 { font-size: 36px; line-height: 1.2; margin-bottom: 16px; font-weight: 800; }
+    .hero p { color: #cbd5e1; font-size: 16px; margin-bottom: 24px; }
+    .hero-features { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 14px; font-weight: 500; }
+    .hero-features div { display: flex; align-items: center; gap: 8px; }
+
+    /* Booking Card */
+    .booking-card {
+      background: #fff;
+      color: var(--text-dark);
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+    }
+    .tabs {
+      display: flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 10px 6px;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { margin-bottom: 14px; }
+    label { display: block; margin-bottom: 5px; font-size: 12px; font-weight: 700; color: #334155; text-transform: uppercase; letter-spacing: 0.4px; }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text-dark);
+    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .chip {
+      padding: 4px 9px;
+      font-size: 11px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--primary);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .chip:hover, .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Tour Roadmap Box */
+    .roadmap-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: #334155;
+    }
+    .roadmap-box h4 {
+      color: var(--primary);
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .roadmap-list {
+      padding-left: 16px;
+      margin-top: 4px;
+    }
+    .roadmap-list li {
+      margin-bottom: 4px;
+    }
+
+    /* Distance & Fare Box */
+    .distance-box {
+      background: #f0f7ff;
+      border: 1.5px dashed #93c5fd;
+      padding: 14px 12px;
+      border-radius: 10px;
+      margin: 14px 0;
+      text-align: center;
+    }
+    .distance-text { font-size: 16px; font-weight: 800; color: var(--primary); }
+    .fare-box-highlight {
+      margin-top: 8px;
+      padding: 8px 14px;
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      display: inline-block;
+    }
+    .fare-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .fare-amount {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f766e;
+      line-height: 1.2;
+    }
+    .fare-subtext {
+      font-size: 11px;
+      color: #475569;
+      margin-top: 2px;
+    }
+    .distance-note { font-size: 11px; color: var(--text-muted); margin-top: 6px; }
+    .distance-note a { color: #0284c7; font-weight: 700; text-decoration: underline; }
+    .negotiable-tag {
+      display: inline-block;
+      margin-top: 6px;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 13px;
+      background: var(--whatsapp);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.2s;
+    }
+    .submit-btn:hover { background: var(--whatsapp-dark); }
+    .hidden { display: none !important; }
+
+    /* Sections */
+    .section { max-width: 1140px; margin: 50px auto; padding: 0 20px; }
+    .section-title { text-align: center; margin-bottom: 32px; }
+    .section-title h2 { font-size: 28px; color: var(--primary); font-weight: 800; }
+    .section-title p { color: var(--text-muted); font-size: 15px; }
+
+    /* Popular Routes */
+    .routes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+    .route-card {
+      background: #fff;
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .route-card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.06); border-color: var(--primary); }
+    .route-card h3 { font-size: 16px; color: var(--primary); margin-bottom: 6px; }
+    .route-card p { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; }
+    .route-link { font-size: 13px; font-weight: 700; color: #0284c7; }
+
+    /* Fleet Cards */
+    .fleet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .fleet-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .fleet-tag {
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .fleet-card h3 { margin: 12px 0 4px; color: var(--primary); font-size: 19px; }
+    .fleet-card .models { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; }
+    .fleet-specs {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Trust Strip */
+    .trust-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+    .trust-item { background: #fff; padding: 20px; border-radius: 12px; border: 1px solid var(--border); }
+    .trust-item h4 { color: var(--primary); margin-bottom: 6px; font-size: 16px; }
+    .trust-item p { font-size: 13px; color: var(--text-muted); }
+
+    /* Customer Reviews */
+    .rating-pill {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .review-card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .review-stars { color: #f59e0b; font-size: 15px; margin-bottom: 8px; letter-spacing: 1px; }
+    .review-text { font-size: 13.5px; color: #334155; margin-bottom: 12px; font-style: italic; }
+    .review-author { font-size: 13px; font-weight: 700; color: var(--primary); }
+    .review-route { font-size: 11.5px; color: var(--text-muted); }
+
+    /* Terms & Conditions Accordion */
+    .tnc-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .tnc-header {
+      width: 100%;
+      background: #fff;
+      border: none;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      text-align: left;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .tnc-header:hover { background: #f8fafc; }
+    .tnc-toggle-icon {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+      transition: transform 0.2s;
+    }
+    .tnc-content {
+      padding: 0 22px 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: #475569;
+    }
+    .tnc-list {
+      padding-left: 18px;
+      margin-top: 14px;
+    }
+    .tnc-list li {
+      margin-bottom: 8px;
+    }
+    .tnc-list strong {
+      color: var(--text-dark);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 36px 20px 44px;
+      margin-top: 60px;
+      font-size: 14px;
+    }
+    footer strong { color: #fff; }
+    .footer-contact {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 14px 0;
+    }
+    .footer-contact a {
+      color: #fcd34d;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .footer-contact a:hover { text-decoration: underline; }
+
+    /* Floating Action Buttons */
+    .floating-bar {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      right: 18px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 999;
+    }
+    .float-btn {
+      pointer-events: auto;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.2s;
+    }
+    .float-btn:hover { transform: translateY(-2px); }
+    .float-call { background: var(--primary); }
+    .float-wa { background: var(--whatsapp); }
+
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 28px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">True<span>Way</span> Cabs</a>
+      <div class="nav-actions">
+        <a href="tel:+919592910864" id="headerCallBtn" class="call-btn">Call Now</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero + Booking Form -->
+  <section class="hero" id="book-now">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-badge">HIMACHAL & OUTSTATION SPECIALIST</span>
+        <h1>Safe, Reliable & Comfortable Cabs Across Himachal</h1>
+        <p>Direct airport pickups from Delhi & Chandigarh Airport, one-way drops, round trips, and customized Himachal tour packages with experienced hill drivers.</p>
+        <div class="hero-features">
+          <div>✔ Experienced Hill Drivers</div>
+          <div>✔ On-Time Airport Transfers</div>
+          <div>✔ Clean & Well-Maintained Cabs</div>
+          <div>✔ Negotiable & Transparent Rates</div>
+        </div>
+      </div>
+
+      <!-- Booking Widget -->
+      <div class="booking-card">
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-type="One Way">One Way</button>
+          <button type="button" class="tab-btn" data-type="Round Trip">Round Trip</button>
+          <button type="button" class="tab-btn" data-type="Tour Package">Tour Package</button>
+        </div>
+
+        <form id="bookingForm">
+          <!-- Pickup -->
+          <div class="field">
+            <label for="pickupSelect">Pickup Location</label>
+            <select id="pickupSelect" required>
+              <option value="">-- Select Pickup Location --</option>
+              <option value="Shimla">Shimla</option>
+              <option value="Manali">Manali</option>
+              <option value="Kangra">Kangra</option>
+              <option value="Dharamshala / McLeod Ganj">Dharamshala / McLeod Ganj</option>
+              <option value="Pathankot">Pathankot</option>
+              <option value="Kullu">Kullu</option>
+              <option value="Dalhousie">Dalhousie</option>
+              <option value="Chandigarh Airport">Chandigarh Airport</option>
+              <option value="Delhi Airport">Delhi Airport</option>
+              <option value="Chandigarh">Chandigarh</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Other">Other (Type Manually)</option>
+            </select>
+            <div class="chips">
+              <button type="button" class="chip" data-target="pickup" data-val="Shimla">Shimla</button>
+              <button type="button" class="chip" data-target="pickup" data-val="Manali">Manali</button>
+              <button type="button" class="chip" data-target="pickup" data-val="Kangra">Kangra</button>
+              <button type="button" class="chip" data-target="pickup" data-val="Pathankot">Pathankot</button>
+              <button type="button" class="chip" data-target="pickup" data-val="Chandigarh Airport">Chandigarh Airport</button>
+              <button type="button" class="chip" data-target="pickup" data-val="Delhi Airport">Delhi Airport</button>
+            </div>
+            <input type="text" id="pickupCustom" class="hidden" style="margin-top:8px;" placeholder="Type pickup location manually" />
+          </div>
+
+          <!-- Drop -->
+          <div class="field" id="dropField">
+            <label for="dropSelect">Drop Location</label>
+            <select id="dropSelect" required>
+              <option value="">-- Select Drop Location --</option>
+              <option value="Chandigarh Airport">Chandigarh Airport</option>
+              <option value="Delhi Airport">Delhi Airport</option>
+              <option value="Shimla">Shimla</option>
+              <option value="Manali">Manali</option>
+              <option value="Kangra">Kangra</option>
+              <option value="Dharamshala / McLeod Ganj">Dharamshala / McLeod Ganj</option>
+              <option value="Pathankot">Pathankot</option>
+              <option value="Kullu">Kullu</option>
+              <option value="Dalhousie">Dalhousie</option>
+              <option value="Chandigarh">Chandigarh</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Other">Other (Type Manually)</option>
+            </select>
+            <div class="chips">
+              <button type="button" class="chip" data-target="drop" data-val="Chandigarh Airport">Chandigarh Airport</button>
+              <button type="button" class="chip" data-target="drop" data-val="Delhi Airport">Delhi Airport</button>
+              <button type="button" class="chip" data-target="drop" data-val="Kangra">Kangra</button>
+              <button type="button" class="chip" data-target="drop" data-val="Pathankot">Pathankot</button>
+              <button type="button" class="chip" data-target="drop" data-val="Shimla">Shimla</button>
+              <button type="button" class="chip" data-target="drop" data-val="Manali">Manali</button>
+            </div>
+            <input type="text" id="dropCustom" class="hidden" style="margin-top:8px;" placeholder="Type drop location manually" />
+          </div>
+
+          <!-- Only Himachal Tour Package + Roadmap -->
+          <div class="field hidden" id="packageField">
+            <label for="tourPackage">Tour Package</label>
+            <select id="tourPackage">
+              <option value="Himachal Tour — Dharamshala, McLeodganj & Dalhousie (5–8 Days)">Himachal Tour — Dharamshala, McLeodganj & Dalhousie (5–8 Days)</option>
+            </select>
+
+            <div class="roadmap-box" id="tourRoadmap">
+              <h4>Tour Roadmap: Dharamshala, McLeodganj & Dalhousie (5–8 Days)</h4>
+              <p>Customizable 5 to 8 days itinerary focused on mountain monasteries, nature trails, and scenic hill stations:</p>
+              <ul class="roadmap-list">
+                <li><strong>Dharamshala & McLeodganj:</strong> Tibetan monasteries, Bhagsu Waterfall, Triund trek or relaxed cafe-hopping.</li>
+                <li><strong>Dalhousie & Khajjiar:</strong> Peaceful pine forests, colonial walks, and green meadows around Khajjiar.</li>
+                <li><strong>Flexible Days (5–8 Days):</strong> Pace can be adjusted for rest, sightseeing, or airport/station drop.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="cabType">Select Cab</label>
+              <select id="cabType">
+                <option value="Sedan (Dzire / Etios)">Sedan (Dzire / Etios)</option>
+                <option value="SUV (Ertiga / Innova)">SUV (Ertiga / Innova)</option>
+                <option value="Innova Crysta">Innova Crysta</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="pickupDate">Pickup Date</label>
+              <input type="date" id="pickupDate" required />
+            </div>
+          </div>
+
+          <div class="field hidden" id="returnDateField">
+            <label for="returnDate">Return Date</label>
+            <input type="date" id="returnDate" />
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="customerName">Your Name</label>
+              <input type="text" id="customerName" placeholder="Full Name" required />
+            </div>
+            <div class="field">
+              <label for="customerPhone">Mobile Number</label>
+              <input type="tel" id="customerPhone" placeholder="10-digit number" required />
+            </div>
+          </div>
+
+          <!-- Distance & Estimated Fare Box -->
+          <div class="distance-box">
+            <div class="distance-text" id="distanceDisplay">Select Pickup & Drop to Check Distance & Fare</div>
+            
+            <div class="fare-box-highlight hidden" id="fareBox">
+              <div class="fare-label">Estimated Fare (<span id="fareCabLabel">Sedan</span>)</div>
+              <div class="fare-amount" id="fareDisplay">₹0</div>
+              <div class="fare-subtext" id="fareBreakdown"></div>
+            </div>
+
+            <div class="distance-note">Toll, Parking & State Tax Extra • <a href="#terms" onclick="openTnc()">T&C Apply</a></div>
+            <span class="negotiable-tag">Price will be negotiable — Get Quote on WhatsApp</span>
+          </div>
+
+          <button type="submit" class="submit-btn">Get Best Quote on WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Routes -->
+  <section class="section">
+    <div class="section-title">
+      <h2>Popular Airport & Himachal Routes</h2>
+      <p>Click any route below to select and request a quote on WhatsApp</p>
+    </div>
+    <div class="routes-grid">
+      <div class="route-card" onclick="quickRoute('Chandigarh Airport', 'Shimla')">
+        <h3>Chandigarh Airport → Shimla</h3>
+        <p>Approx. 115 km • 3.5 to 4 hrs scenic drive</p>
+        <span class="route-link">Select Route →</span>
+      </div>
+      <div class="route-card" onclick="quickRoute('Chandigarh Airport', 'Kangra')">
+        <h3>Chandigarh Airport → Kangra</h3>
+        <p>Approx. 235 km • Comfortable hill highway ride</p>
+        <span class="route-link">Select Route →</span>
+      </div>
+      <div class="route-card" onclick="quickRoute('Pathankot', 'Kangra')">
+        <h3>Pathankot → Kangra</h3>
+        <p>Approx. 90 km • Fast & convenient connection</p>
+        <span class="route-link">Select Route →</span>
+      </div>
+      <div class="route-card" onclick="quickRoute('Delhi Airport', 'Manali')">
+        <h3>Delhi Airport → Manali</h3>
+        <p>Approx. 545 km • Direct terminal pickup</p>
+        <span class="route-link">Select Route →</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Fleet -->
+  <section class="section">
+    <div class="section-title">
+      <h2>Our Well-Maintained Fleet</h2>
+      <p>Choose the right vehicle for solo, family, or group travel</p>
+    </div>
+    <div class="fleet-grid">
+      <div class="fleet-card">
+        <span class="fleet-tag">BUDGET & COMFORT</span>
+        <h3>Sedan</h3>
+        <p class="models">Swift Dzire / Toyota Etios</p>
+        <div class="fleet-specs">
+          <span>4 Passengers</span>
+          <span>•</span>
+          <span>2 Bags</span>
+          <span>•</span>
+          <span>AC</span>
+        </div>
+      </div>
+      <div class="fleet-card">
+        <span class="fleet-tag">FAMILY FAVORITE</span>
+        <h3>SUV</h3>
+        <p class="models">Maruti Ertiga / Toyota Innova</p>
+        <div class="fleet-specs">
+          <span>6-7 Passengers</span>
+          <span>•</span>
+          <span>4 Bags</span>
+          <span>•</span>
+          <span>AC + Carrier</span>
+        </div>
+      </div>
+      <div class="fleet-card">
+        <span class="fleet-tag">PREMIUM HILL RIDE</span>
+        <h3>Innova Crysta</h3>
+        <p class="models">Toyota Innova Crysta</p>
+        <div class="fleet-specs">
+          <span>6-7 Passengers</span>
+          <span>•</span>
+          <span>5 Bags</span>
+          <span>•</span>
+          <span>Luxury Comfort</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose TrueWay -->
+  <section class="section">
+    <div class="section-title">
+      <h2>Why Travel With TrueWay?</h2>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-item">
+        <h4>Local Himachal Expertise</h4>
+        <p>Our drivers are born and trained on mountain roads, ensuring safe driving in all weather conditions.</p>
+      </div>
+      <div class="trust-item">
+        <h4>24/7 Airport Punctuality</h4>
+        <p>We track your flight timings at Delhi & Chandigarh Airports so your cab is ready when you land.</p>
+      </div>
+      <div class="trust-item">
+        <h4>Flexible & Negotiable Quotes</h4>
+        <p>Tell us your trip plan on WhatsApp and get the best customized quote for one-way, round trips, or Himachal tours.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Reviews -->
+  <section class="section">
+    <div class="section-title">
+      <span class="rating-pill">★ 4.9 / 5 Rated by 250+ Happy Travelers</span>
+      <h2>What Our Passengers Say</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Booked an Innova Crysta from Chandigarh Airport to Dharamshala & Dalhousie. Driver was punctual, polite, and very experienced on steep mountain turns."</p>
+        <div class="review-author">Rohit Sharma</div>
+        <div class="review-route">Chandigarh Airport → Dharamshala Tour</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Smooth one-way drop from Delhi Airport to Manali. Clean Dzire cab, zero hidden charges, and quick confirmation on WhatsApp."</p>
+        <div class="review-author">Neha Verma</div>
+        <div class="review-route">Delhi Airport → Manali (One Way)</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Best taxi service in Kangra & Pathankot belt. Fair negotiable pricing and the cab reached 15 minutes before our pickup time."</p>
+        <div class="review-author">Amitabh Thakur</div>
+        <div class="review-route">Pathankot → Kangra</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Terms & Conditions -->
+  <section class="section" id="terms">
+    <div class="tnc-box">
+      <button type="button" class="tnc-header" id="tncToggleBtn">
+        <span>Terms & Conditions (Important Travel Guidelines)</span>
+        <span class="tnc-toggle-icon" id="tncIcon">+</span>
+      </button>
+      <div class="tnc-content hidden" id="tncContent">
+        <ul class="tnc-list">
+          <li><strong>Toll, Parking & State Taxes:</strong> All Toll Plaza charges, Parking fees, and State Entry Taxes (Himachal/Punjab/Haryana/Delhi) are extra and payable on an actual receipt basis.</li>
+          <li><strong>Hill Driving & AC Policy:</strong> Air Conditioning (AC) will remain switched off in hilly/steep areas to prevent engine overheating and ensure safe hill climbing.</li>
+          <li><strong>Night Driving Safety:</strong> For passenger safety, driving on hilly roads between 9:00 PM and 6:00 AM is generally avoided unless pre-approved for airport transfers.</li>
+          <li><strong>One-Way vs Round Trip:</strong> One-Way fare covers point-to-point pickup and drop only. Round Trips & Tour Packages carry a minimum daily running limit of 250 km/day.</li>
+          <li><strong>Waiting Time:</strong> Up to 45 minutes of complimentary waiting is provided at Airports (post flight landing) and 30 minutes at local pickups. Additional waiting will be chargeable.</li>
+          <li><strong>Booking & Cancellation:</strong> A small token advance confirms the cab. Cancellations made 24 hours before pickup receive a full refund/adjustment; last-minute cancellations may forfeit the token amount.</li>
+          <li><strong>Weather & Route Changes:</strong> In case of landslides, snowfall, or roadblocks, alternate routes will be taken and any extra kilometers covered will be charged on an actual per-km basis.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>TrueWay Cabs</strong> — Trusted Himachal Pradesh & Outstation Taxi Service</p>
+    <div class="footer-contact">
+      <a href="tel:+919592910864" id="footerCallLink">📞 +91 95929 10864</a>
+      <a href="https://wa.me/919592910864" id="footerWaLink" target="_blank">💬 Chat on WhatsApp</a>
+    </div>
+    <p style="font-size:12.5px; color:#94a3b8;">Operating Hubs: Chandigarh Airport • Delhi Airport • Kangra • Dharamshala • Pathankot • Shimla • Manali</p>
+    <p style="margin-top:8px; font-size:11.5px; color:#64748b;">© 2026 TrueWay Cabs. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Floating Call & WhatsApp Buttons -->
+  <div class="floating-bar">
+    <a href="tel:+919592910864" id="floatCallBtn" class="float-btn float-call">📞 Call Now</a>
+    <a href="https://wa.me/919592910864?text=Hi%20TrueWay%20Cabs%2C%20I%20want%20to%20enquire%20about%20a%20cab%20booking." id="floatWaBtn" target="_blank" class="float-btn float-wa">💬 WhatsApp</a>
+  </div>
+
+  <script>
+    // APNA WHATSAPP & CALL NUMBER YAHAN DALEIN (91 + 10-digit number)
+    const WHATSAPP_NUMBER = "919592910864";
+
+    // Auto-update all phone & WhatsApp links on page
+    document.getElementById("headerCallBtn").href = "tel:+" + WHATSAPP_NUMBER;
+    document.getElementById("footerCallLink").href = "tel:+" + WHATSAPP_NUMBER;
+    document.getElementById("floatCallBtn").href = "tel:+" + WHATSAPP_NUMBER;
+    document.getElementById("footerWaLink").href = "https://wa.me/" + WHATSAPP_NUMBER;
+    document.getElementById("floatWaBtn").href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent("Hi TrueWay Cabs, I want to enquire about a cab booking.");
+
+    let selectedTripType = "One Way";
+
+    const CAB_RATES = {
+      "Sedan (Dzire / Etios)": {
+        oneWayPerKm: 13,
+        roundTripPerKm: 11,
+        minOneWayFare: 1500,
+        tourBaseByOrigin: {
+          delhi: { fare: 18500, km: 1200 },
+          chandigarh: { fare: 14500, km: 750 },
+          local: { fare: 12500, km: 550 }
+        }
+      },
+      "SUV (Ertiga / Innova)": {
+        oneWayPerKm: 17,
+        roundTripPerKm: 15,
+        minOneWayFare: 2200,
+        tourBaseByOrigin: {
+          delhi: { fare: 24500, km: 1200 },
+          chandigarh: { fare: 19500, km: 750 },
+          local: { fare: 16500, km: 550 }
+        }
+      },
+      "Innova Crysta": {
+        oneWayPerKm: 21,
+        roundTripPerKm: 18,
+        minOneWayFare: 2800,
+        tourBaseByOrigin: {
+          delhi: { fare: 29500, km: 1200 },
+          chandigarh: { fare: 24500, km: 750 },
+          local: { fare: 20500, km: 550 }
+        }
+      }
+    };
+
+    const routeKm = {
+      "shimla-chandigarh airport": 115,
+      "shimla-chandigarh": 115,
+      "shimla-delhi airport": 365,
+      "shimla-delhi": 350,
+      "manali-chandigarh airport": 300,
+      "manali-chandigarh": 310,
+      "manali-delhi airport": 545,
+      "manali-delhi": 530,
+      "kangra-chandigarh airport": 235,
+      "kangra-chandigarh": 240,
+      "kangra-delhi airport": 485,
+      "kangra-delhi": 470,
+      "kangra-pathankot": 90,
+      "pathankot-chandigarh airport": 265,
+      "pathankot-chandigarh": 270,
+      "pathankot-delhi airport": 515,
+      "pathankot-delhi": 500,
+      "dharamshala / mcleod ganj-chandigarh airport": 245,
+      "dharamshala / mcleod ganj-chandigarh": 250,
+      "dharamshala / mcleod ganj-delhi airport": 495,
+      "dharamshala / mcleod ganj-delhi": 480,
+      "dalhousie-chandigarh airport": 310,
+      "dalhousie-delhi airport": 560,
+      "kullu-chandigarh airport": 260,
+      "kullu-delhi airport": 505,
+      "shimla-manali": 250,
+      "shimla-dharamshala / mcleod ganj": 260,
+      "shimla-kangra": 255
+    };
+
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const pickupSelect = document.getElementById("pickupSelect");
+    const pickupCustom = document.getElementById("pickupCustom");
+    const dropSelect = document.getElementById("dropSelect");
+    const dropCustom = document.getElementById("dropCustom");
+    const dropField = document.getElementById("dropField");
+    const packageField = document.getElementById("packageField");
+    const tourPackageSelect = document.getElementById("tourPackage");
+    const returnDateField = document.getElementById("returnDateField");
+    const returnDateInput = document.getElementById("returnDate");
+    const cabTypeSelect = document.getElementById("cabType");
+    const distanceDisplay = document.getElementById("distanceDisplay");
+    const fareBox = document.getElementById("fareBox");
+    const fareCabLabel = document.getElementById("fareCabLabel");
+    const fareDisplay = document.getElementById("fareDisplay");
+    const fareBreakdown = document.getElementById("fareBreakdown");
+
+    const today = new Date().toISOString().split("T")[0];
+    const pickupDateInput = document.getElementById("pickupDate");
+    pickupDateInput.setAttribute("min", today);
+    returnDateInput.setAttribute("min", today);
+
+    function getLocationValue(selectEl, customEl) {
+      if (selectEl.value === "Other") {
+        return customEl.value.trim();
+      }
+      return selectEl.value.trim();
+    }
+
+    function findDistanceKm(p, d) {
+      if (!p || !d) return null;
+      const pLow = p.toLowerCase();
+      const dLow = d.toLowerCase();
+      if (pLow === dLow) return 0;
+      const key1 = pLow + "-" + dLow;
+      const key2 = dLow + "-" + pLow;
+      return routeKm[key1] || routeKm[key2] || null;
+    }
+
+    function getRoundTripDays() {
+      if (!pickupDateInput.value || !returnDateInput.value) return 1;
+      const start = new Date(pickupDateInput.value);
+      const end = new Date(returnDateInput.value);
+      const diffMs = end - start;
+      if (diffMs < 0) return 1;
+      const days = Math.floor(diffMs / (1000 * 60 * 60 * 24)) + 1;
+      return Math.max(1, days);
+    }
+
+    function updateDistanceAndFare() {
+      const selectedCab = cabTypeSelect.value;
+      const rateInfo = CAB_RATES[selectedCab];
+      fareCabLabel.textContent = selectedCab.split(" (")[0];
+
+      const pickup = getLocationValue(pickupSelect, pickupCustom);
+      const drop = getLocationValue(dropSelect, dropCustom);
+
+      if (selectedTripType === "Tour Package") {
+        if (!pickup) {
+          distanceDisplay.textContent = "Select Pickup Location for Tour Fare";
+          fareBox.classList.add("hidden");
+          return;
+        }
+
+        const pLow = pickup.toLowerCase();
+        let originKey = "local";
+        if (pLow.indexOf("delhi") !== -1) {
+          originKey = "delhi";
+        } else if (pLow.indexOf("chandigarh") !== -1) {
+          originKey = "chandigarh";
+        }
+
+        const tourPlan = rateInfo.tourBaseByOrigin[originKey];
+        distanceDisplay.textContent = "5-8 Days Tour from " + pickup + " (~" + tourPlan.km + " km)";
+        fareBox.classList.remove("hidden");
+        fareDisplay.textContent = "Starting ₹" + tourPlan.fare.toLocaleString("en-IN");
+        fareBreakdown.textContent = "Ex-" + pickup + " • Includes cab, fuel & driver allowance";
+        return;
+      }
+
+      if (!pickup || !drop) {
+        distanceDisplay.textContent = "Select Pickup & Drop to Check Distance & Fare";
+        fareBox.classList.add("hidden");
+        return;
+      }
+
+      const oneWayKm = findDistanceKm(pickup, drop);
+
+      if (oneWayKm === 0) {
+        distanceDisplay.textContent = "Pickup & Drop locations are same";
+        fareBox.classList.add("hidden");
+        return;
+      }
+
+      if (!oneWayKm) {
+        distanceDisplay.textContent = pickup + " → " + drop + " (Custom Route)";
+        fareBox.classList.remove("hidden");
+        const rate = selectedTripType === "Round Trip" ? rateInfo.roundTripPerKm : rateInfo.oneWayPerKm;
+        fareDisplay.textContent = "₹" + rate + "/km";
+        fareBreakdown.textContent = selectedTripType + " rate • Exact fare on WhatsApp";
+        return;
+      }
+
+      if (selectedTripType === "Round Trip") {
+        const routeRoundKm = oneWayKm * 2;
+        const tripDays = getRoundTripDays();
+        const minAllowedKm = tripDays * 250;
+        const billableKm = Math.max(routeRoundKm, minAllowedKm);
+        const estimatedFare = Math.round(billableKm * rateInfo.roundTripPerKm);
+
+        if (tripDays > 1 && minAllowedKm > routeRoundKm) {
+          distanceDisplay.textContent = billableKm + " km billed (" + tripDays + " Days × 250 km/day min)";
+        } else {
+          distanceDisplay.textContent = "Approx. " + routeRoundKm + " km (Round Trip: " + oneWayKm + " km × 2)";
+        }
+
+        fareBox.classList.remove("hidden");
+        fareDisplay.textContent = "₹" + estimatedFare.toLocaleString("en-IN");
+        fareBreakdown.textContent = "@ ₹" + rateInfo.roundTripPerKm + "/km (" + billableKm + " km total)";
+      } else {
+        const rawFare = oneWayKm * rateInfo.oneWayPerKm;
+        const estimatedFare = Math.max(rateInfo.minOneWayFare, Math.round(rawFare));
+        distanceDisplay.textContent = "Approx. " + oneWayKm + " km (One Way)";
+        fareBox.classList.remove("hidden");
+        fareDisplay.textContent = "₹" + estimatedFare.toLocaleString("en-IN");
+        fareBreakdown.textContent = "@ ₹" + rateInfo.oneWayPerKm + "/km (" + oneWayKm + " km)";
+      }
+    }
+
+    tabButtons.forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        tabButtons.forEach(function(b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        selectedTripType = btn.getAttribute("data-type");
+
+        if (selectedTripType === "One Way") {
+          dropField.classList.remove("hidden");
+          dropSelect.setAttribute("required", "required");
+          packageField.classList.add("hidden");
+          returnDateField.classList.add("hidden");
+          returnDateInput.removeAttribute("required");
+        } else if (selectedTripType === "Round Trip") {
+          dropField.classList.remove("hidden");
+          dropSelect.setAttribute("required", "required");
+          packageField.classList.add("hidden");
+          returnDateField.classList.remove("hidden");
+          returnDateInput.setAttribute("required", "required");
+        } else if (selectedTripType === "Tour Package") {
+          dropField.classList.add("hidden");
+          dropSelect.removeAttribute("required");
+          packageField.classList.remove("hidden");
+          returnDateField.classList.add("hidden");
+          returnDateInput.removeAttribute("required");
+        }
+
+        updateDistanceAndFare();
+      });
+    });
+
+    pickupSelect.addEventListener("change", function() {
+      if (pickupSelect.value === "Other") {
+        pickupCustom.classList.remove("hidden");
+        pickupCustom.setAttribute("required", "required");
+      } else {
+        pickupCustom.classList.add("hidden");
+        pickupCustom.removeAttribute("required");
+      }
+      updateDistanceAndFare();
+    });
+
+    dropSelect.addEventListener("change", function() {
+      if (dropSelect.value === "Other") {
+        dropCustom.classList.remove("hidden");
+        dropCustom.setAttribute("required", "required");
+      } else {
+        dropCustom.classList.add("hidden");
+        dropCustom.removeAttribute("required");
+      }
+      updateDistanceAndFare();
+    });
+
+    pickupCustom.addEventListener("input", updateDistanceAndFare);
+    dropCustom.addEventListener("input", updateDistanceAndFare);
+    cabTypeSelect.addEventListener("change", updateDistanceAndFare);
+
+    pickupDateInput.addEventListener("change", function() {
+      returnDateInput.setAttribute("min", pickupDateInput.value || today);
+      if (returnDateInput.value && returnDateInput.value < pickupDateInput.value) {
+        returnDateInput.value = pickupDateInput.value;
+      }
+      updateDistanceAndFare();
+    });
+
+    returnDateInput.addEventListener("change", updateDistanceAndFare);
+
+    document.querySelectorAll(".chip").forEach(function(chip) {
+      chip.addEventListener("click", function() {
+        const target = chip.getAttribute("data-target");
+        const val = chip.getAttribute("data-val");
+        if (target === "pickup") {
+          pickupSelect.value = val;
+          pickupCustom.classList.add("hidden");
+          pickupCustom.removeAttribute("required");
+        } else {
+          dropSelect.value = val;
+          dropCustom.classList.add("hidden");
+          dropCustom.removeAttribute("required");
+        }
+        updateDistanceAndFare();
+      });
+    });
+
+    function quickRoute(pickup, drop) {
+      tabButtons[0].click();
+      pickupSelect.value = pickup;
+      dropSelect.value = drop;
+      pickupCustom.classList.add("hidden");
+      dropCustom.classList.add("hidden");
+      updateDistanceAndFare();
+      document.getElementById("book-now").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // Terms & Conditions Accordion Toggle
+    const tncToggleBtn = document.getElementById("tncToggleBtn");
+    const tncContent = document.getElementById("tncContent");
+    const tncIcon = document.getElementById("tncIcon");
+
+    function openTnc() {
+      tncContent.classList.remove("hidden");
+      tncIcon.textContent = "−";
+    }
+
+    tncToggleBtn.addEventListener("click", function() {
+      const isHidden = tncContent.classList.contains("hidden");
+      if (isHidden) {
+        openTnc();
+      } else {
+        tncContent.classList.add("hidden");
+        tncIcon.textContent = "+";
+      }
+    });
+
+    document.getElementById("bookingForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const pickup = getLocationValue(pickupSelect, pickupCustom);
+      const drop = getLocationValue(dropSelect, dropCustom);
+      const cab = cabTypeSelect.value;
+      const pickupDate = pickupDateInput.value;
+      const returnDate = returnDateInput.value;
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const distanceText = distanceDisplay.textContent;
+      const fareText = fareBox.classList.contains("hidden") ? "Ask on WhatsApp" : fareDisplay.textContent;
+
+      let msg = "*New Cab Booking Inquiry - TrueWay Cabs*\n\n";
+      msg += "*Trip Type:* " + selectedTripType + "\n";
+      msg += "*Pickup:* " + pickup + "\n";
+
+      if (selectedTripType === "Tour Package") {
+        msg += "*Package:* " + tourPackageSelect.value + "\n";
+      } else {
+        msg += "*Drop:* " + drop + "\n";
+      }
+
+      msg += "*Cab Type:* " + cab + "\n";
+      msg += "*Pickup Date:* " + pickupDate + "\n";
+      if (selectedTripType === "Round Trip" && returnDate) {
+        msg += "*Return Date:* " + returnDate + "\n";
+      }
+      msg += "*Distance:* " + distanceText + "\n";
+      msg += "*Estimated Fare:* " + fareText + " (+ Toll, Parking & State Tax)\n\n";
+      msg += "*Customer Name:* " + name + "\n";
+      msg += "*Mobile:* " + phone;
+
+      const whatsappUrl = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
+      window.open(whatsappUrl, "_blank");
+    });
+  </script>
+</body>
+</html>
