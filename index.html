@@ -154,7 +154,7 @@
       border: 1px solid #fde68a;
       border-radius: 10px;
       padding: 12px 14px;
-      margin-bottom: 14px;
+      margin-top: 10px;
       font-size: 12.5px;
       color: #334155;
     }
@@ -172,7 +172,7 @@
       margin-bottom: 4px;
     }
 
-    .fare-box {
+    .distance-box {
       background: #f0f7ff;
       border: 1.5px dashed #93c5fd;
       padding: 12px;
@@ -180,8 +180,8 @@
       margin: 14px 0;
       text-align: center;
     }
-    .fare-amount { font-size: 19px; font-weight: 800; color: var(--primary); }
-    .fare-note { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .distance-text { font-size: 18px; font-weight: 800; color: var(--primary); }
+    .distance-note { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
     .negotiable-tag {
       display: inline-block;
       margin-top: 6px;
@@ -251,8 +251,7 @@
       border-radius: 999px;
     }
     .fleet-card h3 { margin: 12px 0 4px; color: var(--primary); font-size: 19px; }
-    .fleet-card .models { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; }
-    .fleet-rate-info { font-size: 12.5px; font-weight: 700; color: #0f2942; margin-bottom: 12px; }
+    .fleet-card .models { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; }
     .fleet-specs {
       display: flex;
       justify-content: center;
@@ -404,9 +403,9 @@
             <div class="field">
               <label for="cabType">Select Cab</label>
               <select id="cabType">
-                <option value="Sedan" id="optSedan">Sedan (Dzire / Etios)</option>
-                <option value="SUV" id="optSUV">SUV (Ertiga / Innova)</option>
-                <option value="Innova Crysta" id="optCrysta">Innova Crysta</option>
+                <option value="Sedan (Dzire / Etios)">Sedan (Dzire / Etios)</option>
+                <option value="SUV (Ertiga / Innova)">SUV (Ertiga / Innova)</option>
+                <option value="Innova Crysta">Innova Crysta</option>
               </select>
             </div>
 
@@ -432,14 +431,14 @@
             </div>
           </div>
 
-          <!-- Fare Box -->
-          <div class="fare-box">
-            <div class="fare-amount" id="fareDisplay">Select Pickup & Drop to Check Fare</div>
-            <div class="fare-note">Estimated Fare (Toll, Parking & State Tax Extra as applicable)</div>
-            <span class="negotiable-tag">Price will be negotiable</span>
+          <!-- Distance Box (No Price Shown) -->
+          <div class="distance-box">
+            <div class="distance-text" id="distanceDisplay">Select Pickup & Drop to Check Distance</div>
+            <div class="distance-note">Toll, Parking & State Tax Extra as applicable</div>
+            <span class="negotiable-tag">Price will be negotiable — Get Quote on WhatsApp</span>
           </div>
 
-          <button type="submit" class="submit-btn">Get Quote & Book on WhatsApp</button>
+          <button type="submit" class="submit-btn">Get Best Quote on WhatsApp</button>
         </form>
       </div>
     </div>
@@ -449,7 +448,7 @@
   <section class="section">
     <div class="section-title">
       <h2>Popular Airport & Himachal Routes</h2>
-      <p>Click any route below to check estimated fare instantly</p>
+      <p>Click any route below to select and request a quote on WhatsApp</p>
     </div>
     <div class="routes-grid">
       <div class="route-card" onclick="quickRoute('Chandigarh Airport', 'Shimla')">
@@ -479,14 +478,13 @@
   <section class="section">
     <div class="section-title">
       <h2>Our Well-Maintained Fleet</h2>
-      <p>One Way: Sedan ₹16/km, SUV ₹20/km, Crysta ₹24/km • Round Trip: Sedan ₹13/km, SUV ₹17/km, Crysta ₹21/km</p>
+      <p>Choose the right vehicle for solo, family, or group travel</p>
     </div>
     <div class="fleet-grid">
       <div class="fleet-card">
         <span class="fleet-tag">BUDGET & COMFORT</span>
         <h3>Sedan</h3>
         <p class="models">Swift Dzire / Toyota Etios</p>
-        <p class="fleet-rate-info">One Way: ₹16/km • Round Trip: ₹13/km</p>
         <div class="fleet-specs">
           <span>4 Passengers</span>
           <span>•</span>
@@ -499,7 +497,6 @@
         <span class="fleet-tag">FAMILY FAVORITE</span>
         <h3>SUV</h3>
         <p class="models">Maruti Ertiga / Toyota Innova</p>
-        <p class="fleet-rate-info">One Way: ₹20/km • Round Trip: ₹17/km</p>
         <div class="fleet-specs">
           <span>6-7 Passengers</span>
           <span>•</span>
@@ -512,7 +509,6 @@
         <span class="fleet-tag">PREMIUM HILL RIDE</span>
         <h3>Innova Crysta</h3>
         <p class="models">Toyota Innova Crysta</p>
-        <p class="fleet-rate-info">One Way: ₹24/km • Round Trip: ₹21/km</p>
         <div class="fleet-specs">
           <span>6-7 Passengers</span>
           <span>•</span>
@@ -539,8 +535,8 @@
         <p>We track your flight timings at Delhi & Chandigarh Airports so your cab is ready when you land.</p>
       </div>
       <div class="trust-item">
-        <h4>No Hidden Surprises</h4>
-        <p>Clear fare estimates upfront with flexible, negotiable pricing for round trips and Himachal tours.</p>
+        <h4>Flexible & Negotiable Quotes</h4>
+        <p>Tell us your trip plan on WhatsApp and get the best customized quote for one-way, round trips, or Himachal tours.</p>
       </div>
     </div>
   </section>
@@ -557,19 +553,6 @@
     document.getElementById("headerCallBtn").href = "tel:+" + WHATSAPP_NUMBER;
 
     let selectedTripType = "One Way";
-
-    const RATES = {
-      "One Way": {
-        "Sedan": 16,
-        "SUV": 20,
-        "Innova Crysta": 24
-      },
-      "Round Trip": {
-        "Sedan": 13,
-        "SUV": 17,
-        "Innova Crysta": 21
-      }
-    };
 
     const TOUR_ROADMAP_SUMMARY =
       "Dharamshala, McLeodganj & Dalhousie (5–8 Days) — Tibetan monasteries, Bhagsu Waterfall, Triund or cafe-hopping in Dharamshala/McLeodganj, and pine forests around Dalhousie & Khajjiar.";
@@ -615,200 +598,8 @@
     const tourPackageSelect = document.getElementById("tourPackage");
     const returnDateField = document.getElementById("returnDateField");
     const cabTypeSelect = document.getElementById("cabType");
-    const fareDisplay = document.getElementById("fareDisplay");
-
-    const optSedan = document.getElementById("optSedan");
-    const optSUV = document.getElementById("optSUV");
-    const optCrysta = document.getElementById("optCrysta");
+    const distanceDisplay = document.getElementById("distanceDisplay");
 
     const today = new Date().toISOString().split("T")[0];
     document.getElementById("pickupDate").setAttribute("min", today);
-    document.getElementById("returnDate").setAttribute("min", today);
-
-    function updateCabLabels() {
-      const mode = selectedTripType === "One Way" ? "One Way" : "Round Trip";
-      optSedan.textContent = `Sedan (Dzire / Etios) — ₹${RATES[mode]["Sedan"]}/km`;
-      optSUV.textContent = `SUV (Ertiga / Innova) — ₹${RATES[mode]["SUV"]}/km`;
-      optCrysta.textContent = `Innova Crysta — ₹${RATES[mode]["Innova Crysta"]}/km`;
-    }
-
-    function getPickupValue() {
-      return pickupSelect.value === "Other" ? pickupCustom.value.trim() : pickupSelect.value.trim();
-    }
-
-    function getDropValue() {
-      if (selectedTripType === "Tour Package") return tourPackageSelect.value;
-      return dropSelect.value === "Other" ? dropCustom.value.trim() : dropSelect.value.trim();
-    }
-
-    function syncChips(type, value) {
-      document.querySelectorAll(`.chip[data-target="${type}"]`).forEach((chip) => {
-        chip.classList.toggle("active", chip.getAttribute("data-val") === value);
-      });
-    }
-
-    document.querySelectorAll(".chip").forEach((chip) => {
-      chip.addEventListener("click", function () {
-        const target = this.getAttribute("data-target");
-        const val = this.getAttribute("data-val");
-        if (target === "pickup") {
-          pickupSelect.value = val;
-          pickupCustom.classList.add("hidden");
-          pickupCustom.required = false;
-          syncChips("pickup", val);
-        } else {
-          dropSelect.value = val;
-          dropCustom.classList.add("hidden");
-          dropCustom.required = false;
-          syncChips("drop", val);
-        }
-        calculateFare();
-      });
-    });
-
-    function quickRoute(pickupVal, dropVal) {
-      tabButtons.forEach((b) => b.classList.toggle("active", b.getAttribute("data-type") === "One Way"));
-      selectedTripType = "One Way";
-      updateCabLabels();
-      dropField.classList.remove("hidden");
-      dropSelect.required = true;
-      packageField.classList.add("hidden");
-      returnDateField.classList.add("hidden");
-
-      pickupSelect.value = pickupVal;
-      dropSelect.value = dropVal;
-      pickupCustom.classList.add("hidden");
-      dropCustom.classList.add("hidden");
-      pickupCustom.required = false;
-      dropCustom.required = false;
-      syncChips("pickup", pickupVal);
-      syncChips("drop", dropVal);
-      calculateFare();
-
-      document.getElementById("book-now").scrollIntoView({ behavior: "smooth" });
-    }
-
-    pickupSelect.addEventListener("change", function () {
-      const isOther = this.value === "Other";
-      pickupCustom.classList.toggle("hidden", !isOther);
-      pickupCustom.required = isOther;
-      if (isOther) pickupCustom.focus();
-      syncChips("pickup", this.value);
-      calculateFare();
-    });
-
-    dropSelect.addEventListener("change", function () {
-      const isOther = this.value === "Other";
-      dropCustom.classList.toggle("hidden", !isOther);
-      dropCustom.required = isOther && selectedTripType !== "Tour Package";
-      if (isOther) dropCustom.focus();
-      syncChips("drop", this.value);
-      calculateFare();
-    });
-
-    tabButtons.forEach((btn) => {
-      btn.addEventListener("click", function () {
-        tabButtons.forEach((b) => b.classList.remove("active"));
-        this.classList.add("active");
-        selectedTripType = this.getAttribute("data-type");
-        updateCabLabels();
-
-        if (selectedTripType === "One Way") {
-          dropField.classList.remove("hidden");
-          dropSelect.required = true;
-          dropCustom.required = dropSelect.value === "Other";
-          packageField.classList.add("hidden");
-          returnDateField.classList.add("hidden");
-        } else if (selectedTripType === "Round Trip") {
-          dropField.classList.remove("hidden");
-          dropSelect.required = true;
-          dropCustom.required = dropSelect.value === "Other";
-          packageField.classList.add("hidden");
-          returnDateField.classList.remove("hidden");
-        } else if (selectedTripType === "Tour Package") {
-          dropField.classList.add("hidden");
-          dropSelect.required = false;
-          dropCustom.required = false;
-          packageField.classList.remove("hidden");
-          returnDateField.classList.remove("hidden");
-        }
-        calculateFare();
-      });
-    });
-
-    function calculateFare() {
-      const pickup = getPickupValue().toLowerCase();
-      const drop = getDropValue().toLowerCase();
-      const cab = cabTypeSelect.value;
-
-      if (selectedTripType === "Tour Package") {
-        if (!pickup) {
-          fareDisplay.textContent = "Select Pickup for Himachal Tour (5–8 Days)";
-          return;
-        }
-        const basePkgFare = cab === "Sedan" ? 18000 : cab === "SUV" ? 23000 : 28000;
-        fareDisplay.textContent = `₹${basePkgFare.toLocaleString("en-IN")} (5–8 Days Tour)`;
-        return;
-      }
-
-      if (!pickup || !drop) {
-        fareDisplay.textContent = "Select Pickup & Drop to Check Fare";
-        return;
-      }
-
-      const rate = RATES[selectedTripType][cab];
-      const key1 = `${pickup}-${drop}`;
-      const key2 = `${drop}-${pickup}`;
-      let km = routeKm[key1] || routeKm[key2] || 200;
-
-      if (selectedTripType === "Round Trip") {
-        km = km * 2;
-      }
-
-      const estimatedFare = km * rate;
-      fareDisplay.textContent = `₹${estimatedFare.toLocaleString("en-IN")} (Approx. ${km} km @ ₹${rate}/km)`;
-    }
-
-    pickupCustom.addEventListener("input", calculateFare);
-    dropCustom.addEventListener("input", calculateFare);
-    cabTypeSelect.addEventListener("change", calculateFare);
-
-    updateCabLabels();
-
-    document.getElementById("bookingForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-
-      const name = document.getElementById("customerName").value.trim();
-      const phone = document.getElementById("customerPhone").value.trim();
-      const pickup = getPickupValue();
-      const drop = getDropValue();
-      const cab = cabTypeSelect.value;
-      const pickupDate = document.getElementById("pickupDate").value;
-      const returnDate = document.getElementById("returnDate").value;
-      const fare = fareDisplay.textContent;
-
-      let message = `*New Booking Request - TrueWay Cabs*\n\n`;
-      message += `*Trip Type:* ${selectedTripType}\n`;
-      message += `*Name:* ${name}\n`;
-      message += `*Phone:* ${phone}\n`;
-      message += `*Pickup:* ${pickup}\n`;
-      message += `*${selectedTripType === "Tour Package" ? "Package" : "Drop"}:* ${drop}\n`;
-      if (selectedTripType === "Tour Package") {
-        message += `*Roadmap:* ${TOUR_ROADMAP_SUMMARY}\n`;
-      }
-      message += `*Cab:* ${cab}\n`;
-      message += `*Pickup Date:* ${pickupDate}\n`;
-      if (selectedTripType !== "One Way" && returnDate) {
-        message += `*Return Date:* ${returnDate}\n`;
-      }
-      message += `*Estimated Fare:* ${fare}\n`;
-      message += `Toll, Parking & State Tax Extra as applicable.\n`;
-      message += `*Note:* Price will be negotiable`;
-
-      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      window.location.href = whatsappUrl;
-    });
-  </script>
-
-</body>
-</html>
+    document.get
