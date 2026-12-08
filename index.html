@@ -148,6 +148,30 @@
     }
     .chip:hover, .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
+    /* Tour Roadmap Box */
+    .roadmap-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      color: #334155;
+    }
+    .roadmap-box h4 {
+      color: var(--primary);
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .roadmap-list {
+      padding-left: 16px;
+      margin-top: 4px;
+    }
+    .roadmap-list li {
+      margin-bottom: 4px;
+    }
+
     .fare-box {
       background: #f0f7ff;
       border: 1.5px dashed #93c5fd;
@@ -227,7 +251,8 @@
       border-radius: 999px;
     }
     .fleet-card h3 { margin: 12px 0 4px; color: var(--primary); font-size: 19px; }
-    .fleet-card .models { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; }
+    .fleet-card .models { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; }
+    .fleet-rate-info { font-size: 12.5px; font-weight: 700; color: #0f2942; margin-bottom: 12px; }
     .fleet-specs {
       display: flex;
       justify-content: center;
@@ -357,21 +382,31 @@
             <input type="text" id="dropCustom" class="hidden" style="margin-top:8px;" placeholder="Type drop location manually" />
           </div>
 
-          <!-- Only Himachal Tour Package -->
+          <!-- Only Himachal Tour Package + Roadmap -->
           <div class="field hidden" id="packageField">
             <label for="tourPackage">Tour Package</label>
             <select id="tourPackage">
-              <option value="Himachal Tour Package">Himachal Tour Package</option>
+              <option value="Himachal Tour — Dharamshala, McLeodganj & Dalhousie (5–8 Days)">Himachal Tour — Dharamshala, McLeodganj & Dalhousie (5–8 Days)</option>
             </select>
+
+            <div class="roadmap-box" id="tourRoadmap">
+              <h4>Tour Roadmap: Dharamshala, McLeodganj & Dalhousie (5–8 Days)</h4>
+              <p>Customizable 5 to 8 days itinerary focused on mountain monasteries, nature trails, and scenic hill stations:</p>
+              <ul class="roadmap-list">
+                <li><strong>Dharamshala & McLeodganj:</strong> Tibetan monasteries, Bhagsu Waterfall, Triund trek or relaxed cafe-hopping.</li>
+                <li><strong>Dalhousie & Khajjiar:</strong> Peaceful pine forests, colonial walks, and green meadows around Khajjiar.</li>
+                <li><strong>Flexible Days (5–8 Days):</strong> Pace can be adjusted for rest, sightseeing, or airport/station drop.</li>
+              </ul>
+            </div>
           </div>
 
           <div class="form-row">
             <div class="field">
               <label for="cabType">Select Cab</label>
               <select id="cabType">
-                <option value="Sedan" data-rate="13">Sedan (Dzire / Etios)</option>
-                <option value="SUV" data-rate="17">SUV (Ertiga / Innova)</option>
-                <option value="Innova Crysta" data-rate="21">Innova Crysta</option>
+                <option value="Sedan" id="optSedan">Sedan (Dzire / Etios)</option>
+                <option value="SUV" id="optSUV">SUV (Ertiga / Innova)</option>
+                <option value="Innova Crysta" id="optCrysta">Innova Crysta</option>
               </select>
             </div>
 
@@ -444,13 +479,14 @@
   <section class="section">
     <div class="section-title">
       <h2>Our Well-Maintained Fleet</h2>
-      <p>Choose the right vehicle for solo, family, or group travel</p>
+      <p>One Way: Sedan ₹16/km, SUV ₹20/km, Crysta ₹24/km • Round Trip: Sedan ₹13/km, SUV ₹17/km, Crysta ₹21/km</p>
     </div>
     <div class="fleet-grid">
       <div class="fleet-card">
         <span class="fleet-tag">BUDGET & COMFORT</span>
         <h3>Sedan</h3>
         <p class="models">Swift Dzire / Toyota Etios</p>
+        <p class="fleet-rate-info">One Way: ₹16/km • Round Trip: ₹13/km</p>
         <div class="fleet-specs">
           <span>4 Passengers</span>
           <span>•</span>
@@ -463,6 +499,7 @@
         <span class="fleet-tag">FAMILY FAVORITE</span>
         <h3>SUV</h3>
         <p class="models">Maruti Ertiga / Toyota Innova</p>
+        <p class="fleet-rate-info">One Way: ₹20/km • Round Trip: ₹17/km</p>
         <div class="fleet-specs">
           <span>6-7 Passengers</span>
           <span>•</span>
@@ -475,6 +512,7 @@
         <span class="fleet-tag">PREMIUM HILL RIDE</span>
         <h3>Innova Crysta</h3>
         <p class="models">Toyota Innova Crysta</p>
+        <p class="fleet-rate-info">One Way: ₹24/km • Round Trip: ₹21/km</p>
         <div class="fleet-specs">
           <span>6-7 Passengers</span>
           <span>•</span>
@@ -520,6 +558,22 @@
 
     let selectedTripType = "One Way";
 
+    const RATES = {
+      "One Way": {
+        "Sedan": 16,
+        "SUV": 20,
+        "Innova Crysta": 24
+      },
+      "Round Trip": {
+        "Sedan": 13,
+        "SUV": 17,
+        "Innova Crysta": 21
+      }
+    };
+
+    const TOUR_ROADMAP_SUMMARY =
+      "Dharamshala, McLeodganj & Dalhousie (5–8 Days) — Tibetan monasteries, Bhagsu Waterfall, Triund or cafe-hopping in Dharamshala/McLeodganj, and pine forests around Dalhousie & Khajjiar.";
+
     const routeKm = {
       "shimla-chandigarh airport": 115,
       "shimla-chandigarh": 115,
@@ -563,9 +617,20 @@
     const cabTypeSelect = document.getElementById("cabType");
     const fareDisplay = document.getElementById("fareDisplay");
 
+    const optSedan = document.getElementById("optSedan");
+    const optSUV = document.getElementById("optSUV");
+    const optCrysta = document.getElementById("optCrysta");
+
     const today = new Date().toISOString().split("T")[0];
     document.getElementById("pickupDate").setAttribute("min", today);
     document.getElementById("returnDate").setAttribute("min", today);
+
+    function updateCabLabels() {
+      const mode = selectedTripType === "One Way" ? "One Way" : "Round Trip";
+      optSedan.textContent = `Sedan (Dzire / Etios) — ₹${RATES[mode]["Sedan"]}/km`;
+      optSUV.textContent = `SUV (Ertiga / Innova) — ₹${RATES[mode]["SUV"]}/km`;
+      optCrysta.textContent = `Innova Crysta — ₹${RATES[mode]["Innova Crysta"]}/km`;
+    }
 
     function getPickupValue() {
       return pickupSelect.value === "Other" ? pickupCustom.value.trim() : pickupSelect.value.trim();
@@ -604,6 +669,7 @@
     function quickRoute(pickupVal, dropVal) {
       tabButtons.forEach((b) => b.classList.toggle("active", b.getAttribute("data-type") === "One Way"));
       selectedTripType = "One Way";
+      updateCabLabels();
       dropField.classList.remove("hidden");
       dropSelect.required = true;
       packageField.classList.add("hidden");
@@ -645,6 +711,7 @@
         tabButtons.forEach((b) => b.classList.remove("active"));
         this.classList.add("active");
         selectedTripType = this.getAttribute("data-type");
+        updateCabLabels();
 
         if (selectedTripType === "One Way") {
           dropField.classList.remove("hidden");
@@ -672,15 +739,15 @@
     function calculateFare() {
       const pickup = getPickupValue().toLowerCase();
       const drop = getDropValue().toLowerCase();
-      const rate = Number(cabTypeSelect.selectedOptions[0].getAttribute("data-rate"));
+      const cab = cabTypeSelect.value;
 
       if (selectedTripType === "Tour Package") {
         if (!pickup) {
-          fareDisplay.textContent = "Select Pickup for Himachal Tour";
+          fareDisplay.textContent = "Select Pickup for Himachal Tour (5–8 Days)";
           return;
         }
-        const basePkgFare = rate === 13 ? 14000 : rate === 17 ? 18500 : 23000;
-        fareDisplay.textContent = `₹${basePkgFare.toLocaleString("en-IN")} (Himachal Tour)`;
+        const basePkgFare = cab === "Sedan" ? 18000 : cab === "SUV" ? 23000 : 28000;
+        fareDisplay.textContent = `₹${basePkgFare.toLocaleString("en-IN")} (5–8 Days Tour)`;
         return;
       }
 
@@ -689,6 +756,7 @@
         return;
       }
 
+      const rate = RATES[selectedTripType][cab];
       const key1 = `${pickup}-${drop}`;
       const key2 = `${drop}-${pickup}`;
       let km = routeKm[key1] || routeKm[key2] || 200;
@@ -698,12 +766,14 @@
       }
 
       const estimatedFare = km * rate;
-      fareDisplay.textContent = `₹${estimatedFare.toLocaleString("en-IN")} (Approx. ${km} km)`;
+      fareDisplay.textContent = `₹${estimatedFare.toLocaleString("en-IN")} (Approx. ${km} km @ ₹${rate}/km)`;
     }
 
     pickupCustom.addEventListener("input", calculateFare);
     dropCustom.addEventListener("input", calculateFare);
     cabTypeSelect.addEventListener("change", calculateFare);
+
+    updateCabLabels();
 
     document.getElementById("bookingForm").addEventListener("submit", function (e) {
       e.preventDefault();
@@ -723,6 +793,9 @@
       message += `*Phone:* ${phone}\n`;
       message += `*Pickup:* ${pickup}\n`;
       message += `*${selectedTripType === "Tour Package" ? "Package" : "Drop"}:* ${drop}\n`;
+      if (selectedTripType === "Tour Package") {
+        message += `*Roadmap:* ${TOUR_ROADMAP_SUMMARY}\n`;
+      }
       message += `*Cab:* ${cab}\n`;
       message += `*Pickup Date:* ${pickupDate}\n`;
       if (selectedTripType !== "One Way" && returnDate) {
