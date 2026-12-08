@@ -186,7 +186,7 @@
       transition: 0.2s;
     }
     .submit-btn:hover { background: var(--whatsapp-dark); }
-    .hidden { display: none !important; }
+    .hidden { display: none; }
 
     /* Sections */
     .section { max-width: 1140px; margin: 50px auto; padding: 0 20px; }
@@ -306,7 +306,9 @@
               <option value="">-- Select Pickup Location --</option>
               <option value="Shimla">Shimla</option>
               <option value="Manali">Manali</option>
+              <option value="Kangra">Kangra</option>
               <option value="Dharamshala / McLeod Ganj">Dharamshala / McLeod Ganj</option>
+              <option value="Pathankot">Pathankot</option>
               <option value="Kullu">Kullu</option>
               <option value="Dalhousie">Dalhousie</option>
               <option value="Chandigarh Airport">Chandigarh Airport</option>
@@ -318,10 +320,12 @@
             <div class="chips">
               <button type="button" class="chip" data-target="pickup" data-val="Shimla">Shimla</button>
               <button type="button" class="chip" data-target="pickup" data-val="Manali">Manali</button>
+              <button type="button" class="chip" data-target="pickup" data-val="Kangra">Kangra</button>
+              <button type="button" class="chip" data-target="pickup" data-val="Pathankot">Pathankot</button>
               <button type="button" class="chip" data-target="pickup" data-val="Chandigarh Airport">Chandigarh Airport</button>
               <button type="button" class="chip" data-target="pickup" data-val="Delhi Airport">Delhi Airport</button>
             </div>
-            <input type="text" id="pickupCustom" class="hidden" style="margin-top:8px;" placeholder="Enter custom pickup city/location" />
+            <input type="text" id="pickupCustom" class="hidden" style="margin-top:8px;" placeholder="Type pickup location manually" />
           </div>
 
           <!-- Drop -->
@@ -333,7 +337,9 @@
               <option value="Delhi Airport">Delhi Airport</option>
               <option value="Shimla">Shimla</option>
               <option value="Manali">Manali</option>
+              <option value="Kangra">Kangra</option>
               <option value="Dharamshala / McLeod Ganj">Dharamshala / McLeod Ganj</option>
+              <option value="Pathankot">Pathankot</option>
               <option value="Kullu">Kullu</option>
               <option value="Dalhousie">Dalhousie</option>
               <option value="Chandigarh">Chandigarh</option>
@@ -343,10 +349,12 @@
             <div class="chips">
               <button type="button" class="chip" data-target="drop" data-val="Chandigarh Airport">Chandigarh Airport</button>
               <button type="button" class="chip" data-target="drop" data-val="Delhi Airport">Delhi Airport</button>
+              <button type="button" class="chip" data-target="drop" data-val="Kangra">Kangra</button>
+              <button type="button" class="chip" data-target="drop" data-val="Pathankot">Pathankot</button>
               <button type="button" class="chip" data-target="drop" data-val="Shimla">Shimla</button>
               <button type="button" class="chip" data-target="drop" data-val="Manali">Manali</button>
             </div>
-            <input type="text" id="dropCustom" class="hidden" style="margin-top:8px;" placeholder="Enter custom drop city/location" />
+            <input type="text" id="dropCustom" class="hidden" style="margin-top:8px;" placeholder="Type drop location manually" />
           </div>
 
           <!-- Only Himachal Tour Package -->
@@ -414,19 +422,19 @@
         <p>Approx. 115 km • 3.5 to 4 hrs scenic drive</p>
         <span class="route-link">Select Route →</span>
       </div>
-      <div class="route-card" onclick="quickRoute('Chandigarh Airport', 'Manali')">
-        <h3>Chandigarh Airport → Manali</h3>
-        <p>Approx. 300 km • Comfortable highway & hill ride</p>
+      <div class="route-card" onclick="quickRoute('Chandigarh Airport', 'Kangra')">
+        <h3>Chandigarh Airport → Kangra</h3>
+        <p>Approx. 235 km • Comfortable hill highway ride</p>
         <span class="route-link">Select Route →</span>
       </div>
-      <div class="route-card" onclick="quickRoute('Delhi Airport', 'Shimla')">
-        <h3>Delhi Airport → Shimla</h3>
-        <p>Approx. 365 km • Direct terminal pickup</p>
+      <div class="route-card" onclick="quickRoute('Pathankot', 'Kangra')">
+        <h3>Pathankot → Kangra</h3>
+        <p>Approx. 90 km • Fast & convenient connection</p>
         <span class="route-link">Select Route →</span>
       </div>
       <div class="route-card" onclick="quickRoute('Delhi Airport', 'Manali')">
         <h3>Delhi Airport → Manali</h3>
-        <p>Approx. 545 km • Overnight or daytime travel</p>
+        <p>Approx. 545 km • Direct terminal pickup</p>
         <span class="route-link">Select Route →</span>
       </div>
     </div>
@@ -502,7 +510,7 @@
   <!-- Footer -->
   <footer>
     <p><strong>TrueWay Cabs</strong> — Himachal Pradesh & Outstation Taxi Service</p>
-    <p style="margin-top:6px; font-size:12px;">Shimla • Manali • Dharamshala • Chandigarh Airport • Delhi Airport</p>
+    <p style="margin-top:6px; font-size:12px;">Shimla • Manali • Kangra • Dharamshala • Pathankot • Chandigarh Airport • Delhi Airport</p>
   </footer>
 
   <script>
@@ -521,6 +529,15 @@
       "manali-chandigarh": 310,
       "manali-delhi airport": 545,
       "manali-delhi": 530,
+      "kangra-chandigarh airport": 235,
+      "kangra-chandigarh": 240,
+      "kangra-delhi airport": 485,
+      "kangra-delhi": 470,
+      "kangra-pathankot": 90,
+      "pathankot-chandigarh airport": 265,
+      "pathankot-chandigarh": 270,
+      "pathankot-delhi airport": 515,
+      "pathankot-delhi": 500,
       "dharamshala / mcleod ganj-chandigarh airport": 245,
       "dharamshala / mcleod ganj-chandigarh": 250,
       "dharamshala / mcleod ganj-delhi airport": 495,
@@ -530,7 +547,8 @@
       "kullu-chandigarh airport": 260,
       "kullu-delhi airport": 505,
       "shimla-manali": 250,
-      "shimla-dharamshala / mcleod ganj": 260
+      "shimla-dharamshala / mcleod ganj": 260,
+      "shimla-kangra": 255
     };
 
     const tabButtons = document.querySelectorAll(".tab-btn");
@@ -583,12 +601,11 @@
       });
     });
 
-    // Quick route card click handler
     function quickRoute(pickupVal, dropVal) {
-      // Switch to One Way tab
       tabButtons.forEach((b) => b.classList.toggle("active", b.getAttribute("data-type") === "One Way"));
       selectedTripType = "One Way";
       dropField.classList.remove("hidden");
+      dropSelect.required = true;
       packageField.classList.add("hidden");
       returnDateField.classList.add("hidden");
 
@@ -596,6 +613,8 @@
       dropSelect.value = dropVal;
       pickupCustom.classList.add("hidden");
       dropCustom.classList.add("hidden");
+      pickupCustom.required = false;
+      dropCustom.required = false;
       syncChips("pickup", pickupVal);
       syncChips("drop", dropVal);
       calculateFare();
@@ -607,6 +626,7 @@
       const isOther = this.value === "Other";
       pickupCustom.classList.toggle("hidden", !isOther);
       pickupCustom.required = isOther;
+      if (isOther) pickupCustom.focus();
       syncChips("pickup", this.value);
       calculateFare();
     });
@@ -615,6 +635,7 @@
       const isOther = this.value === "Other";
       dropCustom.classList.toggle("hidden", !isOther);
       dropCustom.required = isOther && selectedTripType !== "Tour Package";
+      if (isOther) dropCustom.focus();
       syncChips("drop", this.value);
       calculateFare();
     });
