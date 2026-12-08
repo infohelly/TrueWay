@@ -19,6 +19,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    html { scroll-behavior: smooth; }
     body { background: var(--bg-light); color: var(--text-dark); line-height: 1.6; }
 
     /* Navbar */
@@ -209,6 +210,7 @@
       margin-top: 2px;
     }
     .distance-note { font-size: 11px; color: var(--text-muted); margin-top: 6px; }
+    .distance-note a { color: #0284c7; font-weight: 700; text-decoration: underline; }
     .negotiable-tag {
       display: inline-block;
       margin-top: 6px;
@@ -295,6 +297,51 @@
     .trust-item { background: #fff; padding: 20px; border-radius: 12px; border: 1px solid var(--border); }
     .trust-item h4 { color: var(--primary); margin-bottom: 6px; font-size: 16px; }
     .trust-item p { font-size: 13px; color: var(--text-muted); }
+
+    /* Terms & Conditions Accordion */
+    .tnc-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .tnc-header {
+      width: 100%;
+      background: #fff;
+      border: none;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      text-align: left;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .tnc-header:hover { background: #f8fafc; }
+    .tnc-toggle-icon {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+      transition: transform 0.2s;
+    }
+    .tnc-content {
+      padding: 0 22px 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: #475569;
+    }
+    .tnc-list {
+      padding-left: 18px;
+      margin-top: 14px;
+    }
+    .tnc-list li {
+      margin-bottom: 8px;
+    }
+    .tnc-list strong {
+      color: var(--text-dark);
+    }
 
     /* Footer */
     footer {
@@ -468,7 +515,7 @@
               <div class="fare-subtext" id="fareBreakdown"></div>
             </div>
 
-            <div class="distance-note">Toll, Parking & State Tax Extra as applicable</div>
+            <div class="distance-note">Toll, Parking & State Tax Extra • <a href="#terms" onclick="openTnc()">T&C Apply</a></div>
             <span class="negotiable-tag">Price will be negotiable — Get Quote on WhatsApp</span>
           </div>
 
@@ -571,6 +618,27 @@
       <div class="trust-item">
         <h4>Flexible & Negotiable Quotes</h4>
         <p>Tell us your trip plan on WhatsApp and get the best customized quote for one-way, round trips, or Himachal tours.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Terms & Conditions -->
+  <section class="section" id="terms">
+    <div class="tnc-box">
+      <button type="button" class="tnc-header" id="tncToggleBtn">
+        <span>Terms & Conditions (Important Travel Guidelines)</span>
+        <span class="tnc-toggle-icon" id="tncIcon">+</span>
+      </button>
+      <div class="tnc-content hidden" id="tncContent">
+        <ul class="tnc-list">
+          <li><strong>Toll, Parking & State Taxes:</strong> All Toll Plaza charges, Parking fees, and State Entry Taxes (Himachal/Punjab/Haryana/Delhi) are extra and payable on an actual receipt basis.</li>
+          <li><strong>Hill Driving & AC Policy:</strong> Air Conditioning (AC) will remain switched off in hilly/steep areas to prevent engine overheating and ensure safe hill climbing.</li>
+          <li><strong>Night Driving Safety:</strong> For passenger safety, driving on hilly roads between 9:00 PM and 6:00 AM is generally avoided unless pre-approved for airport transfers.</li>
+          <li><strong>One-Way vs Round Trip:</strong> One-Way fare covers point-to-point pickup and drop only. Round Trips & Tour Packages carry a minimum daily running limit of 250 km/day.</li>
+          <li><strong>Waiting Time:</strong> Up to 45 minutes of complimentary waiting is provided at Airports (post flight landing) and 30 minutes at local pickups. Additional waiting will be chargeable.</li>
+          <li><strong>Booking & Cancellation:</strong> A small token advance confirms the cab. Cancellations made 24 hours before pickup receive a full refund/adjustment; last-minute cancellations may forfeit the token amount.</li>
+          <li><strong>Weather & Route Changes:</strong> In case of landslides, snowfall, or roadblocks, alternate routes will be taken and any extra kilometers covered will be charged on an actual per-km basis.</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -847,6 +915,26 @@
       updateDistanceAndFare();
       document.getElementById("book-now").scrollIntoView({ behavior: "smooth" });
     }
+
+    // Terms & Conditions Accordion Toggle
+    const tncToggleBtn = document.getElementById("tncToggleBtn");
+    const tncContent = document.getElementById("tncContent");
+    const tncIcon = document.getElementById("tncIcon");
+
+    function openTnc() {
+      tncContent.classList.remove("hidden");
+      tncIcon.textContent = "−";
+    }
+
+    tncToggleBtn.addEventListener("click", function() {
+      const isHidden = tncContent.classList.contains("hidden");
+      if (isHidden) {
+        openTnc();
+      } else {
+        tncContent.classList.add("hidden");
+        tncIcon.textContent = "+";
+      }
+    });
 
     document.getElementById("bookingForm").addEventListener("submit", function(e) {
       e.preventDefault();
