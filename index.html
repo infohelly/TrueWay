@@ -3,240 +3,718 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TrueWay Cab & Tour Booking</title>
+  <title>TrueWay Cabs | Trusted Himachal & Airport Taxi Service</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
-    body { background: #f4f6f9; margin: 0; padding: 20px; color: #222; }
+    :root {
+      --primary: #0f2942;
+      --primary-light: #1a436b;
+      --accent: #f59e0b;
+      --whatsapp: #25D366;
+      --whatsapp-dark: #1ebe5d;
+      --bg-light: #f8fafc;
+      --text-dark: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: var(--bg-light); color: var(--text-dark); line-height: 1.6; }
+
+    /* Navbar */
+    header {
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo span { color: var(--accent); }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+    .call-btn {
+      text-decoration: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(15, 41, 66, 0.82), rgba(15, 41, 66, 0.88)),
+                  url('https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      color: #fff;
+      padding: 50px 20px 70px;
+    }
+    .hero-grid {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .hero h1 { font-size: 36px; line-height: 1.2; margin-bottom: 16px; font-weight: 800; }
+    .hero p { color: #cbd5e1; font-size: 16px; margin-bottom: 24px; }
+    .hero-features { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 14px; font-weight: 500; }
+    .hero-features div { display: flex; align-items: center; gap: 8px; }
+
+    /* Booking Card */
     .booking-card {
-      max-width: 480px; margin: 20px auto; background: #fff;
-      padding: 22px; border-radius: 12px; box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+      background: #fff;
+      color: var(--text-dark);
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.2);
     }
-    h2 { margin-top: 0; text-align: center; color: #1a237e; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+    .tabs {
+      display: flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+    }
     .tab-btn {
-      flex: 1; padding: 10px 6px; border: 1px solid #d0d7de; background: #f8f9fa;
-      border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px;
+      flex: 1;
+      padding: 10px 6px;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: 0.2s;
     }
-    .tab-btn.active { background: #1a237e; color: #fff; border-color: #1a237e; }
+    .tab-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .field { margin-bottom: 14px; }
-    label { display: block; margin-bottom: 5px; font-size: 13px; font-weight: 600; }
+    label { display: block; margin-bottom: 5px; font-size: 12px; font-weight: 700; color: #334155; text-transform: uppercase; letter-spacing: 0.4px; }
     input, select {
-      width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px;
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text-dark);
     }
+    input:focus, select:focus { outline: none; border-color: var(--primary); }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .chip {
+      padding: 4px 9px;
+      font-size: 11px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--primary);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .chip:hover, .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
     .fare-box {
-      background: #eef4ff; border: 1px dashed #1a237e; padding: 12px;
-      border-radius: 8px; margin: 16px 0; text-align: center;
+      background: #f0f7ff;
+      border: 1.5px dashed #93c5fd;
+      padding: 12px;
+      border-radius: 10px;
+      margin: 14px 0;
+      text-align: center;
     }
-    .fare-amount { font-size: 20px; font-weight: 700; color: #1a237e; margin-bottom: 4px; }
-    .fare-note { font-size: 12px; color: #555; }
+    .fare-amount { font-size: 19px; font-weight: 800; color: var(--primary); }
+    .fare-note { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .negotiable-tag {
+      display: inline-block;
+      margin-top: 6px;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
     .submit-btn {
-      width: 100%; padding: 12px; background: #25D366; color: #fff;
-      border: none; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer;
+      width: 100%;
+      padding: 13px;
+      background: var(--whatsapp);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.2s;
     }
-    .submit-btn:hover { background: #1ebe5d; }
-    .hidden { display: none; }
+    .submit-btn:hover { background: var(--whatsapp-dark); }
+    .hidden { display: none !important; }
+
+    /* Sections */
+    .section { max-width: 1140px; margin: 50px auto; padding: 0 20px; }
+    .section-title { text-align: center; margin-bottom: 32px; }
+    .section-title h2 { font-size: 28px; color: var(--primary); font-weight: 800; }
+    .section-title p { color: var(--text-muted); font-size: 15px; }
+
+    /* Popular Routes */
+    .routes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+    .route-card {
+      background: #fff;
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .route-card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.06); border-color: var(--primary); }
+    .route-card h3 { font-size: 16px; color: var(--primary); margin-bottom: 6px; }
+    .route-card p { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; }
+    .route-link { font-size: 13px; font-weight: 700; color: #0284c7; }
+
+    /* Fleet Cards */
+    .fleet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .fleet-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .fleet-tag {
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .fleet-card h3 { margin: 12px 0 4px; color: var(--primary); font-size: 19px; }
+    .fleet-card .models { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; }
+    .fleet-specs {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Trust Strip */
+    .trust-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+    .trust-item { background: #fff; padding: 20px; border-radius: 12px; border: 1px solid var(--border); }
+    .trust-item h4 { color: var(--primary); margin-bottom: 6px; font-size: 16px; }
+    .trust-item p { font-size: 13px; color: var(--text-muted); }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 30px 20px;
+      margin-top: 60px;
+      font-size: 14px;
+    }
+    footer strong { color: #fff; }
+
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 28px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
 
-<div class="booking-card">
-  <h2>TrueWay Cab Booking</h2>
-
-  <!-- Trip Type Tabs -->
-  <div class="tabs">
-    <button type="button" class="tab-btn active" data-type="One Way">One Way</button>
-    <button type="button" class="tab-btn" data-type="Round Trip">Round Trip</button>
-    <button type="button" class="tab-btn" data-type="Tour Package">Tour Package</button>
-  </div>
-
-  <form id="bookingForm">
-    <div class="field">
-      <label for="pickup">Pickup Location</label>
-      <input type="text" id="pickup" placeholder="e.g. Delhi, Gurgaon, Chandigarh" required />
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">True<span>Way</span> Cabs</a>
+      <div class="nav-actions">
+        <a href="tel:+919876543210" id="headerCallBtn" class="call-btn">Call Now</a>
+      </div>
     </div>
+  </header>
 
-    <div class="field" id="dropField">
-      <label for="drop">Drop Location</label>
-      <input type="text" id="drop" placeholder="e.g. Jaipur, Manali, Shimla" required />
+  <!-- Hero + Booking Form -->
+  <section class="hero" id="book-now">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-badge">HIMACHAL & OUTSTATION SPECIALIST</span>
+        <h1>Safe, Reliable & Comfortable Cabs Across Himachal</h1>
+        <p>Direct airport pickups from Delhi & Chandigarh Airport, one-way drops, round trips, and customized Himachal tour packages with experienced hill drivers.</p>
+        <div class="hero-features">
+          <div>✔ Experienced Hill Drivers</div>
+          <div>✔ On-Time Airport Transfers</div>
+          <div>✔ Clean & Well-Maintained Cabs</div>
+          <div>✔ Negotiable & Transparent Rates</div>
+        </div>
+      </div>
+
+      <!-- Booking Widget -->
+      <div class="booking-card">
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-type="One Way">One Way</button>
+          <button type="button" class="tab-btn" data-type="Round Trip">Round Trip</button>
+          <button type="button" class="tab-btn" data-type="Tour Package">Tour Package</button>
+        </div>
+
+        <form id="bookingForm">
+          <!-- Pickup -->
+          <div class="field">
+            <label for="pickupSelect">Pickup Location</label>
+            <select id="pickupSelect" required>
+              <option value="">-- Select Pickup Location --</option>
+              <option value="Shimla">Shimla</option>
+              <option value="Manali">Manali</option>
+              <option value="Dharamshala / McLeod Ganj">Dharamshala / McLeod Ganj</option>
+              <option value="Kullu">Kullu</option>
+              <option value="Dalhousie">Dalhousie</option>
+              <option value="Chandigarh Airport">Chandigarh Airport</option>
+              <option value="Delhi Airport">Delhi Airport</option>
+              <option value="Chandigarh">Chandigarh</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Other">Other (Type Manually)</option>
+            </select>
+            <div class="chips">
+              <button type="button" class="chip" data-target="pickup" data-val="Shimla">Shimla</button>
+              <button type="button" class="chip" data-target="pickup" data-val="Manali">Manali</button>
+              <button type="button" class="chip" data-target="pickup" data-val="Chandigarh Airport">Chandigarh Airport</button>
+              <button type="button" class="chip" data-target="pickup" data-val="Delhi Airport">Delhi Airport</button>
+            </div>
+            <input type="text" id="pickupCustom" class="hidden" style="margin-top:8px;" placeholder="Enter custom pickup city/location" />
+          </div>
+
+          <!-- Drop -->
+          <div class="field" id="dropField">
+            <label for="dropSelect">Drop Location</label>
+            <select id="dropSelect" required>
+              <option value="">-- Select Drop Location --</option>
+              <option value="Chandigarh Airport">Chandigarh Airport</option>
+              <option value="Delhi Airport">Delhi Airport</option>
+              <option value="Shimla">Shimla</option>
+              <option value="Manali">Manali</option>
+              <option value="Dharamshala / McLeod Ganj">Dharamshala / McLeod Ganj</option>
+              <option value="Kullu">Kullu</option>
+              <option value="Dalhousie">Dalhousie</option>
+              <option value="Chandigarh">Chandigarh</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Other">Other (Type Manually)</option>
+            </select>
+            <div class="chips">
+              <button type="button" class="chip" data-target="drop" data-val="Chandigarh Airport">Chandigarh Airport</button>
+              <button type="button" class="chip" data-target="drop" data-val="Delhi Airport">Delhi Airport</button>
+              <button type="button" class="chip" data-target="drop" data-val="Shimla">Shimla</button>
+              <button type="button" class="chip" data-target="drop" data-val="Manali">Manali</button>
+            </div>
+            <input type="text" id="dropCustom" class="hidden" style="margin-top:8px;" placeholder="Enter custom drop city/location" />
+          </div>
+
+          <!-- Only Himachal Tour Package -->
+          <div class="field hidden" id="packageField">
+            <label for="tourPackage">Tour Package</label>
+            <select id="tourPackage">
+              <option value="Himachal Tour Package">Himachal Tour Package</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="cabType">Select Cab</label>
+              <select id="cabType">
+                <option value="Sedan" data-rate="13">Sedan (Dzire / Etios)</option>
+                <option value="SUV" data-rate="17">SUV (Ertiga / Innova)</option>
+                <option value="Innova Crysta" data-rate="21">Innova Crysta</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="pickupDate">Pickup Date</label>
+              <input type="date" id="pickupDate" required />
+            </div>
+          </div>
+
+          <div class="field hidden" id="returnDateField">
+            <label for="returnDate">Return Date</label>
+            <input type="date" id="returnDate" />
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="customerName">Your Name</label>
+              <input type="text" id="customerName" placeholder="Full Name" required />
+            </div>
+            <div class="field">
+              <label for="customerPhone">Mobile Number</label>
+              <input type="tel" id="customerPhone" placeholder="10-digit number" required />
+            </div>
+          </div>
+
+          <!-- Fare Box -->
+          <div class="fare-box">
+            <div class="fare-amount" id="fareDisplay">Select Pickup & Drop to Check Fare</div>
+            <div class="fare-note">Estimated Fare (Toll, Parking & State Tax Extra as applicable)</div>
+            <span class="negotiable-tag">Price will be negotiable</span>
+          </div>
+
+          <button type="submit" class="submit-btn">Get Quote & Book on WhatsApp</button>
+        </form>
+      </div>
     </div>
+  </section>
 
-    <div class="field hidden" id="packageField">
-      <label for="tourPackage">Select Tour Package</label>
-      <select id="tourPackage">
-        <option value="">-- Choose Package --</option>
-        <option value="Himachal Tour (3N/4D) - ₹8,500">Himachal Tour (3N/4D)</option>
-        <option value="Uttarakhand Tour (3N/4D) - ₹8,000">Uttarakhand Tour (3N/4D)</option>
-        <option value="Rajasthan Heritage (4N/5D) - ₹10,500">Rajasthan Heritage (4N/5D)</option>
-        <option value="Golden Triangle (3N/4D) - ₹7,500">Golden Triangle (3N/4D)</option>
-      </select>
+  <!-- Popular Routes (Clickable to auto-fill form) -->
+  <section class="section">
+    <div class="section-title">
+      <h2>Popular Airport & Himachal Routes</h2>
+      <p>Click any route below to check estimated fare instantly</p>
     </div>
-
-    <div class="field">
-      <label for="cabType">Cab Type</label>
-      <select id="cabType">
-        <option value="Sedan" data-rate="12">Sedan (Dzire / Etios)</option>
-        <option value="SUV" data-rate="16">SUV (Ertiga / Innova)</option>
-        <option value="Innova Crysta" data-rate="20">Innova Crysta</option>
-      </select>
+    <div class="routes-grid">
+      <div class="route-card" onclick="quickRoute('Chandigarh Airport', 'Shimla')">
+        <h3>Chandigarh Airport → Shimla</h3>
+        <p>Approx. 115 km • 3.5 to 4 hrs scenic drive</p>
+        <span class="route-link">Select Route →</span>
+      </div>
+      <div class="route-card" onclick="quickRoute('Chandigarh Airport', 'Manali')">
+        <h3>Chandigarh Airport → Manali</h3>
+        <p>Approx. 300 km • Comfortable highway & hill ride</p>
+        <span class="route-link">Select Route →</span>
+      </div>
+      <div class="route-card" onclick="quickRoute('Delhi Airport', 'Shimla')">
+        <h3>Delhi Airport → Shimla</h3>
+        <p>Approx. 365 km • Direct terminal pickup</p>
+        <span class="route-link">Select Route →</span>
+      </div>
+      <div class="route-card" onclick="quickRoute('Delhi Airport', 'Manali')">
+        <h3>Delhi Airport → Manali</h3>
+        <p>Approx. 545 km • Overnight or daytime travel</p>
+        <span class="route-link">Select Route →</span>
+      </div>
     </div>
+  </section>
 
-    <!-- Date Box (Time Removed) -->
-    <div class="field">
-      <label for="pickupDate">Pickup Date</label>
-      <input type="date" id="pickupDate" required />
+  <!-- Our Fleet -->
+  <section class="section">
+    <div class="section-title">
+      <h2>Our Well-Maintained Fleet</h2>
+      <p>Choose the right vehicle for solo, family, or group travel</p>
     </div>
-
-    <div class="field hidden" id="returnDateField">
-      <label for="returnDate">Return Date</label>
-      <input type="date" id="returnDate" />
+    <div class="fleet-grid">
+      <div class="fleet-card">
+        <span class="fleet-tag">BUDGET & COMFORT</span>
+        <h3>Sedan</h3>
+        <p class="models">Swift Dzire / Toyota Etios</p>
+        <div class="fleet-specs">
+          <span>4 Passengers</span>
+          <span>•</span>
+          <span>2 Bags</span>
+          <span>•</span>
+          <span>AC</span>
+        </div>
+      </div>
+      <div class="fleet-card">
+        <span class="fleet-tag">FAMILY FAVORITE</span>
+        <h3>SUV</h3>
+        <p class="models">Maruti Ertiga / Toyota Innova</p>
+        <div class="fleet-specs">
+          <span>6-7 Passengers</span>
+          <span>•</span>
+          <span>4 Bags</span>
+          <span>•</span>
+          <span>AC + Carrier</span>
+        </div>
+      </div>
+      <div class="fleet-card">
+        <span class="fleet-tag">PREMIUM HILL RIDE</span>
+        <h3>Innova Crysta</h3>
+        <p class="models">Toyota Innova Crysta</p>
+        <div class="fleet-specs">
+          <span>6-7 Passengers</span>
+          <span>•</span>
+          <span>5 Bags</span>
+          <span>•</span>
+          <span>Luxury Comfort</span>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <div class="field">
-      <label for="customerName">Your Name</label>
-      <input type="text" id="customerName" placeholder="Enter your name" required />
+  <!-- Why Choose TrueWay -->
+  <section class="section">
+    <div class="section-title">
+      <h2>Why Travel With TrueWay?</h2>
     </div>
-
-    <div class="field">
-      <label for="customerPhone">Mobile Number</label>
-      <input type="tel" id="customerPhone" placeholder="10-digit mobile number" required />
+    <div class="trust-grid">
+      <div class="trust-item">
+        <h4>Local Himachal Expertise</h4>
+        <p>Our drivers are born and trained on mountain roads, ensuring safe driving in all weather conditions.</p>
+      </div>
+      <div class="trust-item">
+        <h4>24/7 Airport Punctuality</h4>
+        <p>We track your flight timings at Delhi & Chandigarh Airports so your cab is ready when you land.</p>
+      </div>
+      <div class="trust-item">
+        <h4>No Hidden Surprises</h4>
+        <p>Clear fare estimates upfront with flexible, negotiable pricing for round trips and Himachal tours.</p>
+      </div>
     </div>
+  </section>
 
-    <!-- Estimated Fare Box -->
-    <div class="fare-box">
-      <div class="fare-amount" id="fareDisplay">Enter Pickup & Drop to Check Fare</div>
-      <div class="fare-note">Estimated Fare (Toll, Parking & State Tax Extra as applicable)</div>
-    </div>
+  <!-- Footer -->
+  <footer>
+    <p><strong>TrueWay Cabs</strong> — Himachal Pradesh & Outstation Taxi Service</p>
+    <p style="margin-top:6px; font-size:12px;">Shimla • Manali • Dharamshala • Chandigarh Airport • Delhi Airport</p>
+  </footer>
 
-    <button type="submit" class="submit-btn">Book Now on WhatsApp</button>
-  </form>
-</div>
+  <script>
+    // APNA WHATSAPP & CALL NUMBER YAHAN DALEIN (91 + 10-digit number)
+    const WHATSAPP_NUMBER = "919592910864";
+    document.getElementById("headerCallBtn").href = "tel:+" + WHATSAPP_NUMBER;
 
-<script>
-  // 1. Apna WhatsApp number yahan dalein (91 + 10 digit number, bina + ya space ke)
-  const WHATSAPP_NUMBER = "91959291084";
+    let selectedTripType = "One Way";
 
-  let selectedTripType = "One Way";
+    const routeKm = {
+      "shimla-chandigarh airport": 115,
+      "shimla-chandigarh": 115,
+      "shimla-delhi airport": 365,
+      "shimla-delhi": 350,
+      "manali-chandigarh airport": 300,
+      "manali-chandigarh": 310,
+      "manali-delhi airport": 545,
+      "manali-delhi": 530,
+      "dharamshala / mcleod ganj-chandigarh airport": 245,
+      "dharamshala / mcleod ganj-chandigarh": 250,
+      "dharamshala / mcleod ganj-delhi airport": 495,
+      "dharamshala / mcleod ganj-delhi": 480,
+      "dalhousie-chandigarh airport": 310,
+      "dalhousie-delhi airport": 560,
+      "kullu-chandigarh airport": 260,
+      "kullu-delhi airport": 505,
+      "shimla-manali": 250,
+      "shimla-dharamshala / mcleod ganj": 260
+    };
 
-  // Route distance mapping (apne routes aur km yahan add kar sakte hain)
-  const routeKm = {
-    "delhi-jaipur": 280,
-    "delhi-agra": 230,
-    "delhi-chandigarh": 250,
-    "delhi-shimla": 350,
-    "delhi-manali": 530,
-    "delhi-haridwar": 220,
-    "gurgaon-jaipur": 260,
-    "chandigarh-manali": 310,
-    "chandigarh-shimla": 115
-  };
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const pickupSelect = document.getElementById("pickupSelect");
+    const pickupCustom = document.getElementById("pickupCustom");
+    const dropSelect = document.getElementById("dropSelect");
+    const dropCustom = document.getElementById("dropCustom");
+    const dropField = document.getElementById("dropField");
+    const packageField = document.getElementById("packageField");
+    const tourPackageSelect = document.getElementById("tourPackage");
+    const returnDateField = document.getElementById("returnDateField");
+    const cabTypeSelect = document.getElementById("cabType");
+    const fareDisplay = document.getElementById("fareDisplay");
 
-  const tabButtons = document.querySelectorAll(".tab-btn");
-  const dropField = document.getElementById("dropField");
-  const dropInput = document.getElementById("drop");
-  const packageField = document.getElementById("packageField");
-  const tourPackageSelect = document.getElementById("tourPackage");
-  const returnDateField = document.getElementById("returnDateField");
-  const pickupInput = document.getElementById("pickup");
-  const cabTypeSelect = document.getElementById("cabType");
-  const fareDisplay = document.getElementById("fareDisplay");
+    const today = new Date().toISOString().split("T")[0];
+    document.getElementById("pickupDate").setAttribute("min", today);
+    document.getElementById("returnDate").setAttribute("min", today);
 
-  // Past dates disable karne ke liye
-  const today = new Date().toISOString().split("T")[0];
-  document.getElementById("pickupDate").setAttribute("min", today);
-  document.getElementById("returnDate").setAttribute("min", today);
+    function getPickupValue() {
+      return pickupSelect.value === "Other" ? pickupCustom.value.trim() : pickupSelect.value.trim();
+    }
 
-  // 2. Tab Switching (One Way / Round Trip / Tour Package)
-  tabButtons.forEach((btn) => {
-    btn.addEventListener("click", function () {
-      tabButtons.forEach((b) => b.classList.remove("active"));
-      this.classList.add("active");
-      selectedTripType = this.getAttribute("data-type");
+    function getDropValue() {
+      if (selectedTripType === "Tour Package") return tourPackageSelect.value;
+      return dropSelect.value === "Other" ? dropCustom.value.trim() : dropSelect.value.trim();
+    }
 
-      if (selectedTripType === "One Way") {
-        dropField.classList.remove("hidden");
-        dropInput.required = true;
-        packageField.classList.add("hidden");
-        returnDateField.classList.add("hidden");
-      } else if (selectedTripType === "Round Trip") {
-        dropField.classList.remove("hidden");
-        dropInput.required = true;
-        packageField.classList.add("hidden");
-        returnDateField.classList.remove("hidden");
-      } else if (selectedTripType === "Tour Package") {
-        dropField.classList.add("hidden");
-        dropInput.required = false;
-        packageField.classList.remove("hidden");
-        returnDateField.classList.remove("hidden");
-      }
+    function syncChips(type, value) {
+      document.querySelectorAll(`.chip[data-target="${type}"]`).forEach((chip) => {
+        chip.classList.toggle("active", chip.getAttribute("data-val") === value);
+      });
+    }
+
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", function () {
+        const target = this.getAttribute("data-target");
+        const val = this.getAttribute("data-val");
+        if (target === "pickup") {
+          pickupSelect.value = val;
+          pickupCustom.classList.add("hidden");
+          pickupCustom.required = false;
+          syncChips("pickup", val);
+        } else {
+          dropSelect.value = val;
+          dropCustom.classList.add("hidden");
+          dropCustom.required = false;
+          syncChips("drop", val);
+        }
+        calculateFare();
+      });
+    });
+
+    // Quick route card click handler
+    function quickRoute(pickupVal, dropVal) {
+      // Switch to One Way tab
+      tabButtons.forEach((b) => b.classList.toggle("active", b.getAttribute("data-type") === "One Way"));
+      selectedTripType = "One Way";
+      dropField.classList.remove("hidden");
+      packageField.classList.add("hidden");
+      returnDateField.classList.add("hidden");
+
+      pickupSelect.value = pickupVal;
+      dropSelect.value = dropVal;
+      pickupCustom.classList.add("hidden");
+      dropCustom.classList.add("hidden");
+      syncChips("pickup", pickupVal);
+      syncChips("drop", dropVal);
+      calculateFare();
+
+      document.getElementById("book-now").scrollIntoView({ behavior: "smooth" });
+    }
+
+    pickupSelect.addEventListener("change", function () {
+      const isOther = this.value === "Other";
+      pickupCustom.classList.toggle("hidden", !isOther);
+      pickupCustom.required = isOther;
+      syncChips("pickup", this.value);
       calculateFare();
     });
-  });
 
-  // 3. Estimated Fare Calculation
-  function calculateFare() {
-    const pickup = pickupInput.value.trim().toLowerCase();
-    const drop = dropInput.value.trim().toLowerCase();
-    const rate = Number(cabTypeSelect.selectedOptions[0].getAttribute("data-rate"));
+    dropSelect.addEventListener("change", function () {
+      const isOther = this.value === "Other";
+      dropCustom.classList.toggle("hidden", !isOther);
+      dropCustom.required = isOther && selectedTripType !== "Tour Package";
+      syncChips("drop", this.value);
+      calculateFare();
+    });
 
-    if (selectedTripType === "Tour Package") {
-      const pkg = tourPackageSelect.value;
-      fareDisplay.textContent = pkg ? pkg : "Select a Tour Package to Check Fare";
-      return;
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", function () {
+        tabButtons.forEach((b) => b.classList.remove("active"));
+        this.classList.add("active");
+        selectedTripType = this.getAttribute("data-type");
+
+        if (selectedTripType === "One Way") {
+          dropField.classList.remove("hidden");
+          dropSelect.required = true;
+          dropCustom.required = dropSelect.value === "Other";
+          packageField.classList.add("hidden");
+          returnDateField.classList.add("hidden");
+        } else if (selectedTripType === "Round Trip") {
+          dropField.classList.remove("hidden");
+          dropSelect.required = true;
+          dropCustom.required = dropSelect.value === "Other";
+          packageField.classList.add("hidden");
+          returnDateField.classList.remove("hidden");
+        } else if (selectedTripType === "Tour Package") {
+          dropField.classList.add("hidden");
+          dropSelect.required = false;
+          dropCustom.required = false;
+          packageField.classList.remove("hidden");
+          returnDateField.classList.remove("hidden");
+        }
+        calculateFare();
+      });
+    });
+
+    function calculateFare() {
+      const pickup = getPickupValue().toLowerCase();
+      const drop = getDropValue().toLowerCase();
+      const rate = Number(cabTypeSelect.selectedOptions[0].getAttribute("data-rate"));
+
+      if (selectedTripType === "Tour Package") {
+        if (!pickup) {
+          fareDisplay.textContent = "Select Pickup for Himachal Tour";
+          return;
+        }
+        const basePkgFare = rate === 13 ? 14000 : rate === 17 ? 18500 : 23000;
+        fareDisplay.textContent = `₹${basePkgFare.toLocaleString("en-IN")} (Himachal Tour)`;
+        return;
+      }
+
+      if (!pickup || !drop) {
+        fareDisplay.textContent = "Select Pickup & Drop to Check Fare";
+        return;
+      }
+
+      const key1 = `${pickup}-${drop}`;
+      const key2 = `${drop}-${pickup}`;
+      let km = routeKm[key1] || routeKm[key2] || 200;
+
+      if (selectedTripType === "Round Trip") {
+        km = km * 2;
+      }
+
+      const estimatedFare = km * rate;
+      fareDisplay.textContent = `₹${estimatedFare.toLocaleString("en-IN")} (Approx. ${km} km)`;
     }
 
-    if (!pickup || !drop) {
-      fareDisplay.textContent = "Enter Pickup & Drop to Check Fare";
-      return;
-    }
+    pickupCustom.addEventListener("input", calculateFare);
+    dropCustom.addEventListener("input", calculateFare);
+    cabTypeSelect.addEventListener("change", calculateFare);
 
-    const key1 = `${pickup}-${drop}`;
-    const key2 = `${drop}-${pickup}`;
-    // Agar route list mein nahi hai to default 250 km minimum billing
-    let km = routeKm[key1] || routeKm[key2] || 250;
+    document.getElementById("bookingForm").addEventListener("submit", function (e) {
+      e.preventDefault();
 
-    if (selectedTripType === "Round Trip") {
-      km = km * 2;
-    }
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const pickup = getPickupValue();
+      const drop = getDropValue();
+      const cab = cabTypeSelect.value;
+      const pickupDate = document.getElementById("pickupDate").value;
+      const returnDate = document.getElementById("returnDate").value;
+      const fare = fareDisplay.textContent;
 
-    const estimatedFare = km * rate;
-    fareDisplay.textContent = `₹${estimatedFare.toLocaleString("en-IN")} (Approx. ${km} km)`;
-  }
+      let message = `*New Booking Request - TrueWay Cabs*\n\n`;
+      message += `*Trip Type:* ${selectedTripType}\n`;
+      message += `*Name:* ${name}\n`;
+      message += `*Phone:* ${phone}\n`;
+      message += `*Pickup:* ${pickup}\n`;
+      message += `*${selectedTripType === "Tour Package" ? "Package" : "Drop"}:* ${drop}\n`;
+      message += `*Cab:* ${cab}\n`;
+      message += `*Pickup Date:* ${pickupDate}\n`;
+      if (selectedTripType !== "One Way" && returnDate) {
+        message += `*Return Date:* ${returnDate}\n`;
+      }
+      message += `*Estimated Fare:* ${fare}\n`;
+      message += `Toll, Parking & State Tax Extra as applicable.\n`;
+      message += `*Note:* Price will be negotiable`;
 
-  pickupInput.addEventListener("input", calculateFare);
-  dropInput.addEventListener("input", calculateFare);
-  cabTypeSelect.addEventListener("change", calculateFare);
-  tourPackageSelect.addEventListener("change", calculateFare);
-
-  // 4. WhatsApp Redirect on Submit
-  document.getElementById("bookingForm").addEventListener("submit", function (e) {
-    e.preventDefault();
-
-    const name = document.getElementById("customerName").value.trim();
-    const phone = document.getElementById("customerPhone").value.trim();
-    const pickup = pickupInput.value.trim();
-    const drop = selectedTripType === "Tour Package" ? tourPackageSelect.value : dropInput.value.trim();
-    const cab = cabTypeSelect.value;
-    const pickupDate = document.getElementById("pickupDate").value;
-    const returnDate = document.getElementById("returnDate").value;
-    const fare = fareDisplay.textContent;
-
-    let message = `*New Booking Request - TrueWay*\n\n`;
-    message += `*Trip Type:* ${selectedTripType}\n`;
-    message += `*Name:* ${name}\n`;
-    message += `*Phone:* ${phone}\n`;
-    message += `*Pickup:* ${pickup}\n`;
-    message += `*${selectedTripType === "Tour Package" ? "Package" : "Drop"}:* ${drop}\n`;
-    message += `*Cab:* ${cab}\n`;
-    message += `*Pickup Date:* ${pickupDate}\n`;
-    if (selectedTripType !== "One Way" && returnDate) {
-      message += `*Return Date:* ${returnDate}\n`;
-    }
-    message += `*Estimated Fare:* ${fare}`;
-
-    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-    window.location.href = whatsappUrl;
-  });
-</script>
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.location.href = whatsappUrl;
+    });
+  </script>
 
 </body>
 </html>
