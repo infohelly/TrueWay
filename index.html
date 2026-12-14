@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TrueWay Cabs | Reliable Taxi, Airport & Outstation Service</title>
+  <title>TrueWay Cabs | Himachal, Chandigarh Airport & Outstation Taxi Service</title>
+  <meta name="description" content="24/7 reliable cab service for Chandigarh Airport, Kharar/Mohali, Delhi Airport, Amritsar, Pathankot, Dharamshala, McLeodganj, Kangra, Palampur, and Dalhousie." />
+  <meta property="og:title" content="TrueWay Cabs | Himachal & Airport Taxi Booking" />
+  <meta property="og:description" content="Clean cars, transparent route fares, Himachal tour packages & instant WhatsApp booking." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1000&q=75" />
+
   <link rel="preload" as="image" href="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=800&q=75" />
   <link rel="preload" as="image" href="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=75" />
   <link rel="preload" as="image" href="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=75" />
@@ -402,7 +408,7 @@
     }
 
     .active-leg-pill {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: #e2e8f0;
       background: rgba(255, 255, 255, 0.06);
       padding: 0.35rem 0.85rem;
@@ -417,8 +423,8 @@
     .showcase-svg-wrap {
       width: 100%;
       border-radius: 12px;
-      background: rgba(2, 6, 23, 0.45);
-      border: 1px solid rgba(148, 163, 184, 0.15);
+      background: rgba(2, 6, 23, 0.5);
+      border: 1px solid rgba(148, 163, 184, 0.16);
       padding: 0.4rem;
     }
 
@@ -507,6 +513,22 @@
       padding: 1.45rem;
       border: 1px solid var(--border);
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .car-spec-list {
+      list-style: none;
+      margin-top: 0.7rem;
+      font-size: 0.88rem;
+      color: var(--gray);
+    }
+
+    .car-spec-list li {
+      padding: 0.25rem 0;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+
+    .car-spec-list li:last-child {
+      border-bottom: none;
     }
 
     /* Popular Route & Package Cards */
@@ -712,7 +734,7 @@
     <nav class="nav-links">
       <a href="#network-showcase">Our Network</a>
       <a href="#routes">Popular Routes</a>
-      <a href="#why-us">Why Us</a>
+      <a href="#fleet">Vehicles</a>
       <a href="#faq">FAQ</a>
       <a href="tel:+919876543210" class="call-btn">Call Now</a>
     </nav>
@@ -878,31 +900,36 @@
     </div>
   </section>
 
-  <!-- Visual Showcase Network Map (Standalone Animated Display) -->
+  <!-- Visual Showcase Network Map (Standalone Animated Display with State Outlines & 2 Cabs) -->
   <section id="network-showcase">
     <div class="section-title">
       <h2>Our Himachal & Airport Service Network</h2>
-      <p>Dedicated cabs connecting Delhi, Chandigarh, Mohali, Amritsar &amp; Pathankot to Himachal hills</p>
+      <p>Dedicated cabs across Himachal Pradesh, Punjab, Tricity &amp; Delhi corridors</p>
     </div>
 
     <div class="showcase-map-card">
       <div class="showcase-topbar">
-        <span class="live-badge"><span class="live-dot"></span> TrueWay Cabs Active Corridor</span>
-        <div class="active-leg-pill" id="liveCabStatus">On Route: <strong>Delhi Airport → Chandigarh Airport</strong></div>
+        <span class="live-badge"><span class="live-dot"></span> TrueWay Cabs Live Corridor Preview</span>
+        <div class="active-leg-pill" id="liveCabStatus">
+          Hills Cab: <strong>Dharamshala → McLeodganj</strong> • Highway Cab: <strong>Chandigarh → Pathankot</strong>
+        </div>
       </div>
 
       <div class="showcase-svg-wrap">
-        <svg viewBox="0 0 820 400" role="img" aria-label="TrueWay Cabs Animated Route Network Showcase">
+        <svg viewBox="0 0 820 410" role="img" aria-label="TrueWay Cabs Regional Route Network with State Outlines">
           <defs>
-            <radialGradient id="himachalGlow" cx="65%" cy="32%" r="48%">
-              <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.24" />
+            <radialGradient id="himachalGlow" cx="68%" cy="28%" r="48%">
+              <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.22" />
               <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
             </radialGradient>
-            <radialGradient id="gatewayGlow" cx="35%" cy="75%" r="48%">
-              <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.16" />
-              <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
-            </radialGradient>
-            <filter id="cabGlow" x="-40%" y="-40%" width="180%" height="180%">
+            <filter id="cabGlowAmber" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="3.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <filter id="cabGlowTeal" x="-40%" y="-40%" width="180%" height="180%">
               <feGaussianBlur stdDeviation="3.5" result="blur" />
               <feMerge>
                 <feMergeNode in="blur" />
@@ -911,128 +938,146 @@
             </filter>
           </defs>
 
-          <!-- Background Topographic Contour Grid -->
-          <rect width="820" height="400" fill="url(#himachalGlow)" />
-          <rect width="820" height="400" fill="url(#gatewayGlow)" />
+          <rect width="820" height="410" fill="url(#himachalGlow)" />
 
-          <!-- Subtle Mountain Ridge & Contour Lines -->
-          <path d="M 310 55 Q 520 20 760 85" fill="none" stroke="rgba(45, 212, 191, 0.16)" stroke-width="1.2" stroke-dasharray="5 5" />
-          <path d="M 270 110 Q 510 75 780 145" fill="none" stroke="rgba(45, 212, 191, 0.14)" stroke-width="1.2" stroke-dasharray="5 5" />
-          <path d="M 80 280 Q 420 250 760 330" fill="none" stroke="rgba(245, 158, 11, 0.12)" stroke-width="1.2" stroke-dasharray="6 6" />
+          <!-- Subtle State Outlines: Himachal Pradesh, Punjab, Haryana & Delhi NCR -->
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Himachal Pradesh Outline -->
+            <path d="M 245 25 Q 430 15 655 58 Q 745 92 735 162 Q 620 192 465 165 Q 345 135 245 92 Z"
+                  fill="rgba(45, 212, 191, 0.05)" stroke="rgba(45, 212, 191, 0.26)" stroke-width="1.5" stroke-dasharray="6 4" />
+            <!-- Punjab Outline -->
+            <path d="M 65 155 Q 190 120 295 165 Q 395 198 465 228 L 415 292 Q 250 285 65 245 Z"
+                  fill="rgba(245, 158, 11, 0.04)" stroke="rgba(245, 158, 11, 0.22)" stroke-width="1.4" stroke-dasharray="6 4" />
+            <!-- Haryana & Delhi NCR Outline -->
+            <path d="M 415 292 L 545 255 Q 690 295 725 385 L 435 385 Z"
+                  fill="rgba(148, 163, 184, 0.04)" stroke="rgba(148, 163, 184, 0.22)" stroke-width="1.4" stroke-dasharray="6 4" />
+          </g>
 
-          <!-- Zone Titles -->
-          <text x="530" y="36" fill="#2dd4bf" font-size="11" font-weight="800" letter-spacing="1.2" opacity="0.9">▲ HIMACHAL HILL DESTINATIONS</text>
-          <text x="48" y="376" fill="#fbbf24" font-size="11" font-weight="800" letter-spacing="1.2" opacity="0.85">● AIRPORT &amp; HIGHWAY GATEWAYS</text>
+          <!-- State Watermark Labels -->
+          <text x="645" y="62" text-anchor="end" fill="rgba(45, 212, 191, 0.42)" font-size="13" font-weight="800" letter-spacing="1.5">HIMACHAL PRADESH</text>
+          <text x="85" y="182" fill="rgba(251, 191, 36, 0.34)" font-size="13" font-weight="800" letter-spacing="1.5">PUNJAB</text>
+          <text x="545" y="318" fill="rgba(148, 163, 184, 0.32)" font-size="12" font-weight="800" letter-spacing="1.4">HARYANA &amp; DELHI NCR</text>
 
-          <!-- All Secondary Connected Corridors -->
-          <g stroke="rgba(148, 163, 184, 0.28)" stroke-width="2" fill="none">
-            <path d="M 650 345 Q 555 295 495 258" />
+          <!-- Secondary Connected Corridors -->
+          <g stroke="rgba(148, 163, 184, 0.24)" stroke-width="1.8" fill="none">
+            <path d="M 650 350 Q 555 295 495 258" />
             <path d="M 495 258 L 435 238" />
             <path d="M 435 238 Q 275 260 120 218" />
             <path d="M 120 218 L 265 162" />
             <path d="M 435 238 Q 345 198 265 162" />
-            <path d="M 265 162 L 320 74" />
-            <path d="M 320 74 L 485 68" />
-            <path d="M 485 68 L 502 102" />
-            <path d="M 502 102 L 515 142" />
-            <path d="M 515 142 L 625 132" />
             <path d="M 435 238 Q 485 192 515 142" />
             <path d="M 265 162 L 515 142" />
           </g>
 
-          <!-- Highlighted Main Circuit Track Along Which the Cab Travels -->
-          <path id="cabCircuitTrack"
-                d="M 650 345 L 495 258 L 435 238 L 120 218 L 265 162 L 320 74 L 485 68 L 502 102 L 515 142 L 625 132 L 495 258 L 650 345"
+          <!-- Loop 1 Track: Himachal Hills Circuit (Amber Cab) -->
+          <path id="hillsLoopTrack"
+                d="M 502 102 L 485 68 L 320 74 L 265 162 L 515 142 L 625 132 L 502 102"
                 fill="none"
                 stroke="#f59e0b"
-                stroke-width="3"
+                stroke-width="2.8"
                 stroke-linecap="round"
                 stroke-linejoin="round"
                 class="animated-highway"
-                opacity="0.88" />
+                opacity="0.9" />
+
+          <!-- Loop 2 Track: Delhi - Tricity - Punjab Corridor (Teal Cab) -->
+          <path id="highwayLoopTrack"
+                d="M 650 350 L 495 258 L 435 238 L 120 218 L 265 162 L 435 238 L 495 258 L 650 350"
+                fill="none"
+                stroke="#2dd4bf"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="animated-highway"
+                opacity="0.82" />
 
           <!-- City Pins & Labels -->
-          <!-- 1. Delhi Airport -->
+          <!-- Delhi Airport -->
           <g>
-            <circle cx="650" cy="345" r="10" fill="rgba(245, 158, 11, 0.25)" class="city-pulse" />
-            <circle cx="650" cy="345" r="5.5" fill="#f59e0b" stroke="#0f172a" stroke-width="2" />
-            <text x="664" y="349" fill="#f8fafc" font-size="12" font-weight="700">Delhi Airport</text>
+            <circle cx="650" cy="350" r="10" fill="rgba(245, 158, 11, 0.24)" class="city-pulse" />
+            <circle cx="650" cy="350" r="5.5" fill="#f59e0b" stroke="#0f172a" stroke-width="2" />
+            <text x="664" y="354" fill="#f8fafc" font-size="12" font-weight="700">Delhi Airport</text>
           </g>
 
-          <!-- 2. Chandigarh Airport -->
+          <!-- Chandigarh Airport -->
           <g>
-            <circle cx="495" cy="258" r="10" fill="rgba(245, 158, 11, 0.25)" class="city-pulse" />
+            <circle cx="495" cy="258" r="10" fill="rgba(245, 158, 11, 0.24)" class="city-pulse" />
             <circle cx="495" cy="258" r="5.5" fill="#f59e0b" stroke="#0f172a" stroke-width="2" />
             <text x="509" y="263" fill="#f8fafc" font-size="12" font-weight="700">Chandigarh Airport</text>
           </g>
 
-          <!-- 3. Kharar / Mohali -->
+          <!-- Kharar / Mohali -->
           <g>
             <circle cx="435" cy="238" r="5.5" fill="#f59e0b" stroke="#0f172a" stroke-width="2" />
             <text x="422" y="226" text-anchor="end" fill="#fde68a" font-size="11.5" font-weight="700">Kharar / Mohali</text>
           </g>
 
-          <!-- 4. Amritsar -->
+          <!-- Amritsar -->
           <g>
             <circle cx="120" cy="218" r="5.5" fill="#f59e0b" stroke="#0f172a" stroke-width="2" />
             <text x="120" y="238" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">Amritsar</text>
           </g>
 
-          <!-- 5. Pathankot -->
+          <!-- Pathankot -->
           <g>
             <circle cx="265" cy="162" r="5.5" fill="#f59e0b" stroke="#0f172a" stroke-width="2" />
             <text x="251" y="160" text-anchor="end" fill="#f8fafc" font-size="12" font-weight="700">Pathankot</text>
           </g>
 
-          <!-- 6. Dalhousie -->
+          <!-- Dalhousie -->
           <g>
-            <circle cx="320" cy="74" r="10" fill="rgba(45, 212, 191, 0.25)" class="city-pulse" />
+            <circle cx="320" cy="74" r="10" fill="rgba(45, 212, 191, 0.24)" class="city-pulse" />
             <circle cx="320" cy="74" r="5.5" fill="#2dd4bf" stroke="#0f172a" stroke-width="2" />
             <text x="320" y="58" text-anchor="middle" fill="#99f6e4" font-size="12" font-weight="700">Dalhousie</text>
           </g>
 
-          <!-- 7. McLeodganj -->
+          <!-- McLeodganj -->
           <g>
             <circle cx="485" cy="68" r="5.5" fill="#2dd4bf" stroke="#0f172a" stroke-width="2" />
             <text x="485" y="53" text-anchor="middle" fill="#99f6e4" font-size="12" font-weight="700">McLeodganj</text>
           </g>
 
-          <!-- 8. Dharamshala -->
+          <!-- Dharamshala -->
           <g>
-            <circle cx="502" cy="102" r="10" fill="rgba(45, 212, 191, 0.25)" class="city-pulse" />
+            <circle cx="502" cy="102" r="10" fill="rgba(45, 212, 191, 0.24)" class="city-pulse" />
             <circle cx="502" cy="102" r="5.5" fill="#2dd4bf" stroke="#0f172a" stroke-width="2" />
             <text x="516" y="105" fill="#f8fafc" font-size="12" font-weight="700">Dharamshala</text>
           </g>
 
-          <!-- 9. Kangra (Gaggal Airport) -->
+          <!-- Kangra (Gaggal Airport) -->
           <g>
             <circle cx="515" cy="142" r="5.5" fill="#2dd4bf" stroke="#0f172a" stroke-width="2" />
             <text x="515" y="161" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="700">Kangra (Gaggal Airport)</text>
           </g>
 
-          <!-- 10. Palampur -->
+          <!-- Palampur -->
           <g>
             <circle cx="625" cy="132" r="5.5" fill="#2dd4bf" stroke="#0f172a" stroke-width="2" />
             <text x="639" y="136" fill="#99f6e4" font-size="12" font-weight="700">Palampur</text>
           </g>
 
-          <!-- Moving Animated Cab Marker -->
-          <g id="movingCabGroup" filter="url(#cabGlow)">
-            <circle cx="0" cy="0" r="13" fill="rgba(245, 158, 11, 0.28)" />
-            <rect x="-11" y="-6.5" width="22" height="13" rx="4" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5" />
-            <rect x="-5" y="-4" width="10" height="8" rx="2" fill="#0f172a" />
-            <circle cx="9.5" cy="-3.5" r="1.4" fill="#fef08a" />
-            <circle cx="9.5" cy="3.5" r="1.4" fill="#fef08a" />
+          <!-- Moving Cab #1 (Amber - Himachal Hills) -->
+          <g id="movingCabHills" filter="url(#cabGlowAmber)">
+            <circle cx="0" cy="0" r="12" fill="rgba(245, 158, 11, 0.28)" />
+            <rect x="-10.5" y="-6" width="21" height="12" rx="4" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5" />
+            <rect x="-4.5" y="-3.5" width="9" height="7" rx="2" fill="#0f172a" />
+          </g>
+
+          <!-- Moving Cab #2 (Teal - Highway & Airport Corridor) -->
+          <g id="movingCabHighway" filter="url(#cabGlowTeal)">
+            <circle cx="0" cy="0" r="12" fill="rgba(45, 212, 191, 0.26)" />
+            <rect x="-10.5" y="-6" width="21" height="12" rx="4" fill="#2dd4bf" stroke="#0f172a" stroke-width="1.5" />
+            <rect x="-4.5" y="-3.5" width="9" height="7" rx="2" fill="#0f172a" />
           </g>
         </svg>
       </div>
 
       <div class="showcase-footer-strip">
         <div class="legend-row">
-          <span class="legend-item"><span class="dot-hill-glow"></span> Himachal Hill Stops</span>
-          <span class="legend-item"><span class="dot-gateway-glow"></span> Airport &amp; Rail Hubs</span>
+          <span class="legend-item"><span class="dot-gateway-glow"></span> Highway &amp; Airport Cab</span>
+          <span class="legend-item"><span class="dot-hill-glow"></span> Himachal Hill Cab</span>
         </div>
-        <span>100% Focused North-India &amp; Himachal Cab Network</span>
+        <span>Visual Network Preview • Focused Himachal &amp; North-India Hubs</span>
       </div>
     </div>
   </section>
@@ -1045,6 +1090,46 @@
     </div>
 
     <div class="grid-3" id="dealsGrid"></div>
+  </section>
+
+  <!-- Vehicle Comparison -->
+  <section id="fleet" style="padding-top: 0;">
+    <div class="section-title">
+      <h2>Choose The Right Cab For Your Trip</h2>
+      <p>Clean, AC vehicles suited for solo airport drops, couples, and hill families</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>Dzire / Etios (Sedan)</h3>
+        <p>Budget-friendly &amp; nimble on hill turns for quick airport and outstation travel.</p>
+        <ul class="car-spec-list">
+          <li><strong>Seating:</strong> Up to 4 Passengers</li>
+          <li><strong>Luggage:</strong> 2 Medium Bags</li>
+          <li><strong>Best For:</strong> Solo, Couples &amp; Airport Drops</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Ertiga (6/7-Seater MPV)</h3>
+        <p>Extra legroom and comfortable cabin for family holidays and multi-day tours.</p>
+        <ul class="car-spec-list">
+          <li><strong>Seating:</strong> Up to 6 Passengers</li>
+          <li><strong>Luggage:</strong> 2–3 Bags (with folded row)</li>
+          <li><strong>Best For:</strong> Families &amp; Himachal Tours</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Innova / Innova Crysta</h3>
+        <p>Spacious, high-comfort SUV for long highway runs and Himachal mountain roads.</p>
+        <ul class="car-spec-list">
+          <li><strong>Seating:</strong> Up to 6–7 Passengers</li>
+          <li><strong>Luggage:</strong> Generous Boot Space</li>
+          <li><strong>Best For:</strong> Long Routes, Delhi/Chandigarh &amp; Groups</li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <!-- Why Choose Us -->
@@ -1609,43 +1694,59 @@
       }
     }
 
-    // Standalone Showcase Cab Animation (Pure Visual Display)
+    // Standalone Dual-Cab Showcase Animation (Pure Visual Display)
     function startShowcaseCabAnimation() {
-      const track = document.getElementById("cabCircuitTrack");
-      const cab = document.getElementById("movingCabGroup");
+      const hillsTrack = document.getElementById("hillsLoopTrack");
+      const highwayTrack = document.getElementById("highwayLoopTrack");
+      const hillsCab = document.getElementById("movingCabHills");
+      const highwayCab = document.getElementById("movingCabHighway");
       const statusEl = document.getElementById("liveCabStatus");
-      if (!track || !cab) return;
+      if (!hillsTrack || !highwayTrack || !hillsCab || !highwayCab) return;
 
-      const totalLen = track.getTotalLength();
-      const legLabels = [
+      const hillsLen = hillsTrack.getTotalLength();
+      const highwayLen = highwayTrack.getTotalLength();
+
+      const hillsLegs = [
+        "Dharamshala → McLeodganj",
+        "McLeodganj → Dalhousie",
+        "Dalhousie → Pathankot",
+        "Pathankot → Kangra Airport",
+        "Kangra → Palampur",
+        "Palampur → Dharamshala"
+      ];
+
+      const highwayLegs = [
         "Delhi Airport → Chandigarh Airport",
         "Chandigarh Airport → Kharar / Mohali",
         "Kharar / Mohali → Amritsar",
         "Amritsar → Pathankot",
-        "Pathankot → Dalhousie",
-        "Dalhousie → McLeodganj",
-        "McLeodganj → Dharamshala",
-        "Dharamshala → Kangra (Gaggal Airport)",
-        "Kangra → Palampur",
-        "Palampur → Chandigarh & Delhi"
+        "Pathankot → Mohali & Chandigarh",
+        "Chandigarh → Delhi Airport"
       ];
 
       let startTs = null;
-      const durationMs = 24000;
+
+      function positionOnPath(trackEl, cabEl, len, progress) {
+        const dist = progress * len;
+        const pt = trackEl.getPointAtLength(dist);
+        const ahead = trackEl.getPointAtLength(Math.min(len, dist + 3));
+        const angle = Math.atan2(ahead.y - pt.y, ahead.x - pt.x) * (180 / Math.PI);
+        cabEl.setAttribute("transform", `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${angle.toFixed(1)})`);
+      }
 
       function animateFrame(ts) {
         if (!startTs) startTs = ts;
-        const progress = ((ts - startTs) % durationMs) / durationMs;
-        const dist = progress * totalLen;
-        const pt = track.getPointAtLength(dist);
-        const ahead = track.getPointAtLength(Math.min(totalLen, dist + 3));
-        const angle = Math.atan2(ahead.y - pt.y, ahead.x - pt.x) * (180 / Math.PI);
+        const elapsed = ts - startTs;
+        const hProg = (elapsed % 20000) / 20000;
+        const wProg = (elapsed % 26000) / 26000;
 
-        cab.setAttribute("transform", `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${angle.toFixed(1)})`);
+        positionOnPath(hillsTrack, hillsCab, hillsLen, hProg);
+        positionOnPath(highwayTrack, highwayCab, highwayLen, wProg);
 
         if (statusEl) {
-          const idx = Math.min(legLabels.length - 1, Math.floor(progress * legLabels.length));
-          statusEl.innerHTML = `On Route: <strong>${legLabels[idx]}</strong>`;
+          const hLeg = hillsLegs[Math.min(hillsLegs.length - 1, Math.floor(hProg * hillsLegs.length))];
+          const wLeg = highwayLegs[Math.min(highwayLegs.length - 1, Math.floor(wProg * highwayLegs.length))];
+          statusEl.innerHTML = `Hills Cab: <strong>${hLeg}</strong> • Highway Cab: <strong>${wLeg}</strong>`;
         }
 
         requestAnimationFrame(animateFrame);
