@@ -329,4 +329,489 @@
     th, td {
       padding: 0.95rem 1rem;
       text-align: left;
-      border-bottom: 1px solid var(--border
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--dark);
+      color: var(--white);
+      font-size: 0.9rem;
+    }
+
+    /* Reviews */
+    .stars {
+      color: #f59e0b;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .reviewer {
+      margin-top: 0.9rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    details {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+    }
+
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    details p {
+      margin-top: 0.6rem;
+      color: var(--gray);
+      font-size: 0.93rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: #94a3b8;
+      padding: 2.5rem 5%;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    footer strong {
+      color: var(--white);
+    }
+
+    /* Mobile Bottom Bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 0.6rem;
+      gap: 0.6rem;
+      z-index: 1000;
+    }
+
+    .mobile-bar a {
+      flex: 1;
+      text-align: center;
+      padding: 0.65rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .m-call {
+      background: var(--primary);
+      color: var(--dark);
+    }
+
+    .m-wa {
+      background: var(--whatsapp);
+      color: var(--white);
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .nav-links a:not(.call-btn) {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-text h1 {
+        font-size: 1.9rem;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-group.full, .fare-box, .submit-btn {
+        grid-column: span 1;
+      }
+      .mobile-bar {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="logo">TrueWay<span>Cabs</span></a>
+    <nav class="nav-links">
+      <a href="#why-us">Why Us</a>
+      <a href="#fleet">Fleet & Rates</a>
+      <a href="#routes">Routes</a>
+      <a href="#faq">FAQ</a>
+      <a href="tel:+919876543210" class="call-btn">Call Now</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <span class="hero-tag">24/7 Local, Airport & Outstation Cabs</span>
+      <h1>Comfortable Rides & Transparent Fares Every Time</h1>
+      <p>Book clean, well-maintained sedans, SUVs, and Innova cabs with polite drivers. Instant confirmation on WhatsApp with zero hidden charges.</p>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <strong>24/7</strong>
+          <span>Pickup & Support</span>
+        </div>
+        <div class="stat">
+          <strong>4.9 ★</strong>
+          <span>Customer Rating</span>
+        </div>
+        <div class="stat">
+          <strong>₹11/km*</strong>
+          <span>Starting Fare</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="booking-card" id="book-form">
+      <h2>Instant Cab & Fare Estimate</h2>
+      <form id="bookingForm" class="form-grid">
+        <div class="form-group">
+          <label for="tripType">Trip Type</label>
+          <select id="tripType" required>
+            <option value="One-Way Outstation">One-Way Outstation</option>
+            <option value="Round Trip">Round Trip</option>
+            <option value="Airport Transfer">Airport Pickup / Drop</option>
+            <option value="Local Package">Local Package (8 Hr / 80 Km)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="carType">Select Vehicle</label>
+          <select id="carType" required>
+            <option value="sedan" data-name="Sedan (Dzire / Amaze)" data-rate="11" data-allowance="300">Sedan - ₹11/km</option>
+            <option value="suv" data-name="SUV (Maruti Ertiga)" data-rate="15" data-allowance="300">SUV (Ertiga) - ₹15/km</option>
+            <option value="innova" data-name="Innova Crysta" data-rate="18" data-allowance="400">Innova Crysta - ₹18/km</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="pickup">Pickup Location</label>
+          <input type="text" id="pickup" placeholder="e.g., Kharar / Chandigarh" required />
+        </div>
+
+        <div class="form-group">
+          <label for="drop">Drop Location</label>
+          <input type="text" id="drop" placeholder="e.g., Delhi Airport / Shimla" required />
+        </div>
+
+        <div class="form-group">
+          <label for="distance">Approx. Distance (Km)</label>
+          <input type="number" id="distance" min="10" max="5000" value="250" required />
+        </div>
+
+        <div class="form-group">
+          <label for="days">Trip Days</label>
+          <input type="number" id="days" min="1" max="30" value="1" required />
+        </div>
+
+        <div class="form-group">
+          <label for="date">Pickup Date</label>
+          <input type="date" id="date" required />
+        </div>
+
+        <div class="form-group">
+          <label for="time">Pickup Time</label>
+          <input type="time" id="time" value="08:00" required />
+        </div>
+
+        <div class="form-group full">
+          <label for="phone">Your Mobile Number</label>
+          <input type="tel" id="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required />
+        </div>
+
+        <div class="fare-box">
+          <div class="fare-top">
+            <span>Estimated Fare:</span>
+            <span id="estimatedFare">₹3,050</span>
+          </div>
+          <div class="fare-sub" id="fareBreakdown">
+            Includes ~250 km + 1 day driver allowance (₹300). Toll & parking extra.
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">Confirm on WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section id="why-us">
+    <div class="section-title">
+      <h2>Why Customers Choose TrueWay Cabs</h2>
+      <p>Built for safe family travel, punctual airport drops, and stress-free outstation trips</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>Transparent Billing</h3>
+        <p style="color: var(--gray); font-size: 0.93rem;">Per-km rates, driver allowance, and exclusions are clear upfront—no last-minute surprises.</p>
+      </div>
+      <div class="card">
+        <h3>Clean & Sanitized Cars</h3>
+        <p style="color: var(--gray); font-size: 0.93rem;">Regularly serviced AC vehicles with comfortable seating and sufficient luggage space.</p>
+      </div>
+      <div class="card">
+        <h3>Verified & Polite Drivers</h3>
+        <p style="color: var(--gray); font-size: 0.93rem;">Experienced route drivers who prioritize safe speeds, on-time arrival, and helpful service.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fleet & Rates -->
+  <section id="fleet" style="padding-top: 0;">
+    <div class="section-title">
+      <h2>Fleet & Tariff</h2>
+      <p>Choose the right vehicle for solo travel, family outings, or group trips</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card fleet-card">
+        <h3>Sedan (Dzire / Amaze)</h3>
+        <div class="price">₹11 / km</div>
+        <ul>
+          <li>4 Passengers + 2 Medium Bags</li>
+          <li>Air Conditioned & Clean Cabin</li>
+          <li>Driver Allowance: ₹300 / day</li>
+          <li>Min. Outstation Billing: 250 km/day</li>
+        </ul>
+        <a href="#book-form" class="book-mini-btn" onclick="selectCar('sedan')">Select Sedan</a>
+      </div>
+
+      <div class="card fleet-card">
+        <h3>SUV (Maruti Ertiga)</h3>
+        <div class="price">₹15 / km</div>
+        <ul>
+          <li>6 Passengers + 3 Bags</li>
+          <li>Rear AC Vents & Spacious Cabin</li>
+          <li>Driver Allowance: ₹300 / day</li>
+          <li>Min. Outstation Billing: 250 km/day</li>
+        </ul>
+        <a href="#book-form" class="book-mini-btn" onclick="selectCar('suv')">Select SUV</a>
+      </div>
+
+      <div class="card fleet-card">
+        <h3>Innova Crysta</h3>
+        <div class="price">₹18 / km</div>
+        <ul>
+          <li>6–7 Passengers + 4 Bags</li>
+          <li>Premium Comfort for Long Routes</li>
+          <li>Driver Allowance: ₹400 / day</li>
+          <li>Min. Outstation Billing: 250 km/day</li>
+        </ul>
+        <a href="#book-form" class="book-mini-btn" onclick="selectCar('innova')">Select Innova</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Routes -->
+  <section id="routes" style="padding-top: 0;">
+    <div class="section-title">
+      <h2>Popular One-Way Routes</h2>
+      <p>Starting fares (Toll tax, parking & state border tax extra as per actuals)</p>
+    </div>
+
+    <div class="routes-box">
+      <table>
+        <thead>
+          <tr>
+            <th>Route</th>
+            <th>Sedan</th>
+            <th>SUV (Ertiga)</th>
+            <th>Innova Crysta</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Chandigarh / Kharar to Delhi Airport</td>
+            <td>₹2,999</td>
+            <td>₹3,999</td>
+            <td>₹4,999</td>
+          </tr>
+          <tr>
+            <td>Chandigarh to Shimla</td>
+            <td>₹2,499</td>
+            <td>₹3,299</td>
+            <td>₹4,199</td>
+          </tr>
+          <tr>
+            <td>Chandigarh to Manali</td>
+            <td>₹5,499</td>
+            <td>₹6,999</td>
+            <td>₹8,499</td>
+          </tr>
+          <tr>
+            <td>Chandigarh to Amritsar</td>
+            <td>₹3,499</td>
+            <td>₹4,499</td>
+            <td>₹5,499</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section style="padding-top: 0;">
+    <div class="section-title">
+      <h2>Customer Feedback</h2>
+      <p>Real experiences from travelers booking airport and outstation cabs</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="stars">★★★★★</div>
+        <p style="color: var(--gray); font-size: 0.92rem;">"Picked up right on time at 4 AM for our Delhi Airport drop. Car was neat and fare matched what was discussed."</p>
+        <div class="reviewer">— Harpreet S.</div>
+      </div>
+      <div class="card">
+        <div class="stars">★★★★★</div>
+        <p style="color: var(--gray); font-size: 0.92rem;">"Booked an Ertiga for a family trip to Shimla. Smooth driving and very polite driver throughout."</p>
+        <div class="reviewer">— Neha Sharma</div>
+      </div>
+      <div class="card">
+        <div class="stars">★★★★★</div>
+        <p style="color: var(--gray); font-size: 0.92rem;">"Quick booking on WhatsApp and transparent per-km calculation. Will book again for outstation work."</p>
+        <div class="reviewer">— Rohit Verma</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top: 0;">
+    <div class="section-title">
+      <h2>Frequently Asked Questions</h2>
+      <p>Quick answers before you book your ride</p>
+    </div>
+
+    <div class="faq-list">
+      <details>
+        <summary>Are toll tax, parking, and state taxes included in the fare?</summary>
+        <p>No, toll plaza charges, parking fees, and interstate taxes are paid by the passenger as per actual receipts/bills.</p>
+      </details>
+      <details>
+        <summary>How is driver allowance calculated?</summary>
+        <p>Driver allowance is charged per calendar day (or per night on outstation trips) depending on the selected vehicle category.</p>
+      </details>
+      <details>
+        <summary>How do I confirm my booking?</summary>
+        <p>Fill out the booking form and tap "Confirm on WhatsApp". Your trip summary opens directly in WhatsApp for instant confirmation.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>TrueWay Cabs</strong> — Reliable Local, Airport & Outstation Taxi Service</p>
+    <p style="margin-top: 0.4rem;">Note: Shown fare is an approximate estimate; final billing depends on actual kilometers, trip duration, tolls, and parking.</p>
+  </footer>
+
+  <div class="mobile-bar">
+    <a href="tel:+919876543210" class="m-call">Call Driver/Desk</a>
+    <a href="https://wa.me/919876543210?text=Hi%20TrueWay%20Cabs,%20I%20want%20to%20book%20a%20taxi." target="_blank" class="m-wa">WhatsApp</a>
+  </div>
+
+  <script>
+    const BUSINESS_WHATSAPP = "919876543210"; // Apna 10-digit number 91 ke saath dalein
+
+    const carSelect = document.getElementById("carType");
+    const tripSelect = document.getElementById("tripType");
+    const distanceInput = document.getElementById("distance");
+    const daysInput = document.getElementById("days");
+    const dateInput = document.getElementById("date");
+    const fareEl = document.getElementById("estimatedFare");
+    const breakdownEl = document.getElementById("fareBreakdown");
+
+    const today = new Date().toISOString().split("T")[0];
+    dateInput.min = today;
+    dateInput.value = today;
+
+    function calculateEstimate() {
+      const selectedOption = carSelect.options[carSelect.selectedIndex];
+      const rate = Number(selectedOption.dataset.rate) || 11;
+      const allowancePerDay = Number(selectedOption.dataset.allowance) || 300;
+      const km = Math.max(10, Number(distanceInput.value) || 0);
+      const days = Math.max(1, Number(daysInput.value) || 1);
+
+      let total;
+      if (tripSelect.value === "Local Package") {
+        // Sample local 8hr/80km base pricing adjustment
+        const baseLocal = rate === 11 ? 1800 : rate === 15 ? 2400 : 3200;
+        const extraKm = Math.max(0, km - 80) * rate;
+        total = (baseLocal * days) + extraKm;
+        breakdownEl.textContent = `Local package estimate (${days} day, ${km} km). Toll & parking extra.`;
+      } else {
+        const minKm = tripSelect.value === "One-Way Outstation" ? km : Math.max(km, 250 * days);
+        const kmCost = minKm * rate;
+        const allowanceCost = allowancePerDay * days;
+        total = kmCost + allowanceCost;
+        breakdownEl.textContent = `Includes ${minKm} km @ ₹${rate}/km + ${days}d allowance (₹${allowanceCost}). Toll/parking extra.`;
+      }
+
+      fareEl.textContent = `₹${total.toLocaleString("en-IN")}`;
+      return { total, summary: breakdownEl.textContent };
+    }
+
+    function selectCar(value) {
+      carSelect.value = value;
+      calculateEstimate();
+    }
+
+    [carSelect, tripSelect, distanceInput, daysInput].forEach((el) => {
+      el.addEventListener("input", calculateEstimate);
+      el.addEventListener("change", calculateEstimate);
+    });
+
+    calculateEstimate();
+
+    document.getElementById("bookingForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const selectedOption = carSelect.options[carSelect.selectedIndex];
+      const carName = selectedOption.dataset.name;
+      const tripType = tripSelect.value;
+      const pickup = document.getElementById("pickup").value.trim();
+      const drop = document.getElementById("drop").value.trim();
+      const date = document.getElementById("date").value;
+      const time = document.getElementById("time").value;
+      const phone = document.getElementById("phone").value.trim();
+      const { total, summary } = calculateEstimate();
+
+      const msg =
+        `*TrueWay Cabs - Booking Request*%0A` +
+        `----------------------------%0A` +
+        `*Trip:* ${encodeURIComponent(tripType)}%0A` +
+        `*Car:* ${encodeURIComponent(carName)}%0A` +
+        `*Pickup:* ${encodeURIComponent(pickup)}%0A` +
+        `*Drop:* ${encodeURIComponent(drop)}%0A` +
+        `*Date & Time:* ${encodeURIComponent(date)} at ${encodeURIComponent(time)}%0A` +
+        `*Est. Fare:* ₹${encodeURIComponent(total.toLocaleString("en-IN"))}%0A` +
+        `*Note:* ${encodeURIComponent(summary)}%0A` +
+        `*Customer Phone:* ${encodeURIComponent(phone)}`;
+
+      window.open(`https://wa.me/${BUSINESS_WHATSAPP}?text=${msg}`, "_blank");
+    });
+  </script>
+</body>
+</html>
