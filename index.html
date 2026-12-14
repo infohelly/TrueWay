@@ -534,7 +534,7 @@
     <div class="hero-text">
       <span class="hero-tag">24/7 Airport & Outstation Taxi Service</span>
       <h1>Clean Cars, Route Fare & Instant Booking</h1>
-      <p>Easy cab booking for Pathankot, Chandigarh Airport, Delhi Airport, Amritsar, Dharamshala, McLeodganj, Kangra (Gaggal Airport), and Dalhousie.</p>
+      <p>Easy cab booking for Pathankot, Chandigarh Airport, Kharar / Mohali, Delhi Airport, Amritsar, Dharamshala, McLeodganj, Kangra (Gaggal Airport), Palampur, and Dalhousie.</p>
 
       <div class="hero-stats">
         <div class="stat">
@@ -576,12 +576,15 @@
         <div class="form-group">
           <label for="pickupSelect" id="pickupLabel">Pickup Location</label>
           <select id="pickupSelect" required>
+            <option value="" selected disabled>Select Pickup Location</option>
             <option value="Dharamshala">Dharamshala</option>
             <option value="McLeodganj">McLeodganj</option>
             <option value="Kangra (Gaggal Airport)">Kangra (Gaggal Airport)</option>
+            <option value="Palampur">Palampur</option>
             <option value="Dalhousie">Dalhousie</option>
             <option value="Pathankot">Pathankot</option>
             <option value="Chandigarh Airport">Chandigarh Airport</option>
+            <option value="Kharar / Mohali">Kharar / Mohali</option>
             <option value="Delhi Airport">Delhi Airport</option>
             <option value="Amritsar">Amritsar</option>
             <option value="CUSTOM">Custom Pickup</option>
@@ -591,13 +594,16 @@
         <!-- Standard Drop Location (for One-Way & Round Trip) -->
         <div class="form-group" id="dropGroup">
           <label for="dropSelect">Drop Location</label>
-          <select id="dropSelect">
-            <option value="Chandigarh Airport">Chandigarh Airport</option>
+          <select id="dropSelect" required>
+            <option value="" selected disabled>Select Drop Location</option>
             <option value="Dharamshala">Dharamshala</option>
             <option value="McLeodganj">McLeodganj</option>
             <option value="Kangra (Gaggal Airport)">Kangra (Gaggal Airport)</option>
+            <option value="Palampur">Palampur</option>
             <option value="Dalhousie">Dalhousie</option>
             <option value="Pathankot">Pathankot</option>
+            <option value="Chandigarh Airport">Chandigarh Airport</option>
+            <option value="Kharar / Mohali">Kharar / Mohali</option>
             <option value="Delhi Airport">Delhi Airport</option>
             <option value="Amritsar">Amritsar</option>
             <option value="CUSTOM">Custom Drop</option>
@@ -608,6 +614,7 @@
         <div class="form-group" id="tourCircuitGroup" style="display: none;">
           <label for="tourCircuitSelect">Tour Destination / Circuit</label>
           <select id="tourCircuitSelect">
+            <option value="" selected disabled>Select Tour Destination</option>
             <option value="Dharamshala & McLeodganj">Dharamshala & McLeodganj</option>
             <option value="Dalhousie & Khajjiar">Dalhousie & Khajjiar</option>
             <option value="Dharamshala + Dalhousie Complete">Dharamshala + Dalhousie</option>
@@ -665,9 +672,9 @@
         </div>
 
         <div class="fare-box">
-          <div class="fare-title" id="fareRouteLabel">One-Way • Dzire / Etios (Dharamshala → Chandigarh Airport):</div>
-          <div class="fare-main" id="selectedFareText">₹3,799</div>
-          <div class="fare-includes" id="fareIncludesText">Includes fuel & driver charges.</div>
+          <div class="fare-title" id="fareRouteLabel">Select Pickup & Drop locations to check fare</div>
+          <div class="fare-main" id="selectedFareText">—</div>
+          <div class="fare-includes" id="fareIncludesText">Choose your route and vehicle above.</div>
           <div class="fare-sub">*Toll tax, parking, and state/green tax extra as per actuals.</div>
         </div>
 
@@ -798,12 +805,24 @@
       "Chandigarh Airport|Dharamshala": { dzire: 3799, ertiga: 4999, innova: 6499 },
       "Chandigarh Airport|McLeodganj": { dzire: 4099, ertiga: 5399, innova: 6899 },
       "Chandigarh Airport|Kangra (Gaggal Airport)": { dzire: 3599, ertiga: 4799, innova: 6199 },
+      "Chandigarh Airport|Palampur": { dzire: 3699, ertiga: 4899, innova: 6299 },
       "Chandigarh Airport|Dalhousie": { dzire: 4699, ertiga: 6199, innova: 7799 },
+
+      "Kharar / Mohali|Pathankot": { dzire: 2999, ertiga: 3999, innova: 5299 },
+      "Kharar / Mohali|Amritsar": { dzire: 2999, ertiga: 3999, innova: 5299 },
+      "Kharar / Mohali|Delhi Airport": { dzire: 3199, ertiga: 4199, innova: 5499 },
+      "Kharar / Mohali|Dharamshala": { dzire: 3799, ertiga: 4999, innova: 6499 },
+      "Kharar / Mohali|McLeodganj": { dzire: 4099, ertiga: 5399, innova: 6899 },
+      "Kharar / Mohali|Kangra (Gaggal Airport)": { dzire: 3599, ertiga: 4799, innova: 6199 },
+      "Kharar / Mohali|Palampur": { dzire: 3699, ertiga: 4899, innova: 6299 },
+      "Kharar / Mohali|Dalhousie": { dzire: 4699, ertiga: 6199, innova: 7799 },
+      "Kharar / Mohali|Chandigarh Airport": { dzire: 699, ertiga: 899, innova: 1199 },
 
       "Delhi Airport|Chandigarh Airport": { dzire: 2999, ertiga: 3999, innova: 5199 },
       "Delhi Airport|Dharamshala": { dzire: 6499, ertiga: 8699, innova: 10999 },
       "Delhi Airport|McLeodganj": { dzire: 6799, ertiga: 8999, innova: 11399 },
       "Delhi Airport|Kangra (Gaggal Airport)": { dzire: 6299, ertiga: 8399, innova: 10599 },
+      "Delhi Airport|Palampur": { dzire: 6399, ertiga: 8499, innova: 10699 },
       "Delhi Airport|Dalhousie": { dzire: 7499, ertiga: 9899, innova: 12299 },
       "Delhi Airport|Pathankot": { dzire: 6699, ertiga: 8899, innova: 11199 },
       "Delhi Airport|Amritsar": { dzire: 6199, ertiga: 8199, innova: 10299 },
@@ -812,20 +831,27 @@
       "Pathankot|Dharamshala": { dzire: 1999, ertiga: 2699, innova: 3499 },
       "Pathankot|McLeodganj": { dzire: 2299, ertiga: 2999, innova: 3899 },
       "Pathankot|Kangra (Gaggal Airport)": { dzire: 1799, ertiga: 2499, innova: 3199 },
+      "Pathankot|Palampur": { dzire: 2399, ertiga: 3199, innova: 4099 },
       "Pathankot|Amritsar": { dzire: 1999, ertiga: 2699, innova: 3499 },
 
       "Amritsar|Dharamshala": { dzire: 3299, ertiga: 4399, innova: 5699 },
       "Amritsar|McLeodganj": { dzire: 3599, ertiga: 4799, innova: 6099 },
       "Amritsar|Kangra (Gaggal Airport)": { dzire: 3099, ertiga: 4199, innova: 5399 },
+      "Amritsar|Palampur": { dzire: 3599, ertiga: 4799, innova: 6099 },
       "Amritsar|Dalhousie": { dzire: 3199, ertiga: 4299, innova: 5499 },
 
       "Dharamshala|McLeodganj": { dzire: 599, ertiga: 799, innova: 1099 },
       "Dharamshala|Kangra (Gaggal Airport)": { dzire: 599, ertiga: 799, innova: 1099 },
+      "Dharamshala|Palampur": { dzire: 1199, ertiga: 1599, innova: 2099 },
       "Dharamshala|Dalhousie": { dzire: 3099, ertiga: 4199, innova: 5399 },
 
       "McLeodganj|Kangra (Gaggal Airport)": { dzire: 899, ertiga: 1199, innova: 1599 },
+      "McLeodganj|Palampur": { dzire: 1499, ertiga: 1999, innova: 2599 },
       "McLeodganj|Dalhousie": { dzire: 3399, ertiga: 4499, innova: 5799 },
-      "Kangra (Gaggal Airport)|Dalhousie": { dzire: 2999, ertiga: 3999, innova: 5199 }
+
+      "Kangra (Gaggal Airport)|Palampur": { dzire: 1199, ertiga: 1599, innova: 2099 },
+      "Kangra (Gaggal Airport)|Dalhousie": { dzire: 2999, ertiga: 3999, innova: 5199 },
+      "Palampur|Dalhousie": { dzire: 3699, ertiga: 4899, innova: 6299 }
     };
 
     // 2. Round-Trip Total Distance (in KM) for internal calculation
@@ -836,31 +862,54 @@
       "Chandigarh Airport|Dharamshala": 500,
       "Chandigarh Airport|McLeodganj": 520,
       "Chandigarh Airport|Kangra (Gaggal Airport)": 470,
+      "Chandigarh Airport|Palampur": 490,
       "Chandigarh Airport|Dalhousie": 630,
+
+      "Kharar / Mohali|Pathankot": 470,
+      "Kharar / Mohali|Amritsar": 450,
+      "Kharar / Mohali|Delhi Airport": 540,
+      "Kharar / Mohali|Dharamshala": 490,
+      "Kharar / Mohali|McLeodganj": 510,
+      "Kharar / Mohali|Kangra (Gaggal Airport)": 460,
+      "Kharar / Mohali|Palampur": 480,
+      "Kharar / Mohali|Dalhousie": 620,
+      "Kharar / Mohali|Chandigarh Airport": 45,
+
       "Delhi Airport|Dharamshala": 970,
       "Delhi Airport|McLeodganj": 990,
       "Delhi Airport|Kangra (Gaggal Airport)": 940,
+      "Delhi Airport|Palampur": 960,
       "Delhi Airport|Dalhousie": 1120,
       "Delhi Airport|Pathankot": 980,
       "Delhi Airport|Amritsar": 920,
+
       "Pathankot|Dalhousie": 180,
       "Pathankot|Dharamshala": 185,
       "Pathankot|McLeodganj": 205,
       "Pathankot|Kangra (Gaggal Airport)": 165,
+      "Pathankot|Palampur": 230,
       "Pathankot|Amritsar": 230,
+
       "Amritsar|Dharamshala": 410,
       "Amritsar|McLeodganj": 430,
       "Amritsar|Kangra (Gaggal Airport)": 385,
+      "Amritsar|Palampur": 450,
       "Amritsar|Dalhousie": 400,
+
       "Dharamshala|McLeodganj": 30,
       "Dharamshala|Kangra (Gaggal Airport)": 35,
+      "Dharamshala|Palampur": 80,
       "Dharamshala|Dalhousie": 260,
+
       "McLeodganj|Kangra (Gaggal Airport)": 50,
+      "McLeodganj|Palampur": 95,
       "McLeodganj|Dalhousie": 280,
-      "Kangra (Gaggal Airport)|Dalhousie": 240
+
+      "Kangra (Gaggal Airport)|Palampur": 75,
+      "Kangra (Gaggal Airport)|Dalhousie": 240,
+      "Palampur|Dalhousie": 310
     };
 
-    // Internal rates (hidden from UI)
     const INTERNAL_PER_KM = {
       dzire: 13,
       ertiga: 17,
@@ -868,7 +917,7 @@
     };
 
     const TOUR_DAILY_BASE = {
-      dzire: 3600,  // ~250 km/day + driver allowance
+      dzire: 3600,
       ertiga: 4600,
       innova: 5900
     };
@@ -877,10 +926,12 @@
       "Dharamshala": 0,
       "McLeodganj": 0,
       "Kangra (Gaggal Airport)": 0,
+      "Palampur": 0,
       "Dalhousie": 0,
       "Pathankot": 180,
       "Amritsar": 400,
       "Chandigarh Airport": 500,
+      "Kharar / Mohali": 490,
       "Delhi Airport": 960
     };
 
@@ -974,20 +1025,23 @@
       const isTour = selectedTripType === "Tour Package";
       const isRound = selectedTripType === "Round Trip";
 
-      // Toggle UI fields based on trip type
       pickupLabel.textContent = isTour ? "Starting / Return City" : "Pickup Location";
       dropGroup.style.display = isTour ? "none" : "flex";
       tourCircuitGroup.style.display = isTour ? "flex" : "none";
+
+      // Toggle required attribute dynamically for form validation
+      dropSelect.required = !isTour;
+      tourCircuitSelect.required = isTour;
 
       const showExtra = isRound || isTour;
       extraTripRow.classList.toggle("active", showExtra);
       packageDaysGroup.style.display = isTour ? "flex" : "none";
 
-      // Custom input visibility
-      const needCustomPickup = pickupSelect.value === "CUSTOM";
-      const needCustomSecond = isTour
-        ? tourCircuitSelect.value === "CUSTOM_TOUR"
-        : dropSelect.value === "CUSTOM";
+      const rawPickup = pickupSelect.value;
+      const rawSecond = isTour ? tourCircuitSelect.value : dropSelect.value;
+
+      const needCustomPickup = rawPickup === "CUSTOM";
+      const needCustomSecond = isTour ? rawSecond === "CUSTOM_TOUR" : rawSecond === "CUSTOM";
 
       customBox.classList.toggle("active", needCustomPickup || needCustomSecond);
       customPickupWrap.style.display = needCustomPickup ? "flex" : "none";
@@ -995,10 +1049,20 @@
       customDropLabel.textContent = isTour ? "Custom Tour Places" : "Custom Drop Place";
       customDrop.placeholder = isTour ? "e.g. Manali, Kasol, Shimla" : "Drop city / hotel / address";
 
-      const p = needCustomPickup ? (customPickup.value.trim() || "Custom Pickup") : pickupSelect.value;
+      // If user hasn't picked both locations yet
+      if (!rawPickup || !rawSecond) {
+        fareRouteLabel.textContent = isTour
+          ? "Select Starting City & Tour Destination to check fare"
+          : "Select Pickup & Drop locations to check fare";
+        selectedFareText.textContent = "—";
+        fareIncludesText.textContent = "Choose your locations and vehicle above.";
+        return { ready: false };
+      }
+
+      const p = needCustomPickup ? (customPickup.value.trim() || "Custom Pickup") : rawPickup;
       const d = isTour
-        ? (needCustomSecond ? (customDrop.value.trim() || "Custom Tour") : tourCircuitSelect.value)
-        : (needCustomSecond ? (customDrop.value.trim() || "Custom Drop") : dropSelect.value);
+        ? (needCustomSecond ? (customDrop.value.trim() || "Custom Tour") : rawSecond)
+        : (needCustomSecond ? (customDrop.value.trim() || "Custom Drop") : rawSecond);
 
       const carKey = carSelect.value;
       const carName = CAR_NAMES[carKey];
@@ -1027,12 +1091,11 @@
         labelText = `Round Trip (${days} Day${days > 1 ? "s" : ""}) • ${carName} (${p} ↔ ${d}):`;
         includesText = "Includes round-trip fuel & driver allowance.";
       } else {
-        // Tour Package
         if (!needCustomPickup && !needCustomSecond) {
           const extraApproachKm = HUB_EXTRA_KM[p] ?? 0;
           const circuitBonus = d.includes("Complete") ? 1400 : 0;
           const rawTotal = (days * TOUR_DAILY_BASE[carKey]) + (extraApproachKm * INTERNAL_PER_KM[carKey]) + circuitBonus;
-          amount = Math.round(rawTotal / 100) * 100 - 1; // e.g., 10799
+          amount = Math.round(rawTotal / 100) * 100 - 1;
         }
         labelText = `Tour Package (${days} Days) • ${carName} (${p} → ${d} → ${p}):`;
         includesText = "Includes local sightseeing, fuel & driver allowance.";
@@ -1042,7 +1105,7 @@
       selectedFareText.textContent = amount ? `₹${amount.toLocaleString("en-IN")}` : "On Request";
       fareIncludesText.textContent = includesText;
 
-      return { p, d, carName, amount, labelText, days };
+      return { ready: true, p, d, carName, amount, labelText, days };
     }
 
     function renderPopularRoutes() {
@@ -1087,7 +1150,13 @@
 
     document.getElementById("bookingForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      const { p, d, carName, amount, days } = updateFareDisplay();
+      const res = updateFareDisplay();
+      if (!res.ready) {
+        alert("Please select your Pickup and Drop locations first.");
+        return;
+      }
+
+      const { p, d, carName, amount, days } = res;
       const fareText = amount ? `₹${amount.toLocaleString("en-IN")}` : "On Request";
       const nameVal = customerNameInput.value.trim();
       const dateVal = dateInput.value;
