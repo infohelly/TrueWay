@@ -158,6 +158,31 @@
       font-size: 1.3rem;
     }
 
+    .trip-columns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .trip-col-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--dark);
+      padding: 0.55rem 0.4rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .trip-col-btn.active {
+      background: var(--primary);
+      border-color: var(--primary-dark);
+      color: var(--dark);
+    }
+
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -219,7 +244,7 @@
     }
 
     .fare-title {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: #92400e;
     }
@@ -433,7 +458,7 @@
       .hero-text h1 {
         font-size: 1.9rem;
       }
-      .form-grid, .custom-box {
+      .trip-columns, .form-grid, .custom-box {
         grid-template-columns: 1fr;
       }
       .form-group.full, .custom-box, .fare-box, .submit-btn {
@@ -462,7 +487,7 @@
     <div class="hero-text">
       <span class="hero-tag">24/7 Airport & Outstation Taxi Service</span>
       <h1>Clean Cars, Route Fare & Instant Booking</h1>
-      <p>Pathankot, Chandigarh Airport, Delhi Airport, Amritsar, Dharamshala, McLeodganj, Kangra aur Dalhousie ke liye aasan cab booking.</p>
+      <p>Easy cab booking for Pathankot, Chandigarh Airport, Delhi Airport, Amritsar, Dharamshala, McLeodganj, Kangra, and Dalhousie.</p>
 
       <div class="hero-stats">
         <div class="stat">
@@ -482,6 +507,14 @@
 
     <div class="booking-card" id="book-form">
       <h2>Book Your Cab & Check Fare</h2>
+
+      <!-- Separate Trip Type Columns -->
+      <div class="trip-columns" role="tablist" aria-label="Trip Type">
+        <button type="button" class="trip-col-btn active" data-trip="One-Way">One-Way</button>
+        <button type="button" class="trip-col-btn" data-trip="Round Trip">Round Trip</button>
+        <button type="button" class="trip-col-btn" data-trip="Tour Package">Tour Package</button>
+      </div>
+
       <form id="bookingForm" class="form-grid">
         <div class="form-group">
           <label for="pickupSelect">Pickup Location</label>
@@ -549,7 +582,7 @@
         </div>
 
         <div class="fare-box">
-          <div class="fare-title" id="fareRouteLabel">Selected Route & Vehicle Fare:</div>
+          <div class="fare-title" id="fareRouteLabel">One-Way • Dzire / Etios (Chandigarh Airport → Dharamshala):</div>
           <div class="fare-main" id="selectedFareText">₹4,200</div>
           <div class="fare-sub">*Toll tax, parking, and state tax extra as per actuals.</div>
         </div>
@@ -569,7 +602,7 @@
     <div class="grid-3">
       <div class="card">
         <h3>Clear Route Fares</h3>
-        <p style="color: var(--gray); font-size: 0.93rem;">Route ke hisaab se seedha fare—koi hidden charges nahi.</p>
+        <p style="color: var(--gray); font-size: 0.93rem;">One-Way, Round Trip, aur Tour Package ke hisaab se clear fare—koi hidden charges nahi.</p>
       </div>
       <div class="card">
         <h3>Clean & Well-Maintained Cars</h3>
@@ -648,7 +681,7 @@
       </details>
       <details>
         <summary>How do I confirm my taxi booking?</summary>
-        <p>Fill out your route, vehicle, date, time, and mobile number, then click Book Now on WhatsApp to send your booking details directly.</p>
+        <p>Fill out your trip column, route, vehicle, date, time, and mobile number, then click Book Now on WhatsApp to send your booking details directly.</p>
       </details>
     </div>
   </section>
@@ -666,7 +699,6 @@
   <script>
     const BUSINESS_WHATSAPP = "919876543210"; // Apna 10-digit number 91 ke saath dalein
 
-    // Sirf 4 popular routes show honge (table mein fare nahi dikhega)
     const POPULAR_ROUTES = [
       { from: "Chandigarh Airport", to: "Dharamshala" },
       { from: "Pathankot", to: "Dalhousie" },
@@ -674,7 +706,7 @@
       { from: "Delhi Airport", to: "Kangra" }
     ];
 
-    // Internal fare data for booking form calculation & WhatsApp message
+    // Base One-Way fares (Round Trip aur Tour Package inse alag calculate/set hote hain)
     const ROUTE_FARES = {
       "Chandigarh Airport|Dharamshala": { dzire: 4200, ertiga: 5600, innova: 7200 },
       "Chandigarh Airport|McLeodganj": { dzire: 4500, ertiga: 6000, innova: 7600 },
@@ -729,6 +761,9 @@
       innova: "Innova / Innova Crysta"
     };
 
+    let selectedTripType = "One-Way";
+
+    const tripButtons = document.querySelectorAll(".trip-col-btn");
     const pickupSelect = document.getElementById("pickupSelect");
     const dropSelect = document.getElementById("dropSelect");
     const customBox = document.getElementById("customBox");
@@ -744,11 +779,28 @@
     dateInput.min = today;
     dateInput.value = today;
 
-    function getRouteFares(p, d) {
+    tripButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tripButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedTripType = btn.dataset.trip;
+        updateFareDisplay();
+      });
+    });
+
+    function getBaseFares(p, d) {
       if (p === d) return { dzire: 1500, ertiga: 2000, innova: 2600, custom: false };
       if (ROUTE_FARES[`${p}|${d}`]) return { ...ROUTE_FARES[`${p}|${d}`], custom: false };
       if (ROUTE_FARES[`${d}|${p}`]) return { ...ROUTE_FARES[`${d}|${p}`], custom: false };
       return { dzire: null, ertiga: null, innova: null, custom: true };
+    }
+
+    function adjustFareForTripType(oneWayAmount, tripType) {
+      if (!oneWayAmount) return null;
+      if (tripType === "One-Way") return oneWayAmount;
+      if (tripType === "Round Trip") return Math.round(oneWayAmount * 1.8);
+      if (tripType === "Tour Package") return Math.round(oneWayAmount * 2.2);
+      return oneWayAmount;
     }
 
     function getFinalLocations() {
@@ -767,15 +819,15 @@
       customBox.classList.toggle("active", needsCustom);
 
       const { p, d, isCustom } = getFinalLocations();
-      const fares = isCustom
+      const baseFares = isCustom
         ? { dzire: null, ertiga: null, innova: null, custom: true }
-        : getRouteFares(p, d);
+        : getBaseFares(p, d);
 
       const carKey = carSelect.value;
       const carName = CAR_NAMES[carKey];
-      const amount = fares[carKey];
+      const amount = adjustFareForTripType(baseFares[carKey], selectedTripType);
 
-      fareRouteLabel.textContent = `${carName} (${p} → ${d}):`;
+      fareRouteLabel.textContent = `${selectedTripType} • ${carName} (${p} → ${d}):`;
       selectedFareText.textContent = amount ? `₹${amount.toLocaleString("en-IN")}` : "On Request";
 
       return { p, d, carName, amount };
@@ -817,6 +869,7 @@
       const msg =
         `*TrueWay Cabs - Booking Request*%0A` +
         `----------------------------%0A` +
+        `*Trip Type:* ${encodeURIComponent(selectedTripType)}%0A` +
         `*Pickup:* ${encodeURIComponent(p)}%0A` +
         `*Drop:* ${encodeURIComponent(d)}%0A` +
         `*Vehicle:* ${encodeURIComponent(carName)}%0A` +
