@@ -13,6 +13,7 @@
   <link rel="preload" as="image" href="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=800&q=75" />
   <link rel="preload" as="image" href="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=75" />
   <link rel="preload" as="image" href="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=75" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <style>
     :root {
       --primary: #f59e0b;
@@ -361,8 +362,8 @@
       color: var(--gray);
     }
 
-    /* RydeX-Inspired Route Showcase Map (Purely Visual - Not Linked to Booking) */
-    .rydex-showcase-card {
+    /* Clean Real-Map Route Showcase (Pure Visual - Not Linked to Booking) */
+    .real-showcase-box {
       max-width: 1040px;
       margin: 0 auto;
       background: #ffffff;
@@ -372,7 +373,7 @@
       overflow: hidden;
     }
 
-    .rydex-showcase-top {
+    .real-showcase-top {
       background: #0f172a;
       color: #ffffff;
       padding: 0.95rem 1.3rem;
@@ -383,61 +384,91 @@
       gap: 0.75rem;
     }
 
-    .rydex-badge {
+    .showcase-chip-live {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
       background: rgba(245, 158, 11, 0.16);
       border: 1px solid rgba(245, 158, 11, 0.45);
       color: #fbbf24;
-      padding: 0.3rem 0.75rem;
+      padding: 0.3rem 0.78rem;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
     }
 
-    .rydex-dot {
+    .showcase-dot-green {
       width: 8px;
       height: 8px;
       border-radius: 50%;
       background: #22c55e;
     }
 
-    .rydex-live-route {
+    .showcase-route-readout {
       font-size: 0.83rem;
       color: #e2e8f0;
     }
 
-    .rydex-live-route strong {
+    .showcase-route-readout strong {
       color: #fbbf24;
     }
 
-    .rydex-map-canvas {
-      padding: 0.85rem;
-      background: #f8fafc;
-    }
-
-    .rydex-map-canvas svg {
+    #realRouteMap {
       width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 12px;
-      background: #eef4fa;
-      border: 1px solid #dbe4ee;
+      height: 430px;
+      background: #e2e8f0;
     }
 
-    @keyframes dashFlow {
-      to {
-        stroke-dashoffset: -32;
-      }
+    .clean-pin-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #0f172a;
+      color: #ffffff;
+      border: 1.5px solid #ffffff;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.35);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
     }
 
-    .route-dash-anim {
-      stroke-dasharray: 8 8;
-      animation: dashFlow 1.4s linear infinite;
+    .clean-pin-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
     }
 
-    .rydex-showcase-foot {
+    .clean-pin-dot.hill {
+      background: #2dd4bf;
+    }
+
+    .clean-pin-dot.gateway {
+      background: #f59e0b;
+    }
+
+    .clean-cab-marker {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #f59e0b;
+      color: #0f172a;
+      border: 2.5px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.45);
+      margin-left: -14px;
+      margin-top: -14px;
+      pointer-events: none;
+    }
+
+    .real-showcase-foot {
       padding: 0.85rem 1.3rem;
       background: #ffffff;
       border-top: 1px solid var(--border);
@@ -450,13 +481,13 @@
       color: var(--gray);
     }
 
-    .rydex-legend {
+    .showcase-legend-list {
       display: flex;
       flex-wrap: wrap;
       gap: 1rem;
     }
 
-    .rydex-legend-item {
+    .showcase-legend-item {
       display: inline-flex;
       align-items: center;
       gap: 0.38rem;
@@ -464,18 +495,18 @@
       color: var(--dark);
     }
 
-    .swatch-amber {
+    .leg-amber {
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: #d97706;
+      background: #f59e0b;
     }
 
-    .swatch-teal {
+    .leg-teal {
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: #0d9488;
+      background: #2dd4bf;
     }
 
     .grid-3 {
@@ -695,8 +726,8 @@
       .form-group.full, .extra-row, .custom-box, .fare-box, .submit-btn {
         grid-column: span 1;
       }
-      .rydex-map-canvas {
-        padding: 0.55rem;
+      #realRouteMap {
+        height: 330px;
       }
       .mobile-bar {
         display: flex;
@@ -877,160 +908,27 @@
     </div>
   </section>
 
-  <!-- RydeX-Inspired Route Showcase Map (Purely Visual - Not Connected to Form) -->
+  <!-- Clean Real-Map Route Showcase (Pure Visual - Not Linked to Booking Form) -->
   <section id="network-showcase">
     <div class="section-title">
-      <h2>TrueWay Cabs Route Network</h2>
-      <p>Visual route connections across Himachal Pradesh, Punjab, Tricity &amp; Delhi</p>
+      <h2>Our Route Network Showcase</h2>
+      <p>Real geographic routes connecting Delhi, Tricity, Amritsar &amp; Pathankot to Himachal</p>
     </div>
 
-    <div class="rydex-showcase-card">
-      <div class="rydex-showcase-top">
-        <span class="rydex-badge"><span class="rydex-dot"></span> Route Showcase Map</span>
-        <div class="rydex-live-route" id="rydexRouteStatus">Active Cab Route: <strong>Delhi Airport → Chandigarh Airport</strong></div>
+    <div class="real-showcase-box">
+      <div class="real-showcase-top">
+        <span class="showcase-chip-live"><span class="showcase-dot-green"></span> TrueWay Cabs Route Display</span>
+        <div class="showcase-route-readout" id="showcaseRouteReadout">Current Corridor: <strong>Delhi Airport → Chandigarh Airport</strong></div>
       </div>
 
-      <div class="rydex-map-canvas">
-        <svg viewBox="0 0 840 420" role="img" aria-label="TrueWay Cabs Route Showcase Map">
-          <defs>
-            <pattern id="subGrid" width="28" height="28" patternUnits="userSpaceOnUse">
-              <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(148, 163, 184, 0.16)" stroke-width="0.7" />
-            </pattern>
-            <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
-              <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.22" />
-            </filter>
-          </defs>
+      <div id="realRouteMap" role="img" aria-label="TrueWay Cabs Route Network Map"></div>
 
-          <rect width="840" height="420" fill="#eef4fa" />
-          <rect width="840" height="420" fill="url(#subGrid)" />
-
-          <!-- State Boundary Polygons (Indicative Regional Layout) -->
-          <!-- Himachal Pradesh -->
-          <path d="M 260 28 Q 450 18 680 58 Q 765 92 750 162 Q 620 185 470 158 Q 355 128 260 88 Z"
-                fill="#dcfce7" fill-opacity="0.58" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="6,4" />
-          <!-- Punjab -->
-          <path d="M 75 152 Q 195 118 295 162 Q 395 194 468 225 L 418 292 Q 255 282 75 242 Z"
-                fill="#fef3c7" fill-opacity="0.62" stroke="#d97706" stroke-width="1.6" stroke-dasharray="6,4" />
-          <!-- Haryana & Delhi NCR -->
-          <path d="M 418 292 L 555 256 Q 705 295 742 388 L 435 388 Z"
-                fill="#e0f2fe" fill-opacity="0.65" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="6,4" />
-
-          <!-- State Labels -->
-          <text x="685" y="54" text-anchor="end" fill="#15803d" font-size="12" font-weight="800" letter-spacing="1">HIMACHAL PRADESH</text>
-          <text x="95" y="176" fill="#b45309" font-size="12" font-weight="800" letter-spacing="1">PUNJAB</text>
-          <text x="555" y="314" fill="#0369a1" font-size="11.5" font-weight="800" letter-spacing="1">HARYANA &amp; DELHI NCR</text>
-
-          <!-- Static Route Lines Connecting All Our Hubs -->
-          <g stroke="#94a3b8" stroke-width="2" fill="none" opacity="0.72">
-            <path d="M 660 352 Q 560 302 502 260" />
-            <path d="M 502 260 L 442 238" />
-            <path d="M 442 238 Q 280 258 128 216" />
-            <path d="M 128 216 L 272 162" />
-            <path d="M 442 238 Q 355 198 272 162" />
-            <path d="M 272 162 L 328 74" />
-            <path d="M 328 74 L 492 68" />
-            <path d="M 492 68 L 510 102" />
-            <path d="M 510 102 L 522 142" />
-            <path d="M 522 142 L 635 132" />
-            <path d="M 442 238 Q 492 192 522 142" />
-            <path d="M 272 162 L 522 142" />
-          </g>
-
-          <!-- Animated Route Path Along Which Cab Moves -->
-          <path id="rydexCabTrack"
-                d="M 660 352 L 502 260 L 442 238 L 128 216 L 272 162 L 328 74 L 492 68 L 510 102 L 522 142 L 635 132 L 502 260 L 660 352"
-                fill="none"
-                stroke="#d97706"
-                stroke-width="3"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="route-dash-anim" />
-
-          <!-- All 10 TrueWay Cabs Hubs -->
-          <!-- 1. Delhi Airport -->
-          <g filter="url(#softShadow)">
-            <circle cx="660" cy="352" r="6" fill="#d97706" stroke="#ffffff" stroke-width="2" />
-            <rect x="670" y="341" width="96" height="20" rx="5" fill="#0f172a" />
-            <text x="718" y="355" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">Delhi Airport</text>
-          </g>
-
-          <!-- 2. Chandigarh Airport -->
-          <g filter="url(#softShadow)">
-            <circle cx="502" cy="260" r="6" fill="#d97706" stroke="#ffffff" stroke-width="2" />
-            <rect x="512" y="249" width="124" height="20" rx="5" fill="#0f172a" />
-            <text x="574" y="263" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">Chandigarh Airport</text>
-          </g>
-
-          <!-- 3. Kharar / Mohali -->
-          <g filter="url(#softShadow)">
-            <circle cx="442" cy="238" r="6" fill="#d97706" stroke="#ffffff" stroke-width="2" />
-            <rect x="326" y="220" width="106" height="20" rx="5" fill="#0f172a" />
-            <text x="379" y="234" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="700">Kharar / Mohali</text>
-          </g>
-
-          <!-- 4. Amritsar -->
-          <g filter="url(#softShadow)">
-            <circle cx="128" cy="216" r="6" fill="#d97706" stroke="#ffffff" stroke-width="2" />
-            <rect x="86" y="225" width="84" height="20" rx="5" fill="#0f172a" />
-            <text x="128" y="239" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">Amritsar</text>
-          </g>
-
-          <!-- 5. Pathankot -->
-          <g filter="url(#softShadow)">
-            <circle cx="272" cy="162" r="6" fill="#d97706" stroke="#ffffff" stroke-width="2" />
-            <rect x="174" y="151" width="88" height="20" rx="5" fill="#0f172a" />
-            <text x="218" y="165" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">Pathankot</text>
-          </g>
-
-          <!-- 6. Dalhousie -->
-          <g filter="url(#softShadow)">
-            <circle cx="328" cy="74" r="6" fill="#0d9488" stroke="#ffffff" stroke-width="2" />
-            <rect x="286" y="45" width="84" height="20" rx="5" fill="#0f172a" />
-            <text x="328" y="59" text-anchor="middle" fill="#99f6e4" font-size="11" font-weight="700">Dalhousie</text>
-          </g>
-
-          <!-- 7. McLeodganj -->
-          <g filter="url(#softShadow)">
-            <circle cx="492" cy="68" r="6" fill="#0d9488" stroke="#ffffff" stroke-width="2" />
-            <rect x="444" y="39" width="96" height="20" rx="5" fill="#0f172a" />
-            <text x="492" y="53" text-anchor="middle" fill="#99f6e4" font-size="11" font-weight="700">McLeodganj</text>
-          </g>
-
-          <!-- 8. Dharamshala -->
-          <g filter="url(#softShadow)">
-            <circle cx="510" cy="102" r="6" fill="#0d9488" stroke="#ffffff" stroke-width="2" />
-            <rect x="520" y="91" width="102" height="20" rx="5" fill="#0f172a" />
-            <text x="571" y="105" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">Dharamshala</text>
-          </g>
-
-          <!-- 9. Kangra (Gaggal Airport) -->
-          <g filter="url(#softShadow)">
-            <circle cx="522" cy="142" r="6" fill="#0d9488" stroke="#ffffff" stroke-width="2" />
-            <rect x="442" y="152" width="136" height="20" rx="5" fill="#0f172a" />
-            <text x="510" y="166" text-anchor="middle" fill="#e2e8f0" font-size="10.5" font-weight="700">Kangra (Gaggal Airport)</text>
-          </g>
-
-          <!-- 10. Palampur -->
-          <g filter="url(#softShadow)">
-            <circle cx="635" cy="132" r="6" fill="#0d9488" stroke="#ffffff" stroke-width="2" />
-            <rect x="645" y="121" width="84" height="20" rx="5" fill="#0f172a" />
-            <text x="687" y="135" text-anchor="middle" fill="#99f6e4" font-size="11" font-weight="700">Palampur</text>
-          </g>
-
-          <!-- Moving Car Along Route -->
-          <g id="rydexMovingCar" filter="url(#softShadow)">
-            <circle cx="0" cy="0" r="13" fill="#ffffff" stroke="#d97706" stroke-width="2.5" />
-            <text x="0" y="4.5" text-anchor="middle" font-size="12">🚕</text>
-          </g>
-        </svg>
-      </div>
-
-      <div class="rydex-showcase-foot">
-        <div class="rydex-legend">
-          <span class="rydex-legend-item"><span class="swatch-amber"></span> Airport &amp; Highway Hubs</span>
-          <span class="rydex-legend-item"><span class="swatch-teal"></span> Himachal Hill Hubs</span>
+      <div class="real-showcase-foot">
+        <div class="showcase-legend-list">
+          <span class="showcase-legend-item"><span class="leg-amber"></span> Airport &amp; Highway Hubs</span>
+          <span class="showcase-legend-item"><span class="leg-teal"></span> Himachal Hill Hubs</span>
         </div>
-        <span>Indicative Route Showcase • Not Linked to Booking Form</span>
+        <span>Visual Showcase Only • Independent From Booking Form</span>
       </div>
     </div>
   </section>
@@ -1167,6 +1065,7 @@
     <a href="https://wa.me/919876543210?text=Hi%20TrueWay%20Cabs,%20I%20want%20to%20book%20a%20cab." target="_blank" class="m-wa">WhatsApp</a>
   </div>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
     const BUSINESS_WHATSAPP = "919876543210"; // Apna 10-digit number 91 ke saath dalein
 
@@ -1647,45 +1546,101 @@
       }
     }
 
-    // Pure Visual Showcase Car Animation Along TrueWay Cabs Routes
-    function startRydexStyleRouteShowcase() {
-      const track = document.getElementById("rydexCabTrack");
-      const car = document.getElementById("rydexMovingCar");
-      const statusEl = document.getElementById("rydexRouteStatus");
-      if (!track || !car) return;
+    // Pure Visual Real-Map Showcase (Not Linked to Booking Form)
+    function initCleanRealRouteMap() {
+      if (typeof L === "undefined") return;
 
-      const totalLen = track.getTotalLength();
-      const legs = [
-        "Delhi Airport → Chandigarh Airport",
-        "Chandigarh Airport → Kharar / Mohali",
-        "Kharar / Mohali → Amritsar",
-        "Amritsar → Pathankot",
-        "Pathankot → Dalhousie",
-        "Dalhousie → McLeodganj",
-        "McLeodganj → Dharamshala",
-        "Dharamshala → Kangra (Gaggal Airport)",
-        "Kangra → Palampur",
-        "Palampur → Chandigarh & Delhi"
+      const map = L.map("realRouteMap", {
+        center: [30.75, 76.45],
+        zoom: 7,
+        zoomControl: true,
+        attributionControl: false,
+        scrollWheelZoom: false
+      });
+
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+        subdomains: "abcd",
+        maxZoom: 18
+      }).addTo(map);
+
+      const hubs = [
+        { name: "Delhi Airport", lat: 28.5562, lng: 77.1000, type: "gateway" },
+        { name: "Chandigarh Airport", lat: 30.6735, lng: 76.7885, type: "gateway" },
+        { name: "Kharar / Mohali", lat: 30.7465, lng: 76.6469, type: "gateway" },
+        { name: "Amritsar", lat: 31.6340, lng: 74.8723, type: "gateway" },
+        { name: "Pathankot", lat: 32.2643, lng: 75.6421, type: "gateway" },
+        { name: "Dalhousie", lat: 32.5387, lng: 75.9599, type: "hill" },
+        { name: "McLeodganj", lat: 32.2426, lng: 76.3213, type: "hill" },
+        { name: "Dharamshala", lat: 32.2190, lng: 76.3234, type: "hill" },
+        { name: "Kangra (Gaggal)", lat: 32.1651, lng: 76.2634, type: "hill" },
+        { name: "Palampur", lat: 32.1109, lng: 76.5362, type: "hill" }
       ];
 
-      let startTs = null;
-      const durationMs = 24000;
+      hubs.forEach((h) => {
+        const icon = L.divIcon({
+          className: "",
+          html: `<div class="clean-pin-wrap"><span class="clean-pin-dot ${h.type}"></span><span>${h.name}</span></div>`,
+          iconSize: [0, 0]
+        });
+        L.marker([h.lat, h.lng], { icon, interactive: false }).addTo(map);
+      });
 
-      function tick(ts) {
+      const routeStops = [
+        { label: "Delhi Airport → Chandigarh Airport", coord: [28.5562, 77.1000] },
+        { label: "Chandigarh Airport → Kharar / Mohali", coord: [30.6735, 76.7885] },
+        { label: "Kharar / Mohali → Amritsar", coord: [30.7465, 76.6469] },
+        { label: "Amritsar → Pathankot", coord: [31.6340, 74.8723] },
+        { label: "Pathankot → Dalhousie", coord: [32.2643, 75.6421] },
+        { label: "Dalhousie → McLeodganj", coord: [32.5387, 75.9599] },
+        { label: "McLeodganj → Dharamshala", coord: [32.2426, 76.3213] },
+        { label: "Dharamshala → Kangra (Gaggal)", coord: [32.2190, 76.3234] },
+        { label: "Kangra → Palampur", coord: [32.1651, 76.2634] },
+        { label: "Palampur → Chandigarh & Delhi", coord: [32.1109, 76.5362] }
+      ];
+
+      L.polyline(routeStops.map((s) => s.coord).concat([routeStops[0].coord]), {
+        color: "#d97706",
+        weight: 3.5,
+        opacity: 0.85,
+        dashArray: "8, 7",
+        interactive: false
+      }).addTo(map);
+
+      const cabMarker = L.marker(routeStops[0].coord, {
+        icon: L.divIcon({
+          className: "",
+          html: `<div class="clean-cab-marker">🚕</div>`,
+          iconSize: [28, 28]
+        }),
+        interactive: false
+      }).addTo(map);
+
+      const readoutEl = document.getElementById("showcaseRouteReadout");
+
+      let startTs = null;
+      const durationMs = 28000;
+
+      function animateCab(ts) {
         if (!startTs) startTs = ts;
         const progress = ((ts - startTs) % durationMs) / durationMs;
-        const pt = track.getPointAtLength(progress * totalLen);
-        car.setAttribute("transform", `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+        const scaled = progress * routeStops.length;
+        const idx = Math.floor(scaled) % routeStops.length;
+        const frac = scaled - Math.floor(scaled);
+        const a = routeStops[idx].coord;
+        const b = routeStops[(idx + 1) % routeStops.length].coord;
 
-        if (statusEl) {
-          const idx = Math.min(legs.length - 1, Math.floor(progress * legs.length));
-          statusEl.innerHTML = `Active Cab Route: <strong>${legs[idx]}</strong>`;
+        const lat = a[0] + (b[0] - a[0]) * frac;
+        const lng = a[1] + (b[1] - a[1]) * frac;
+        cabMarker.setLatLng([lat, lng]);
+
+        if (readoutEl) {
+          readoutEl.innerHTML = `Current Corridor: <strong>${routeStops[idx].label}</strong>`;
         }
 
-        requestAnimationFrame(tick);
+        requestAnimationFrame(animateCab);
       }
 
-      requestAnimationFrame(tick);
+      requestAnimationFrame(animateCab);
     }
 
     [pickupSelect, dropSelect, tourCircuitSelect, customPickup, customDrop, carSelect, returnDateInput].forEach((el) => {
@@ -1736,7 +1691,7 @@
     renderDealCards();
     updateFareDisplay();
     applyUrlPresets();
-    startRydexStyleRouteShowcase();
+    initCleanRealRouteMap();
   </script>
 </body>
 </html>
