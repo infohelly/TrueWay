@@ -674,7 +674,7 @@
         <div class="fare-box">
           <div class="fare-title" id="fareRouteLabel">Select Pickup & Drop locations to check fare</div>
           <div class="fare-main" id="selectedFareText">—</div>
-          <div class="fare-includes" id="fareIncludesText">Choose your route and vehicle above.</div>
+          <div class="fare-includes" id="fareIncludesText">Choose your locations and vehicle above.</div>
           <div class="fare-sub">*Toll tax, parking, and state/green tax extra as per actuals.</div>
         </div>
 
@@ -797,7 +797,6 @@
       { from: "Chandigarh Airport", to: "Pathankot" }
     ];
 
-    // 1. Competitive Fixed One-Way Route Fares
     const ONE_WAY_FARES = {
       "Chandigarh Airport|Pathankot": { dzire: 2999, ertiga: 3999, innova: 5299 },
       "Chandigarh Airport|Amritsar": { dzire: 2999, ertiga: 3999, innova: 5299 },
@@ -854,7 +853,6 @@
       "Palampur|Dalhousie": { dzire: 3699, ertiga: 4899, innova: 6299 }
     };
 
-    // 2. Round-Trip Total Distance (in KM) for internal calculation
     const ROUND_TRIP_KM = {
       "Chandigarh Airport|Pathankot": 480,
       "Chandigarh Airport|Amritsar": 460,
@@ -908,6 +906,12 @@
       "Kangra (Gaggal Airport)|Palampur": 75,
       "Kangra (Gaggal Airport)|Dalhousie": 240,
       "Palampur|Dalhousie": 310
+    };
+
+    const SAME_CITY_FARE = {
+      dzire: 1499,
+      ertiga: 1999,
+      innova: 2599
     };
 
     const INTERNAL_PER_KM = {
@@ -975,6 +979,27 @@
     returnDateInput.min = today;
     returnDateInput.value = today;
 
+    function addDaysToIso(isoDate, daysToAdd) {
+      const base = new Date(`${isoDate}T00:00:00`);
+      if (Number.isNaN(base.getTime())) return isoDate;
+      base.setDate(base.getDate() + daysToAdd);
+      return base.toISOString().split("T")[0];
+    }
+
+    function syncReturnDateWithTour() {
+      if (selectedTripType === "Tour Package" && dateInput.value) {
+        const days = Number(packageDaysSelect.value) || 3;
+        const computedReturn = addDaysToIso(dateInput.value, Math.max(0, days - 1));
+        returnDateInput.min = dateInput.value;
+        returnDateInput.value = computedReturn;
+      } else if (dateInput.value) {
+        returnDateInput.min = dateInput.value;
+        if (returnDateInput.value < returnDateInput.min) {
+          returnDateInput.value = returnDateInput.min;
+        }
+      }
+    }
+
     function syncHeroBackground() {
       heroSection.classList.remove("mode-round-trip", "mode-tour-package");
       if (selectedTripType === "Round Trip") {
@@ -989,8 +1014,8 @@
         return Number(packageDaysSelect.value) || 3;
       }
       if (selectedTripType === "Round Trip" && dateInput.value && returnDateInput.value) {
-        const d1 = new Date(dateInput.value);
-        const d2 = new Date(returnDateInput.value);
+        const d1 = new Date(`${dateInput.value}T00:00:00`);
+        const d2 = new Date(`${returnDateInput.value}T00:00:00`);
         const diff = Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
         return diff >= 1 ? diff : 1;
       }
@@ -998,10 +1023,12 @@
     }
 
     dateInput.addEventListener("change", () => {
-      returnDateInput.min = dateInput.value || today;
-      if (returnDateInput.value < returnDateInput.min) {
-        returnDateInput.value = returnDateInput.min;
-      }
+      syncReturnDateWithTour();
+      updateFareDisplay();
+    });
+
+    packageDaysSelect.addEventListener("change", () => {
+      syncReturnDateWithTour();
       updateFareDisplay();
     });
 
@@ -1011,6 +1038,7 @@
         btn.classList.add("active");
         selectedTripType = btn.dataset.trip;
         syncHeroBackground();
+        syncReturnDateWithTour();
         updateFareDisplay();
       });
     });
@@ -1029,7 +1057,6 @@
       dropGroup.style.display = isTour ? "none" : "flex";
       tourCircuitGroup.style.display = isTour ? "flex" : "none";
 
-      // Toggle required attribute dynamically for form validation
       dropSelect.required = !isTour;
       tourCircuitSelect.required = isTour;
 
@@ -1049,7 +1076,6 @@
       customDropLabel.textContent = isTour ? "Custom Tour Places" : "Custom Drop Place";
       customDrop.placeholder = isTour ? "e.g. Manali, Kasol, Shimla" : "Drop city / hotel / address";
 
-      // If user hasn't picked both locations yet
       if (!rawPickup || !rawSecond) {
         fareRouteLabel.textContent = isTour
           ? "Select Starting City & Tour Destination to check fare"
@@ -1073,23 +1099,37 @@
       let includesText = "";
 
       if (selectedTripType === "One-Way") {
-        if (!needCustomPickup && !needCustomSecond) {
-          const row = p === d ? { dzire: 1499, ertiga: 1999, innova: 2599 } : lookupPair(ONE_WAY_FARES, p, d);
-          amount = row ? row[carKey] : null;
-        }
-        labelText = `One-Way • ${carName} (${p} → ${d}):`;
-        includesText = "Includes fuel & driver charges for direct drop.";
-      } else if (selectedTripType === "Round Trip") {
-        if (!needCustomPickup && !needCustomSecond) {
-          const baseKm = p === d ? 250 : lookupPair(ROUND_TRIP_KM, p, d);
-          if (baseKm) {
-            const billableKm = Math.max(baseKm, days * 250);
-            const driverAllowance = days * (carKey === "innova" ? 450 : 350);
-            amount = Math.round((billableKm * INTERNAL_PER_KM[carKey]) + driverAllowance);
+        if (p === d) {
+          amount = SAME_CITY_FARE[carKey];
+          labelText = `Local / Half-Day Cab (${p}) • ${carName}:`;
+          includesText = "Same pickup & drop selected — local/half-day usage estimate (fuel & driver included).";
+        } else {
+          if (!needCustomPickup && !needCustomSecond) {
+            const row = lookupPair(ONE_WAY_FARES, p, d);
+            amount = row ? row[carKey] : null;
           }
+          labelText = `One-Way • ${carName} (${p} → ${d}):`;
+          includesText = "Includes fuel & driver charges for direct drop.";
         }
-        labelText = `Round Trip (${days} Day${days > 1 ? "s" : ""}) • ${carName} (${p} ↔ ${d}):`;
-        includesText = "Includes round-trip fuel & driver allowance.";
+      } else if (selectedTripType === "Round Trip") {
+        if (p === d) {
+          const billableKm = days * 250;
+          const driverAllowance = days * (carKey === "innova" ? 450 : 350);
+          amount = Math.round((billableKm * INTERNAL_PER_KM[carKey]) + driverAllowance);
+          labelText = `Local / Day Cab (${days} Day${days > 1 ? "s" : ""}) in ${p} • ${carName}:`;
+          includesText = "Includes local running fuel & driver allowance.";
+        } else {
+          if (!needCustomPickup && !needCustomSecond) {
+            const baseKm = lookupPair(ROUND_TRIP_KM, p, d);
+            if (baseKm) {
+              const billableKm = Math.max(baseKm, days * 250);
+              const driverAllowance = days * (carKey === "innova" ? 450 : 350);
+              amount = Math.round((billableKm * INTERNAL_PER_KM[carKey]) + driverAllowance);
+            }
+          }
+          labelText = `Round Trip (${days} Day${days > 1 ? "s" : ""}) • ${carName} (${p} ↔ ${d}):`;
+          includesText = "Includes round-trip fuel & driver allowance.";
+        }
       } else {
         if (!needCustomPickup && !needCustomSecond) {
           const extraApproachKm = HUB_EXTRA_KM[p] ?? 0;
@@ -1141,7 +1181,6 @@
       customPickup,
       customDrop,
       carSelect,
-      packageDaysSelect,
       returnDateInput
     ].forEach((el) => {
       el.addEventListener("input", updateFareDisplay);
@@ -1191,6 +1230,7 @@
     });
 
     syncHeroBackground();
+    syncReturnDateWithTour();
     renderPopularRoutes();
     updateFareDisplay();
   </script>
