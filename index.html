@@ -219,41 +219,22 @@
     }
 
     .fare-title {
-      font-size: 0.84rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: #92400e;
-      margin-bottom: 0.45rem;
     }
 
-    .fare-list {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.5rem;
-      font-size: 0.84rem;
-    }
-
-    .fare-pill {
-      background: #ffffff;
-      border: 1px solid #fcd34d;
-      border-radius: 8px;
-      padding: 0.45rem 0.55rem;
-    }
-
-    .fare-pill span {
-      display: block;
-      color: var(--gray);
-      font-size: 0.76rem;
-    }
-
-    .fare-pill strong {
+    .fare-main {
+      font-size: 1.2rem;
+      font-weight: 800;
       color: var(--dark);
-      font-size: 0.95rem;
+      margin-top: 0.2rem;
     }
 
     .fare-sub {
       font-size: 0.76rem;
       color: #78350f;
-      margin-top: 0.45rem;
+      margin-top: 0.3rem;
     }
 
     .submit-btn {
@@ -307,45 +288,10 @@
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
 
-    .fleet-card {
-      border-top: 4px solid var(--primary);
-    }
-
-    .fleet-card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .fleet-card ul {
-      list-style: none;
-      margin-top: 0.6rem;
-      font-size: 0.92rem;
-      color: var(--gray);
-    }
-
-    .fleet-card ul li {
-      margin-bottom: 0.4rem;
-    }
-
-    .book-mini-btn {
-      display: inline-block;
-      margin-top: 0.9rem;
-      background: var(--dark);
-      color: var(--white);
-      padding: 0.55rem 1rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 0.86rem;
-      font-weight: 600;
-    }
-
-    .book-mini-btn:hover {
-      background: var(--primary);
-      color: var(--dark);
-    }
-
     /* Routes Table */
     .routes-box {
+      max-width: 820px;
+      margin: 0 auto;
       background: var(--white);
       border-radius: 12px;
       overflow-x: auto;
@@ -355,14 +301,13 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 620px;
     }
 
     th, td {
       padding: 0.9rem 1rem;
       text-align: left;
       border-bottom: 1px solid var(--border);
-      font-size: 0.92rem;
+      font-size: 0.94rem;
     }
 
     th {
@@ -375,7 +320,7 @@
       background: var(--dark);
       color: var(--white);
       border: none;
-      padding: 0.4rem 0.75rem;
+      padding: 0.42rem 0.8rem;
       border-radius: 6px;
       font-size: 0.82rem;
       font-weight: 600;
@@ -488,7 +433,7 @@
       .hero-text h1 {
         font-size: 1.9rem;
       }
-      .form-grid, .custom-box, .fare-list {
+      .form-grid, .custom-box {
         grid-template-columns: 1fr;
       }
       .form-group.full, .custom-box, .fare-box, .submit-btn {
@@ -506,8 +451,8 @@
     <a href="#" class="logo">TrueWay<span>Cabs</span></a>
     <nav class="nav-links">
       <a href="#why-us">Why Us</a>
-      <a href="#fleet">Vehicles</a>
-      <a href="#routes">Routes & Fare</a>
+      <a href="#routes">Popular Routes</a>
+      <a href="#reviews">Reviews</a>
       <a href="#faq">FAQ</a>
       <a href="tel:+919876543210" class="call-btn">Call Now</a>
     </nav>
@@ -516,7 +461,7 @@
   <section class="hero">
     <div class="hero-text">
       <span class="hero-tag">24/7 Airport & Outstation Taxi Service</span>
-      <h1>Clean Cars, Fixed Route Fares & Instant Booking</h1>
+      <h1>Clean Cars, Route Fare & Instant Booking</h1>
       <p>Pathankot, Chandigarh Airport, Delhi Airport, Amritsar, Dharamshala, McLeodganj, Kangra aur Dalhousie ke liye aasan cab booking.</p>
 
       <div class="hero-stats">
@@ -525,8 +470,8 @@
           <span>Service Available</span>
         </div>
         <div class="stat">
-          <strong>3 Cars</strong>
-          <span>Dzire/Etios • Ertiga • Innova</span>
+          <strong>Instant</strong>
+          <span>WhatsApp Booking</span>
         </div>
         <div class="stat">
           <strong>4.9 ★</strong>
@@ -604,8 +549,8 @@
         </div>
 
         <div class="fare-box">
-          <div class="fare-title" id="fareRouteLabel">Route Fare (All Vehicles):</div>
-          <div class="fare-list" id="fareBreakdownList"></div>
+          <div class="fare-title" id="fareRouteLabel">Selected Route & Vehicle Fare:</div>
+          <div class="fare-main" id="selectedFareText">₹4,200</div>
           <div class="fare-sub">*Toll tax, parking, and state tax extra as per actuals.</div>
         </div>
 
@@ -624,11 +569,11 @@
     <div class="grid-3">
       <div class="card">
         <h3>Clear Route Fares</h3>
-        <p style="color: var(--gray); font-size: 0.93rem;">Har route aur har gaadi ka fare pehle se clear—koi hidden charges nahi.</p>
+        <p style="color: var(--gray); font-size: 0.93rem;">Route ke hisaab se seedha fare—koi hidden charges nahi.</p>
       </div>
       <div class="card">
         <h3>Clean & Well-Maintained Cars</h3>
-        <p style="color: var(--gray); font-size: 0.93rem;">Neat AC vehicles with comfortable seating and luggage space for family trips.</p>
+        <p style="color: var(--gray); font-size: 0.93rem;">Neat AC vehicles with comfortable seating and luggage space.</p>
       </div>
       <div class="card">
         <h3>Experienced Route Drivers</h3>
@@ -637,62 +582,20 @@
     </div>
   </section>
 
-  <!-- Vehicles -->
-  <section id="fleet" style="padding-top: 0;">
-    <div class="section-title">
-      <h2>Our Vehicles</h2>
-      <p>Apne passengers aur luggage ke hisaab se gaadi chuniye</p>
-    </div>
-
-    <div class="grid-3">
-      <div class="card fleet-card">
-        <h3>Dzire / Etios</h3>
-        <ul>
-          <li>4 Passengers + 2 Bags</li>
-          <li>Comfort AC Sedan</li>
-          <li>Best for couples, solo & airport trips</li>
-        </ul>
-        <a href="#book-form" class="book-mini-btn" onclick="chooseCar('dzire')">Select Dzire / Etios</a>
-      </div>
-
-      <div class="card fleet-card">
-        <h3>Ertiga</h3>
-        <ul>
-          <li>6 Passengers + 3 Bags</li>
-          <li>Spacious 6-Seater SUV</li>
-          <li>Ideal for family trips & hill stations</li>
-        </ul>
-        <a href="#book-form" class="book-mini-btn" onclick="chooseCar('ertiga')">Select Ertiga</a>
-      </div>
-
-      <div class="card fleet-card">
-        <h3>Innova / Innova Crysta</h3>
-        <ul>
-          <li>6–7 Passengers + 4 Bags</li>
-          <li>Extra Comfort for Long Routes</li>
-          <li>Great for families & group travel</li>
-        </ul>
-        <a href="#book-form" class="book-mini-btn" onclick="chooseCar('innova')">Select Innova / Crysta</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Popular Routes -->
+  <!-- Popular Routes (4 routes, no rate shown) -->
   <section id="routes" style="padding-top: 0;">
     <div class="section-title">
-      <h2>Popular Routes & Vehicle Fares</h2>
-      <p>Kisi bhi route ke "Use Route" button par click karke booking form mein load karein</p>
+      <h2>Popular Routes</h2>
+      <p>Select any popular route below to load it into the booking form</p>
     </div>
 
     <div class="routes-box">
       <table>
         <thead>
           <tr>
+            <th>#</th>
             <th>Pickup</th>
             <th>Drop</th>
-            <th>Dzire / Etios</th>
-            <th>Ertiga</th>
-            <th>Innova / Crysta</th>
             <th>Action</th>
           </tr>
         </thead>
@@ -701,51 +604,51 @@
     </div>
   </section>
 
-  <!-- Reviews -->
-  <section style="padding-top: 0;">
+  <!-- Reviews (English) -->
+  <section id="reviews" style="padding-top: 0;">
     <div class="section-title">
-      <h2>Customer Feedback</h2>
-      <p>Real experiences from travelers across Punjab & Himachal routes</p>
+      <h2>Customer Reviews</h2>
+      <p>Feedback from travelers booking airport and outstation cabs</p>
     </div>
 
     <div class="grid-3">
       <div class="card">
         <div class="stars">★★★★★</div>
-        <p style="color: var(--gray); font-size: 0.92rem;">"Chandigarh Airport se Dharamshala ke liye Ertiga book ki thi. Time par pickup aur smooth drive."</p>
+        <p style="color: var(--gray); font-size: 0.92rem;">"On-time pickup from Chandigarh Airport to Dharamshala. Clean car and smooth driving throughout the trip."</p>
         <div class="reviewer">— Harpreet S.</div>
       </div>
       <div class="card">
         <div class="stars">★★★★★</div>
-        <p style="color: var(--gray); font-size: 0.92rem;">"Pathankot se Dalhousie family trip ke liye Innova mili. Gaadi bilkul saaf aur driver helpful tha."</p>
+        <p style="color: var(--gray); font-size: 0.92rem;">"Booked a cab from Pathankot to Dalhousie for our family trip. Polite driver and hassle-free coordination."</p>
         <div class="reviewer">— Neha Sharma</div>
       </div>
       <div class="card">
         <div class="stars">★★★★★</div>
-        <p style="color: var(--gray); font-size: 0.92rem;">"WhatsApp par turant booking confirm ho gayi aur route fare bilkul clear tha."</p>
+        <p style="color: var(--gray); font-size: 0.92rem;">"Fast WhatsApp booking response and clear route details. Reliable service for outstation travel."</p>
         <div class="reviewer">— Rohit Verma</div>
       </div>
     </div>
   </section>
 
-  <!-- FAQ -->
+  <!-- FAQ (English) -->
   <section id="faq" style="padding-top: 0;">
     <div class="section-title">
       <h2>Frequently Asked Questions</h2>
-      <p>Booking aur fare se jude common sawal</p>
+      <p>Common questions about routes, vehicles, and booking</p>
     </div>
 
     <div class="faq-list">
       <details>
-        <summary>Kya route fare mein toll tax aur parking shamil hai?</summary>
-        <p>Nahi, toll plaza charges, parking fee, aur state border tax actual hisaab se alag se lagenge.</p>
+        <summary>Are toll tax, parking, and state taxes included in the fare?</summary>
+        <p>No, toll charges, parking fees, and interstate border taxes are payable separately based on actuals.</p>
       </details>
       <details>
-        <summary>Agar meri pickup ya drop location list mein nahi hai to kya karu?</summary>
-        <p>Pickup ya Drop dropdown mein "Custom Pickup" ya "Custom Drop" chuniye, apni jagah likhiye, aur WhatsApp par booking bhejiye.</p>
+        <summary>What if my pickup or drop location is not in the dropdown list?</summary>
+        <p>Select Custom Pickup or Custom Drop in the booking form, enter your location details, and submit your request on WhatsApp.</p>
       </details>
       <details>
-        <summary>Booking kaise confirm hoti hai?</summary>
-        <p>Form bhar kar "Book Now on WhatsApp" dabayein. Aapki trip details WhatsApp par open hongi aur hamari team confirm karegi.</p>
+        <summary>How do I confirm my taxi booking?</summary>
+        <p>Fill out your route, vehicle, date, time, and mobile number, then click Book Now on WhatsApp to send your booking details directly.</p>
       </details>
     </div>
   </section>
@@ -763,6 +666,15 @@
   <script>
     const BUSINESS_WHATSAPP = "919876543210"; // Apna 10-digit number 91 ke saath dalein
 
+    // Sirf 4 popular routes show honge (table mein fare nahi dikhega)
+    const POPULAR_ROUTES = [
+      { from: "Chandigarh Airport", to: "Dharamshala" },
+      { from: "Pathankot", to: "Dalhousie" },
+      { from: "Amritsar", to: "McLeodganj" },
+      { from: "Delhi Airport", to: "Kangra" }
+    ];
+
+    // Internal fare data for booking form calculation & WhatsApp message
     const ROUTE_FARES = {
       "Chandigarh Airport|Dharamshala": { dzire: 4200, ertiga: 5600, innova: 7200 },
       "Chandigarh Airport|McLeodganj": { dzire: 4500, ertiga: 6000, innova: 7600 },
@@ -811,7 +723,7 @@
       "Dalhousie|Amritsar": { dzire: 3500, ertiga: 4700, innova: 6000 }
     };
 
-    const CAR_INFO = {
+    const CAR_NAMES = {
       dzire: "Dzire / Etios",
       ertiga: "Ertiga",
       innova: "Innova / Innova Crysta"
@@ -825,7 +737,7 @@
     const carSelect = document.getElementById("carSelect");
     const dateInput = document.getElementById("date");
     const fareRouteLabel = document.getElementById("fareRouteLabel");
-    const fareBreakdownList = document.getElementById("fareBreakdownList");
+    const selectedFareText = document.getElementById("selectedFareText");
     const routesBody = document.getElementById("routesBody");
 
     const today = new Date().toISOString().split("T")[0];
@@ -859,43 +771,29 @@
         ? { dzire: null, ertiga: null, innova: null, custom: true }
         : getRouteFares(p, d);
 
-      fareRouteLabel.textContent = `Route Fare (${p} → ${d}):`;
+      const carKey = carSelect.value;
+      const carName = CAR_NAMES[carKey];
+      const amount = fares[carKey];
 
-      fareBreakdownList.innerHTML = ["dzire", "ertiga", "innova"].map((key) => {
-        const val = fares[key];
-        const text = val ? `₹${val.toLocaleString("en-IN")}` : "On Request";
-        return `
-          <div class="fare-pill">
-            <span>${CAR_INFO[key]}</span>
-            <strong>${text}</strong>
-          </div>
-        `;
-      }).join("");
+      fareRouteLabel.textContent = `${carName} (${p} → ${d}):`;
+      selectedFareText.textContent = amount ? `₹${amount.toLocaleString("en-IN")}` : "On Request";
 
-      return fares;
+      return { p, d, carName, amount };
     }
 
-    function chooseCar(carKey) {
-      carSelect.value = carKey;
-      updateFareDisplay();
-    }
-
-    function renderTable() {
+    function renderPopularRoutes() {
       routesBody.innerHTML = "";
-      Object.entries(ROUTE_FARES).forEach(([routeKey, fares]) => {
-        const [from, to] = routeKey.split("|");
+      POPULAR_ROUTES.forEach((route, idx) => {
         const tr = document.createElement("tr");
         tr.innerHTML = `
-          <td><strong>${from}</strong></td>
-          <td><strong>${to}</strong></td>
-          <td>₹${fares.dzire.toLocaleString("en-IN")}</td>
-          <td>₹${fares.ertiga.toLocaleString("en-IN")}</td>
-          <td>₹${fares.innova.toLocaleString("en-IN")}</td>
-          <td><button type="button" class="use-btn">Use Route</button></td>
+          <td>${idx + 1}</td>
+          <td><strong>${route.from}</strong></td>
+          <td><strong>${route.to}</strong></td>
+          <td><button type="button" class="use-btn">Select Route</button></td>
         `;
         tr.querySelector(".use-btn").addEventListener("click", () => {
-          pickupSelect.value = from;
-          dropSelect.value = to;
+          pickupSelect.value = route.from;
+          dropSelect.value = route.to;
           updateFareDisplay();
           document.getElementById("book-form").scrollIntoView({ behavior: "smooth" });
         });
@@ -910,11 +808,8 @@
 
     document.getElementById("bookingForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      const { p, d } = getFinalLocations();
-      const fares = updateFareDisplay();
-      const carKey = carSelect.value;
-      const carName = CAR_INFO[carKey];
-      const selectedFare = fares[carKey] ? `₹${fares[carKey].toLocaleString("en-IN")}` : "Custom Quote";
+      const { p, d, carName, amount } = updateFareDisplay();
+      const fareText = amount ? `₹${amount.toLocaleString("en-IN")}` : "On Request";
       const dateVal = dateInput.value;
       const timeVal = document.getElementById("time").value;
       const phoneVal = document.getElementById("phone").value.trim();
@@ -925,14 +820,14 @@
         `*Pickup:* ${encodeURIComponent(p)}%0A` +
         `*Drop:* ${encodeURIComponent(d)}%0A` +
         `*Vehicle:* ${encodeURIComponent(carName)}%0A` +
-        `*Route Fare:* ${encodeURIComponent(selectedFare)}%0A` +
+        `*Fare:* ${encodeURIComponent(fareText)}%0A` +
         `*Date & Time:* ${encodeURIComponent(dateVal)} at ${encodeURIComponent(timeVal)}%0A` +
         `*Customer Phone:* ${encodeURIComponent(phoneVal)}`;
 
       window.open(`https://wa.me/${BUSINESS_WHATSAPP}?text=${msg}`, "_blank");
     });
 
-    renderTable();
+    renderPopularRoutes();
     updateFareDisplay();
   </script>
 </body>
