@@ -3,49 +3,504 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Himexo | Trusted Himachal & Airport Taxi Service</title>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <title>TrueWay Cabs | Reliable Taxi & Outstation Service</title>
   <style>
-    :root { --primary: #0f2942; --accent: #f59e0b; --wa: #25D366; --bg: #f8fafc; --text: #1e293b; --muted: #64748b; --border: #e2e8f0; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 65px; }
-    header { background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
-    .nav { max-width: 1140px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-size: 24px; font-weight: 800; color: var(--primary); text-decoration: none; }
-    .logo span { color: var(--accent); }
-    .call-btn { text-decoration: none; background: var(--primary); color: #fff; padding: 9px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; }
-    .hero { background: linear-gradient(rgba(15,41,66,0.85), rgba(15,41,66,0.9)), url('https://unsplash.com') center/cover; color: #fff; padding: 45px 20px 60px; }
-    .hero-grid { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 35px; align-items: center; }
-    .badge { display: inline-block; background: rgba(245,158,11,0.2); color: #fcd34d; border: 1px solid rgba(245,158,11,0.4); padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700; margin-bottom: 12px; }
-    .hero h1 { font-size: 34px; line-height: 1.2; margin-bottom: 14px; font-weight: 800; }
-    .hero p { color: #cbd5e1; font-size: 15px; margin-bottom: 20px; }
-    .features { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 14px; font-weight: 600; }
-    .card-box { background: #fff; color: var(--text); padding: 22px; border-radius: 16px; box-shadow: 0 20px 35px rgba(0,0,0,0.25); }
-    .tabs { display: flex; background: #f1f5f9; padding: 4px; border-radius: 10px; margin-bottom: 15px; }
-    .tab-btn { flex: 1; padding: 9px 5px; border: none; background: transparent; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 12.5px; color: var(--muted); }
-    .tab-btn.active { background: #fff; color: var(--primary); box-shadow: 0 2px 5px rgba(0,0,0,0.08); }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .field { margin-bottom: 11px; }
-    label { display: block; margin-bottom: 4px; font-size: 11px; font-weight: 700; color: #334155; text-transform: uppercase; }
-    input, select { width: 100%; padding: 9px 10px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 13.5px; }
-    .dist-box { background: #f0f7ff; border: 1.5px dashed #93c5fd; padding: 12px; border-radius: 10px; margin: 12px 0; text-align: center; }
-    .fare-val { font-size: 22px; font-weight: 800; color: #0f766e; }
-    .wa-btn { width: 100%; padding: 13px; background: var(--wa); color: #fff; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
-    .sec { max-width: 1140px; margin: 45px auto; padding: 0 20px; }
-    .sec h2 { text-align: center; font-size: 26px; color: var(--primary); margin-bottom: 25px; font-weight: 800; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-    .item-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
-    footer { background: var(--primary); color: #cbd5e1; text-align: center; padding: 30px 20px; font-size: 13px; }
-    .sticky { position: fixed; bottom: 0; left: 0; right: 0; display: grid; grid-template-columns: 1fr 1fr; z-index: 200; }
-    .sticky a { text-align: center; padding: 13px; color: #fff; text-decoration: none; font-weight: 700; font-size: 15px; }
-    @media (max-width: 820px) { .hero-grid, .row { grid-template-columns: 1fr; } }
+    :root {
+      --primary: #f59e0b;
+      --primary-dark: #d97706;
+      --dark: #111827;
+      --light: #f9fafb;
+      --gray: #4b5563;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    header {
+      background: var(--dark);
+      color: var(--white);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--white);
+    }
+
+    .call-btn {
+      background: var(--primary);
+      color: var(--dark);
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* Hero & Booking Form */
+    .hero {
+      background: linear-gradient(rgba(17, 24, 39, 0.85), rgba(17, 24, 39, 0.85)),
+                  url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1200&q=80') center/cover;
+      color: var(--white);
+      padding: 3.5rem 5%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: 2.4rem;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero-text p {
+      color: #d1d5db;
+      margin-bottom: 1.5rem;
+      font-size: 1.05rem;
+    }
+
+    .badges {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .booking-card {
+      background: var(--white);
+      color: var(--dark);
+      padding: 1.8rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .booking-card h2 {
+      margin-bottom: 1rem;
+      font-size: 1.35rem;
+      border-bottom: 2px solid var(--primary);
+      display: inline-block;
+      padding-bottom: 0.2rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group.full {
+      grid-column: span 2;
+    }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      color: var(--gray);
+    }
+
+    input, select {
+      padding: 0.65rem;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .submit-btn {
+      grid-column: span 2;
+      background: #25d366;
+      color: var(--white);
+      border: none;
+      padding: 0.85rem;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: background 0.2s;
+    }
+
+    .submit-btn:hover {
+      background: #1ebe5d;
+    }
+
+    /* Sections */
+    section {
+      padding: 3.5rem 5%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+
+    .section-title h2 {
+      font-size: 1.9rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title p {
+      color: var(--gray);
+    }
+
+    /* Fleet & Rates */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      border-top: 4px solid var(--primary);
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .price {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 0.6rem 0;
+    }
+
+    .card ul {
+      list-style: none;
+      margin-top: 0.8rem;
+      font-size: 0.92rem;
+      color: var(--gray);
+    }
+
+    .card ul li {
+      margin-bottom: 0.4rem;
+    }
+
+    /* Popular Routes */
+    .routes-box {
+      background: var(--white);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 1rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    th {
+      background: var(--dark);
+      color: var(--white);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: #9ca3af;
+      text-align: center;
+      padding: 2rem 5%;
+      font-size: 0.9rem;
+    }
+
+    footer strong {
+      color: var(--white);
+    }
+
+    /* Floating WhatsApp */
+    .wa-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25d366;
+      color: white;
+      padding: 0.8rem 1.2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      z-index: 999;
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .hero-text h1 {
+        font-size: 1.9rem;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-group.full, .submit-btn {
+        grid-column: span 1;
+      }
+    }
   </style>
 </head>
 <body>
+
+  <!-- Header -->
   <header>
-    <div class="nav">
-      <a href="#" class="logo">Him<span>exo</span></a>
-      <a href="tel:+917650907276" class="call-btn">📞 Call Now</a>
-    </div>
+    <a href="#" class="logo">TrueWay<span>Cabs</span></a>
+    <a href="tel:+919876543210" class="call-btn">Call: +91 98765 43210</a>
   </header>
+
+  <!-- Hero + Booking Form -->
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Safe, Clean & On-Time Taxi Service 24/7</h1>
+      <p>Local city rides, airport transfers, and comfortable outstation trips across North India with verified drivers and transparent per-km billing.</p>
+      <div class="badges">
+        <span class="badge">AC Cabs</span>
+        <span class="badge">Verified Drivers</span>
+        <span class="badge">No Hidden Charges</span>
+        <span class="badge">24x7 Support</span>
+      </div>
+    </div>
+
+    <div class="booking-card">
+      <h2>Book Your Cab Instantly</h2>
+      <form id="bookingForm" class="form-grid">
+        <div class="form-group">
+          <label for="tripType">Trip Type</label>
+          <select id="tripType" required>
+            <option value="One-Way Outstation">One-Way Outstation</option>
+            <option value="Round Trip">Round Trip</option>
+            <option value="Airport Pickup/Drop">Airport Pickup / Drop</option>
+            <option value="Local Full Day">Local Rental (8Hr / 80Km)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="carType">Select Car</label>
+          <select id="carType" required>
+            <option value="Sedan (Dzire / Etios) - Rs 11/km">Sedan (4 Seater) - ₹11/km</option>
+            <option value="SUV (Ertiga / Carens) - Rs 15/km">SUV (6 Seater) - ₹15/km</option>
+            <option value="Innova Crysta - Rs 18/km">Innova Crysta - ₹18/km</option>
+            <option value="Tempo Traveller - Rs 24/km">Tempo Traveller - ₹24/km</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="pickup">Pickup City / Address</label>
+          <input type="text" id="pickup" placeholder="e.g., Chandigarh / Kharar" required />
+        </div>
+
+        <div class="form-group">
+          <label for="drop">Drop City / Address</label>
+          <input type="text" id="drop" placeholder="e.g., Delhi Airport / Shimla" required />
+        </div>
+
+        <div class="form-group">
+          <label for="date">Pickup Date</label>
+          <input type="date" id="date" required />
+        </div>
+
+        <div class="form-group">
+          <label for="time">Pickup Time</label>
+          <input type="time" id="time" required />
+        </div>
+
+        <div class="form-group full">
+          <label for="phone">Your Mobile Number</label>
+          <input type="tel" id="phone" placeholder="Enter 10-digit mobile number" pattern="[0-9]{10}" required />
+        </div>
+
+        <button type="submit" class="submit-btn">Book Now on WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Fleet & Rates -->
+  <section>
+    <div class="section-title">
+      <h2>Our Fleet & Transparent Rates</h2>
+      <p>Clean, sanitized cars for solo travelers, families, and groups</p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <h3>Sedan (Dzire / Amaze)</h3>
+        <div class="price">₹11 / km</div>
+        <ul>
+          <li>4 Passengers + 2 Bags</li>
+          <li>Full AC & Music System</li>
+          <li>Best for Airport & Small Families</li>
+          <li>Driver Allowance: ₹300/day</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>SUV (Maruti Ertiga)</h3>
+        <div class="price">₹15 / km</div>
+        <ul>
+          <li>6 Passengers + 3 Bags</li>
+          <li>Dual AC Vents</li>
+          <li>Ideal for Hill Stations & Family Trips</li>
+          <li>Driver Allowance: ₹300/day</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Innova Crysta</h3>
+        <div class="price">₹18 / km</div>
+        <ul>
+          <li>6/7 Passengers + 4 Bags</li>
+          <li>Premium Captain Seats</li>
+          <li>Extra Comfort for Long Journeys</li>
+          <li>Driver Allowance: ₹400/day</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Routes -->
+  <section style="padding-top: 0;">
+    <div class="section-title">
+      <h2>Popular One-Way Routes</h2>
+      <p>Fixed transparent fares (Toll & State Tax extra as per actuals)</p>
+    </div>
+
+    <div class="routes-box">
+      <table>
+        <thead>
+          <tr>
+            <th>Route</th>
+            <th>Sedan</th>
+            <th>SUV (Ertiga)</th>
+            <th>Innova Crysta</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Chandigarh / Mohali to Delhi Airport</td>
+            <td>₹2,999</td>
+            <td>₹3,999</td>
+            <td>₹4,999</td>
+          </tr>
+          <tr>
+            <td>Chandigarh to Shimla</td>
+            <td>₹2,499</td>
+            <td>₹3,299</td>
+            <td>₹4,199</td>
+          </tr>
+          <tr>
+            <td>Chandigarh to Manali</td>
+            <td>₹5,499</td>
+            <td>₹6,999</td>
+            <td>₹8,499</td>
+          </tr>
+          <tr>
+            <td>Chandigarh to Amritsar</td>
+            <td>₹3,499</td>
+            <td>₹4,499</td>
+            <td>₹5,499</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>TrueWay Cabs</strong> | 24/7 Taxi & Outstation Booking Service</p>
+    <p style="margin-top: 0.4rem;">Note: Toll tax, parking, and state entry tax are payable directly by the customer as per actual receipts.</p>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/919876543210?text=Hi%20TrueWay%20Cabs,%20I%20want%20to%20book%20a%20taxi." target="_blank" class="wa-float">
+    WhatsApp Us
+  </a>
+
+  <script>
+    // Set today's date as minimum date for booking
+    const dateInput = document.getElementById('date');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+    dateInput.value = today;
+
+    // Handle WhatsApp Booking Submission
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // APNA WHATSAPP NUMBER YAHAN DALEIN (91 ke saath, bina + ke)
+      const businessWhatsAppNumber = "919876543210";
+
+      const tripType = document.getElementById('tripType').value;
+      const carType = document.getElementById('carType').value;
+      const pickup = document.getElementById('pickup').value.trim();
+      const drop = document.getElementById('drop').value.trim();
+      const date = document.getElementById('date').value;
+      const time = document.getElementById('time').value;
+      const phone = document.getElementById('phone').value.trim();
+
+      const message = `*New Taxi Booking Request*%0A` +
+                      `------------------------%0A` +
+                      `*Trip Type:* ${encodeURIComponent(tripType)}%0A` +
+                      `*Car:* ${encodeURIComponent(carType)}%0A` +
+                      `*Pickup:* ${encodeURIComponent(pickup)}%0A` +
+                      `*Drop:* ${encodeURIComponent(drop)}%0A` +
+                      `*Date & Time:* ${encodeURIComponent(date)} at ${encodeURIComponent(time)}%0A` +
+                      `*Customer Phone:* ${encodeURIComponent(phone)}`;
+
+      const whatsappURL = `https://wa.me/${businessWhatsAppNumber}?text=${message}`;
+      window.open(whatsappURL, '_blank');
+    });
+  </script>
+</body>
+</html>
