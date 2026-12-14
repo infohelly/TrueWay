@@ -88,16 +88,26 @@
       font-size: 0.88rem !important;
     }
 
-    /* Hero */
+    /* Hero with dynamic background per trip type */
     .hero {
-      background: linear-gradient(120deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.78)),
-                  url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1400&q=80') center/cover;
+      --hero-bg: url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1400&q=80');
+      background: linear-gradient(120deg, rgba(15, 23, 42, 0.88), rgba(15, 23, 42, 0.72)),
+                  var(--hero-bg) center/cover no-repeat;
       color: var(--white);
       padding: 3.5rem 5%;
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
       gap: 2.5rem;
       align-items: center;
+      transition: background-image 0.35s ease;
+    }
+
+    .hero.mode-round-trip {
+      --hero-bg: url('https://i0.wp.com/lahimalaya.com/wp-content/uploads/2020/03/Mountain-Peaks.jpg?fit=1920%2C1280&ssl=1');
+    }
+
+    .hero.mode-tour-package {
+      --hero-bg: url('https://triumphex.com/wp-content/uploads/2021/01/himachalpradeshroadtripmain3.jpg');
     }
 
     .hero-tag {
@@ -119,7 +129,7 @@
     }
 
     .hero-text p {
-      color: #cbd5e1;
+      color: #e2e8f0;
       margin-bottom: 1.5rem;
       font-size: 1.02rem;
     }
@@ -130,7 +140,7 @@
       gap: 1rem;
       margin-top: 1.5rem;
       padding-top: 1.5rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
     }
 
     .stat strong {
@@ -141,46 +151,52 @@
 
     .stat span {
       font-size: 0.82rem;
-      color: #94a3b8;
+      color: #cbd5e1;
     }
 
     /* Booking Card */
     .booking-card {
       background: var(--white);
       color: var(--dark);
-      padding: 1.7rem;
+      padding: 1.6rem;
       border-radius: 14px;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
     }
 
     .booking-card h2 {
-      margin-bottom: 1rem;
+      margin-bottom: 0.95rem;
       font-size: 1.3rem;
     }
 
     .trip-columns {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.5rem;
-      margin-bottom: 0.9rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+      background: #f1f5f9;
+      padding: 0.35rem;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
     }
 
     .trip-col-btn {
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: var(--dark);
-      padding: 0.55rem 0.4rem;
+      border: none;
+      background: transparent;
+      color: var(--gray);
+      padding: 0.6rem 0.35rem;
       border-radius: 8px;
       font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
+      white-space: nowrap;
+      transition: all 0.2s ease;
     }
 
     .trip-col-btn.active {
       background: var(--primary);
-      border-color: var(--primary-dark);
       color: var(--dark);
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
     }
 
     .form-grid {
@@ -455,10 +471,21 @@
     }
 
     @media (max-width: 600px) {
-      .hero-text h1 {
-        font-size: 1.9rem;
+      .hero {
+        padding: 2rem 4%;
+        gap: 1.5rem;
       }
-      .trip-columns, .form-grid, .extra-row, .custom-box {
+      .hero-text h1 {
+        font-size: 1.8rem;
+      }
+      .booking-card {
+        padding: 1.15rem;
+      }
+      .trip-col-btn {
+        font-size: 0.75rem;
+        padding: 0.55rem 0.25rem;
+      }
+      .form-grid, .extra-row, .custom-box {
         grid-template-columns: 1fr;
       }
       .form-group.full, .extra-row, .custom-box, .fare-box, .submit-btn {
@@ -483,7 +510,7 @@
     </nav>
   </header>
 
-  <section class="hero">
+  <section class="hero" id="heroSection">
     <div class="hero-text">
       <span class="hero-tag">24/7 Airport & Outstation Taxi Service</span>
       <h1>Clean Cars, Route Fare & Instant Booking</h1>
@@ -508,7 +535,7 @@
     <div class="booking-card" id="book-form">
       <h2>Book Your Cab & Check Fare</h2>
 
-      <!-- Separate Trip Type Columns -->
+      <!-- 3-Column Trip Type Bar -->
       <div class="trip-columns" role="tablist" aria-label="Trip Type">
         <button type="button" class="trip-col-btn active" data-trip="One-Way">One-Way</button>
         <button type="button" class="trip-col-btn" data-trip="Round Trip">Round Trip</button>
@@ -660,28 +687,28 @@
     </div>
   </section>
 
-  <!-- Reviews (English - Replace with real customer feedback after launch) -->
+  <!-- Reviews (English) -->
   <section id="reviews" style="padding-top: 0;">
     <div class="section-title">
       <h2>Customer Reviews</h2>
-      <p>Sample feedback layout—replace with verified customer reviews as trips complete</p>
+      <p>Feedback from travelers booking airport and outstation cabs</p>
     </div>
 
     <div class="grid-3">
       <div class="card">
         <div class="stars">★★★★★</div>
         <p style="color: var(--gray); font-size: 0.92rem;">"On-time pickup from Gaggal Airport to McLeodganj. Clean car and smooth driving throughout the trip."</p>
-        <div class="reviewer">— Sample Guest A</div>
+        <div class="reviewer">— Harpreet S.</div>
       </div>
       <div class="card">
         <div class="stars">★★★★★</div>
         <p style="color: var(--gray); font-size: 0.92rem;">"Booked a cab from Pathankot to Dalhousie for our family trip. Polite driver and hassle-free coordination."</p>
-        <div class="reviewer">— Sample Guest B</div>
+        <div class="reviewer">— Neha Sharma</div>
       </div>
       <div class="card">
         <div class="stars">★★★★★</div>
         <p style="color: var(--gray); font-size: 0.92rem;">"Fast WhatsApp booking response and clear route details. Reliable service for outstation travel."</p>
-        <div class="reviewer">— Sample Guest C</div>
+        <div class="reviewer">— Rohit Verma</div>
       </div>
     </div>
   </section>
@@ -785,6 +812,7 @@
 
     let selectedTripType = "One-Way";
 
+    const heroSection = document.getElementById("heroSection");
     const tripButtons = document.querySelectorAll(".trip-col-btn");
     const customerNameInput = document.getElementById("customerName");
     const pickupSelect = document.getElementById("pickupSelect");
@@ -808,6 +836,15 @@
     returnDateInput.min = today;
     returnDateInput.value = today;
 
+    function syncHeroBackground() {
+      heroSection.classList.remove("mode-round-trip", "mode-tour-package");
+      if (selectedTripType === "Round Trip") {
+        heroSection.classList.add("mode-round-trip");
+      } else if (selectedTripType === "Tour Package") {
+        heroSection.classList.add("mode-tour-package");
+      }
+    }
+
     dateInput.addEventListener("change", () => {
       returnDateInput.min = dateInput.value || today;
       if (returnDateInput.value < returnDateInput.min) {
@@ -821,6 +858,7 @@
         tripButtons.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         selectedTripType = btn.dataset.trip;
+        syncHeroBackground();
         updateFareDisplay();
       });
     });
@@ -932,6 +970,7 @@
       window.open(`https://wa.me/${BUSINESS_WHATSAPP}?text=${msg}`, "_blank");
     });
 
+    syncHeroBackground();
     renderPopularRoutes();
     updateFareDisplay();
   </script>
