@@ -13,7 +13,6 @@
   <link rel="preload" as="image" href="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=800&q=75" />
   <link rel="preload" as="image" href="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=75" />
   <link rel="preload" as="image" href="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=75" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <style>
     :root {
       --primary: #f59e0b;
@@ -362,21 +361,22 @@
       color: var(--gray);
     }
 
-    /* Clean Real-Map Route Showcase (Pure Visual - Not Linked to Booking) */
-    .real-showcase-box {
+    /* Zero-API-Key Self-Contained Showcase Map (Pure Visual - Not Linked to Booking) */
+    .zero-api-showcase-card {
       max-width: 1040px;
       margin: 0 auto;
-      background: #ffffff;
-      border-radius: 18px;
-      border: 1px solid var(--border);
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+      background: linear-gradient(160deg, #0b1324 0%, #111c33 100%);
+      border-radius: 20px;
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      box-shadow: 0 22px 48px rgba(15, 23, 42, 0.24);
       overflow: hidden;
+      color: var(--white);
     }
 
-    .real-showcase-top {
-      background: #0f172a;
-      color: #ffffff;
-      padding: 0.95rem 1.3rem;
+    .zero-api-top {
+      padding: 0.95rem 1.35rem;
+      background: rgba(2, 6, 23, 0.55);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -384,129 +384,118 @@
       gap: 0.75rem;
     }
 
-    .showcase-chip-live {
+    .zero-api-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
       background: rgba(245, 158, 11, 0.16);
       border: 1px solid rgba(245, 158, 11, 0.45);
       color: #fbbf24;
-      padding: 0.3rem 0.78rem;
+      padding: 0.3rem 0.8rem;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
     }
 
-    .showcase-dot-green {
+    .zero-api-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
       background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
     }
 
-    .showcase-route-readout {
+    .zero-api-status {
       font-size: 0.83rem;
       color: #e2e8f0;
     }
 
-    .showcase-route-readout strong {
+    .zero-api-status strong {
       color: #fbbf24;
     }
 
-    #realRouteMap {
+    .zero-api-stage {
+      padding: 0.9rem;
+    }
+
+    .zero-api-stage svg {
       width: 100%;
-      height: 430px;
-      background: #e2e8f0;
+      height: auto;
+      display: block;
+      border-radius: 14px;
+      background: radial-gradient(circle at 65% 25%, #172846 0%, #09101d 80%);
+      border: 1px solid rgba(148, 163, 184, 0.16);
     }
 
-    .clean-pin-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: #0f172a;
-      color: #ffffff;
-      border: 1.5px solid #ffffff;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 10.5px;
-      font-weight: 700;
-      white-space: nowrap;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.35);
-      transform: translate(-50%, -50%);
-      pointer-events: none;
+    @keyframes highwayDash {
+      to {
+        stroke-dashoffset: -36;
+      }
     }
 
-    .clean-pin-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      flex-shrink: 0;
+    .active-route-pulse {
+      stroke-dasharray: 10 8;
+      animation: highwayDash 1.4s linear infinite;
     }
 
-    .clean-pin-dot.hill {
-      background: #2dd4bf;
+    @keyframes hubRipple {
+      0% {
+        transform: scale(0.8);
+        opacity: 0.75;
+      }
+      100% {
+        transform: scale(1.85);
+        opacity: 0;
+      }
     }
 
-    .clean-pin-dot.gateway {
-      background: #f59e0b;
+    .hub-ripple {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: hubRipple 2.4s ease-out infinite;
     }
 
-    .clean-cab-marker {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: #f59e0b;
-      color: #0f172a;
-      border: 2.5px solid #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.45);
-      margin-left: -14px;
-      margin-top: -14px;
-      pointer-events: none;
-    }
-
-    .real-showcase-foot {
-      padding: 0.85rem 1.3rem;
-      background: #ffffff;
-      border-top: 1px solid var(--border);
+    .zero-api-foot {
+      padding: 0.85rem 1.35rem;
+      background: rgba(2, 6, 23, 0.45);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 0.75rem;
       font-size: 0.8rem;
-      color: var(--gray);
+      color: #94a3b8;
     }
 
-    .showcase-legend-list {
+    .zero-api-legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 1.1rem;
     }
 
-    .showcase-legend-item {
+    .zero-api-legend-item {
       display: inline-flex;
       align-items: center;
-      gap: 0.38rem;
+      gap: 0.4rem;
+      color: #e2e8f0;
       font-weight: 600;
-      color: var(--dark);
     }
 
-    .leg-amber {
+    .z-amber {
       width: 10px;
       height: 10px;
       border-radius: 50%;
       background: #f59e0b;
+      box-shadow: 0 0 8px #f59e0b;
     }
 
-    .leg-teal {
+    .z-teal {
       width: 10px;
       height: 10px;
       border-radius: 50%;
       background: #2dd4bf;
+      box-shadow: 0 0 8px #2dd4bf;
     }
 
     .grid-3 {
@@ -726,8 +715,8 @@
       .form-group.full, .extra-row, .custom-box, .fare-box, .submit-btn {
         grid-column: span 1;
       }
-      #realRouteMap {
-        height: 330px;
+      .zero-api-stage {
+        padding: 0.55rem;
       }
       .mobile-bar {
         display: flex;
@@ -908,27 +897,157 @@
     </div>
   </section>
 
-  <!-- Clean Real-Map Route Showcase (Pure Visual - Not Linked to Booking Form) -->
+  <!-- Zero-API-Key Self-Contained Showcase Map (Pure Visual - Not Linked to Booking) -->
   <section id="network-showcase">
     <div class="section-title">
-      <h2>Our Route Network Showcase</h2>
-      <p>Real geographic routes connecting Delhi, Tricity, Amritsar &amp; Pathankot to Himachal</p>
+      <h2>TrueWay Cabs Route Showcase</h2>
+      <p>Zero-API-key visual route network across all 10 hubs with live moving cab</p>
     </div>
 
-    <div class="real-showcase-box">
-      <div class="real-showcase-top">
-        <span class="showcase-chip-live"><span class="showcase-dot-green"></span> TrueWay Cabs Route Display</span>
-        <div class="showcase-route-readout" id="showcaseRouteReadout">Current Corridor: <strong>Delhi Airport → Chandigarh Airport</strong></div>
+    <div class="zero-api-showcase-card">
+      <div class="zero-api-top">
+        <span class="zero-api-badge"><span class="zero-api-dot"></span> Live Route Showcase • No API Key Needed</span>
+        <div class="zero-api-status" id="zeroApiRouteStatus">Cab Moving: <strong>Delhi Airport → Chandigarh Airport</strong></div>
       </div>
 
-      <div id="realRouteMap" role="img" aria-label="TrueWay Cabs Route Network Map"></div>
+      <div class="zero-api-stage">
+        <svg viewBox="0 0 860 420" role="img" aria-label="TrueWay Cabs Zero-API-Key Route Showcase Map">
+          <defs>
+            <pattern id="navGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+              <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(148, 163, 184, 0.09)" stroke-width="0.8" />
+            </pattern>
+            <linearGradient id="hillRidgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#0f172a" stop-opacity="0.02" />
+            </linearGradient>
+            <filter id="cabHalo" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="4" result="glow" />
+              <feMerge>
+                <feMergeNode in="glow" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
 
-      <div class="real-showcase-foot">
-        <div class="showcase-legend-list">
-          <span class="showcase-legend-item"><span class="leg-amber"></span> Airport &amp; Highway Hubs</span>
-          <span class="showcase-legend-item"><span class="leg-teal"></span> Himachal Hill Hubs</span>
+          <rect width="860" height="420" fill="url(#navGrid)" />
+
+          <!-- Subtle Topographic Elevation Bands (Pure Visual Depth) -->
+          <path d="M 240 28 Q 470 15 730 55 Q 785 110 760 172 Q 610 195 450 162 Q 330 135 240 85 Z"
+                fill="url(#hillRidgeGrad)" stroke="rgba(45, 212, 191, 0.22)" stroke-width="1.2" />
+          <path d="M 290 48 Q 480 38 690 72 Q 735 112 715 152 Q 595 170 465 144 Q 365 120 290 82 Z"
+                fill="none" stroke="rgba(45, 212, 191, 0.14)" stroke-width="1" stroke-dasharray="5,5" />
+
+          <!-- Zone Labels -->
+          <text x="748" y="54" text-anchor="end" fill="rgba(153, 246, 228, 0.45)" font-size="12" font-weight="800" letter-spacing="1.5">HIMACHAL HILLS ZONE</text>
+          <text x="86" y="182" fill="rgba(253, 230, 138, 0.36)" font-size="11.5" font-weight="800" letter-spacing="1.5">PUNJAB &amp; TRICITY CORRIDOR</text>
+          <text x="675" y="392" text-anchor="middle" fill="rgba(148, 163, 184, 0.36)" font-size="11.5" font-weight="800" letter-spacing="1.5">NCR AIRPORT GATEWAY</text>
+
+          <!-- Connecting Network Corridors Across All 10 Hubs -->
+          <g stroke="rgba(148, 163, 184, 0.25)" stroke-width="1.8" fill="none">
+            <path d="M 675 352 Q 570 302 512 260" />
+            <path d="M 512 260 L 448 238" />
+            <path d="M 448 238 Q 285 258 130 216" />
+            <path d="M 130 216 L 278 162" />
+            <path d="M 448 238 Q 360 198 278 162" />
+            <path d="M 278 162 L 334 74" />
+            <path d="M 334 74 L 502 68" />
+            <path d="M 502 68 L 520 102" />
+            <path d="M 520 102 L 532 142" />
+            <path d="M 532 142 L 648 132" />
+            <path d="M 448 238 Q 498 192 532 142" />
+            <path d="M 278 162 L 532 142" />
+          </g>
+
+          <!-- Primary Animated Circuit Path -->
+          <path id="fullRouteLoopPath"
+                d="M 675 352 L 512 260 L 448 238 L 130 216 L 278 162 L 334 74 L 502 68 L 520 102 L 532 142 L 648 132 L 512 260 L 675 352"
+                fill="none"
+                stroke="#f59e0b"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="active-route-pulse" />
+
+          <!-- 10 Hub Pins -->
+          <!-- Delhi Airport -->
+          <g>
+            <circle cx="675" cy="352" r="10" fill="rgba(245, 158, 11, 0.25)" class="hub-ripple" />
+            <circle cx="675" cy="352" r="5.5" fill="#f59e0b" stroke="#0f172a" stroke-width="2" />
+            <text x="690" y="356" fill="#f8fafc" font-size="12" font-weight="700">Delhi Airport</text>
+          </g>
+
+          <!-- Chandigarh Airport -->
+          <g>
+            <circle cx="512" cy="260" r="10" fill="rgba(245, 158, 11, 0.25)" class="hub-ripple" />
+            <circle cx="512" cy="260" r="5.5" fill="#f59e0b" stroke="#0f172a" stroke-width="2" />
+            <text x="527" y="264" fill="#f8fafc" font-size="12" font-weight="700">Chandigarh Airport</text>
+          </g>
+
+          <!-- Kharar / Mohali -->
+          <g>
+            <circle cx="448" cy="238" r="5.5" fill="#f59e0b" stroke="#0f172a" stroke-width="2" />
+            <text x="434" y="226" text-anchor="end" fill="#fde68a" font-size="11.5" font-weight="700">Kharar / Mohali</text>
+          </g>
+
+          <!-- Amritsar -->
+          <g>
+            <circle cx="130" cy="216" r="5.5" fill="#f59e0b" stroke="#0f172a" stroke-width="2" />
+            <text x="130" y="237" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">Amritsar</text>
+          </g>
+
+          <!-- Pathankot -->
+          <g>
+            <circle cx="278" cy="162" r="5.5" fill="#f59e0b" stroke="#0f172a" stroke-width="2" />
+            <text x="263" y="160" text-anchor="end" fill="#f8fafc" font-size="12" font-weight="700">Pathankot</text>
+          </g>
+
+          <!-- Dalhousie -->
+          <g>
+            <circle cx="334" cy="74" r="10" fill="rgba(45, 212, 191, 0.25)" class="hub-ripple" />
+            <circle cx="334" cy="74" r="5.5" fill="#2dd4bf" stroke="#0f172a" stroke-width="2" />
+            <text x="334" y="57" text-anchor="middle" fill="#99f6e4" font-size="12" font-weight="700">Dalhousie</text>
+          </g>
+
+          <!-- McLeodganj -->
+          <g>
+            <circle cx="502" cy="68" r="5.5" fill="#2dd4bf" stroke="#0f172a" stroke-width="2" />
+            <text x="502" y="52" text-anchor="middle" fill="#99f6e4" font-size="12" font-weight="700">McLeodganj</text>
+          </g>
+
+          <!-- Dharamshala -->
+          <g>
+            <circle cx="520" cy="102" r="10" fill="rgba(45, 212, 191, 0.25)" class="hub-ripple" />
+            <circle cx="520" cy="102" r="5.5" fill="#2dd4bf" stroke="#0f172a" stroke-width="2" />
+            <text x="535" y="106" fill="#f8fafc" font-size="12" font-weight="700">Dharamshala</text>
+          </g>
+
+          <!-- Kangra (Gaggal Airport) -->
+          <g>
+            <circle cx="532" cy="142" r="5.5" fill="#2dd4bf" stroke="#0f172a" stroke-width="2" />
+            <text x="532" y="162" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="700">Kangra (Gaggal Airport)</text>
+          </g>
+
+          <!-- Palampur -->
+          <g>
+            <circle cx="648" cy="132" r="5.5" fill="#2dd4bf" stroke="#0f172a" stroke-width="2" />
+            <text x="663" y="136" fill="#99f6e4" font-size="12" font-weight="700">Palampur</text>
+          </g>
+
+          <!-- Moving Cab Along All Routes -->
+          <g id="showcaseMovingCab" filter="url(#cabHalo)">
+            <circle cx="0" cy="0" r="14" fill="rgba(245, 158, 11, 0.25)" />
+            <rect x="-11" y="-6.5" width="22" height="13" rx="4.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.6" />
+            <rect x="-4.5" y="-3.8" width="9" height="7.6" rx="2" fill="#0f172a" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="zero-api-foot">
+        <div class="zero-api-legend">
+          <span class="zero-api-legend-item"><span class="z-amber"></span> Highway &amp; Airport Hubs</span>
+          <span class="zero-api-legend-item"><span class="z-teal"></span> Himachal Hill Hubs</span>
         </div>
-        <span>Visual Showcase Only • Independent From Booking Form</span>
+        <span>100% Self-Contained Showcase • Zero API Key Required</span>
       </div>
     </div>
   </section>
@@ -1065,7 +1184,6 @@
     <a href="https://wa.me/919876543210?text=Hi%20TrueWay%20Cabs,%20I%20want%20to%20book%20a%20cab." target="_blank" class="m-wa">WhatsApp</a>
   </div>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
     const BUSINESS_WHATSAPP = "919876543210"; // Apna 10-digit number 91 ke saath dalein
 
@@ -1546,101 +1664,49 @@
       }
     }
 
-    // Pure Visual Real-Map Showcase (Not Linked to Booking Form)
-    function initCleanRealRouteMap() {
-      if (typeof L === "undefined") return;
+    // 100% Zero-API-Key Moving Cab Along All Routes
+    function startZeroApiRouteCab() {
+      const pathEl = document.getElementById("fullRouteLoopPath");
+      const cabEl = document.getElementById("showcaseMovingCab");
+      const statusEl = document.getElementById("zeroApiRouteStatus");
+      if (!pathEl || !cabEl) return;
 
-      const map = L.map("realRouteMap", {
-        center: [30.75, 76.45],
-        zoom: 7,
-        zoomControl: true,
-        attributionControl: false,
-        scrollWheelZoom: false
-      });
-
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-        subdomains: "abcd",
-        maxZoom: 18
-      }).addTo(map);
-
-      const hubs = [
-        { name: "Delhi Airport", lat: 28.5562, lng: 77.1000, type: "gateway" },
-        { name: "Chandigarh Airport", lat: 30.6735, lng: 76.7885, type: "gateway" },
-        { name: "Kharar / Mohali", lat: 30.7465, lng: 76.6469, type: "gateway" },
-        { name: "Amritsar", lat: 31.6340, lng: 74.8723, type: "gateway" },
-        { name: "Pathankot", lat: 32.2643, lng: 75.6421, type: "gateway" },
-        { name: "Dalhousie", lat: 32.5387, lng: 75.9599, type: "hill" },
-        { name: "McLeodganj", lat: 32.2426, lng: 76.3213, type: "hill" },
-        { name: "Dharamshala", lat: 32.2190, lng: 76.3234, type: "hill" },
-        { name: "Kangra (Gaggal)", lat: 32.1651, lng: 76.2634, type: "hill" },
-        { name: "Palampur", lat: 32.1109, lng: 76.5362, type: "hill" }
+      const totalLen = pathEl.getTotalLength();
+      const routeLegs = [
+        "Delhi Airport → Chandigarh Airport",
+        "Chandigarh Airport → Kharar / Mohali",
+        "Kharar / Mohali → Amritsar",
+        "Amritsar → Pathankot",
+        "Pathankot → Dalhousie",
+        "Dalhousie → McLeodganj",
+        "McLeodganj → Dharamshala",
+        "Dharamshala → Kangra (Gaggal Airport)",
+        "Kangra → Palampur",
+        "Palampur → Chandigarh & Delhi"
       ];
-
-      hubs.forEach((h) => {
-        const icon = L.divIcon({
-          className: "",
-          html: `<div class="clean-pin-wrap"><span class="clean-pin-dot ${h.type}"></span><span>${h.name}</span></div>`,
-          iconSize: [0, 0]
-        });
-        L.marker([h.lat, h.lng], { icon, interactive: false }).addTo(map);
-      });
-
-      const routeStops = [
-        { label: "Delhi Airport → Chandigarh Airport", coord: [28.5562, 77.1000] },
-        { label: "Chandigarh Airport → Kharar / Mohali", coord: [30.6735, 76.7885] },
-        { label: "Kharar / Mohali → Amritsar", coord: [30.7465, 76.6469] },
-        { label: "Amritsar → Pathankot", coord: [31.6340, 74.8723] },
-        { label: "Pathankot → Dalhousie", coord: [32.2643, 75.6421] },
-        { label: "Dalhousie → McLeodganj", coord: [32.5387, 75.9599] },
-        { label: "McLeodganj → Dharamshala", coord: [32.2426, 76.3213] },
-        { label: "Dharamshala → Kangra (Gaggal)", coord: [32.2190, 76.3234] },
-        { label: "Kangra → Palampur", coord: [32.1651, 76.2634] },
-        { label: "Palampur → Chandigarh & Delhi", coord: [32.1109, 76.5362] }
-      ];
-
-      L.polyline(routeStops.map((s) => s.coord).concat([routeStops[0].coord]), {
-        color: "#d97706",
-        weight: 3.5,
-        opacity: 0.85,
-        dashArray: "8, 7",
-        interactive: false
-      }).addTo(map);
-
-      const cabMarker = L.marker(routeStops[0].coord, {
-        icon: L.divIcon({
-          className: "",
-          html: `<div class="clean-cab-marker">🚕</div>`,
-          iconSize: [28, 28]
-        }),
-        interactive: false
-      }).addTo(map);
-
-      const readoutEl = document.getElementById("showcaseRouteReadout");
 
       let startTs = null;
-      const durationMs = 28000;
+      const cycleMs = 24000;
 
-      function animateCab(ts) {
+      function animate(ts) {
         if (!startTs) startTs = ts;
-        const progress = ((ts - startTs) % durationMs) / durationMs;
-        const scaled = progress * routeStops.length;
-        const idx = Math.floor(scaled) % routeStops.length;
-        const frac = scaled - Math.floor(scaled);
-        const a = routeStops[idx].coord;
-        const b = routeStops[(idx + 1) % routeStops.length].coord;
+        const progress = ((ts - startTs) % cycleMs) / cycleMs;
+        const dist = progress * totalLen;
+        const pt = pathEl.getPointAtLength(dist);
+        const ahead = pathEl.getPointAtLength(Math.min(totalLen, dist + 3));
+        const angle = Math.atan2(ahead.y - pt.y, ahead.x - pt.x) * (180 / Math.PI);
 
-        const lat = a[0] + (b[0] - a[0]) * frac;
-        const lng = a[1] + (b[1] - a[1]) * frac;
-        cabMarker.setLatLng([lat, lng]);
+        cabEl.setAttribute("transform", `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${angle.toFixed(1)})`);
 
-        if (readoutEl) {
-          readoutEl.innerHTML = `Current Corridor: <strong>${routeStops[idx].label}</strong>`;
+        if (statusEl) {
+          const idx = Math.min(routeLegs.length - 1, Math.floor(progress * routeLegs.length));
+          statusEl.innerHTML = `Cab Moving: <strong>${routeLegs[idx]}</strong>`;
         }
 
-        requestAnimationFrame(animateCab);
+        requestAnimationFrame(animate);
       }
 
-      requestAnimationFrame(animateCab);
+      requestAnimationFrame(animate);
     }
 
     [pickupSelect, dropSelect, tourCircuitSelect, customPickup, customDrop, carSelect, returnDateInput].forEach((el) => {
@@ -1691,7 +1757,7 @@
     renderDealCards();
     updateFareDisplay();
     applyUrlPresets();
-    initCleanRealRouteMap();
+    startZeroApiRouteCab();
   </script>
 </body>
 </html>
