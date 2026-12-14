@@ -973,30 +973,42 @@
     const fareIncludesText = document.getElementById("fareIncludesText");
     const routesBody = document.getElementById("routesBody");
 
-    const today = new Date().toISOString().split("T")[0];
+    function formatLocalDate(dt) {
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, "0");
+      const d = String(dt.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function getTodayIso() {
+      return formatLocalDate(new Date());
+    }
+
+    function addDaysToIso(isoDate, daysToAdd) {
+      const parts = isoDate.split("-");
+      if (parts.length !== 3) return isoDate;
+      const year = Number(parts[0]);
+      const month = Number(parts[1]) - 1;
+      const day = Number(parts[2]);
+      const dt = new Date(year, month, day + daysToAdd);
+      if (Number.isNaN(dt.getTime())) return isoDate;
+      return formatLocalDate(dt);
+    }
+
+    const today = getTodayIso();
     dateInput.min = today;
     dateInput.value = today;
     returnDateInput.min = today;
     returnDateInput.value = today;
 
-    function addDaysToIso(isoDate, daysToAdd) {
-      const base = new Date(`${isoDate}T00:00:00`);
-      if (Number.isNaN(base.getTime())) return isoDate;
-      base.setDate(base.getDate() + daysToAdd);
-      return base.toISOString().split("T")[0];
-    }
-
     function syncReturnDateWithTour() {
-      if (selectedTripType === "Tour Package" && dateInput.value) {
+      if (!dateInput.value) return;
+      returnDateInput.min = dateInput.value;
+      if (selectedTripType === "Tour Package") {
         const days = Number(packageDaysSelect.value) || 3;
-        const computedReturn = addDaysToIso(dateInput.value, Math.max(0, days - 1));
-        returnDateInput.min = dateInput.value;
-        returnDateInput.value = computedReturn;
-      } else if (dateInput.value) {
-        returnDateInput.min = dateInput.value;
-        if (returnDateInput.value < returnDateInput.min) {
-          returnDateInput.value = returnDateInput.min;
-        }
+        returnDateInput.value = addDaysToIso(dateInput.value, Math.max(0, days - 1));
+      } else if (returnDateInput.value < returnDateInput.min) {
+        returnDateInput.value = returnDateInput.min;
       }
     }
 
@@ -1014,10 +1026,14 @@
         return Number(packageDaysSelect.value) || 3;
       }
       if (selectedTripType === "Round Trip" && dateInput.value && returnDateInput.value) {
-        const d1 = new Date(`${dateInput.value}T00:00:00`);
-        const d2 = new Date(`${returnDateInput.value}T00:00:00`);
-        const diff = Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
-        return diff >= 1 ? diff : 1;
+        const p1 = dateInput.value.split("-");
+        const p2 = returnDateInput.value.split("-");
+        if (p1.length === 3 && p2.length === 3) {
+          const d1 = new Date(Number(p1[0]), Number(p1[1]) - 1, Number(p1[2]));
+          const d2 = new Date(Number(p2[0]), Number(p2[1]) - 1, Number(p2[2]));
+          const diff = Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
+          return diff >= 1 ? diff : 1;
+        }
       }
       return 1;
     }
@@ -1164,6 +1180,7 @@
             tripButtons[0].classList.add("active");
             selectedTripType = "One-Way";
             syncHeroBackground();
+            syncReturnDateWithTour();
           }
           pickupSelect.value = route.from;
           dropSelect.value = route.to;
