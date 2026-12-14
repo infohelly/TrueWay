@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TrueWay Cabs | Reliable Taxi, Airport & Outstation Service</title>
-  <!-- Preload fast mobile-optimized images -->
   <link rel="preload" as="image" href="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=800&q=75" />
   <link rel="preload" as="image" href="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=75" />
   <link rel="preload" as="image" href="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=75" />
@@ -92,7 +91,7 @@
       font-size: 0.88rem !important;
     }
 
-    /* Hero with fast preloaded backgrounds */
+    /* Hero */
     .hero {
       --hero-bg: url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=800&q=75');
       background-color: #0f172a;
@@ -270,22 +269,29 @@
     }
 
     .fare-title {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
       color: #92400e;
     }
 
     .fare-main {
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       font-weight: 800;
       color: var(--dark);
-      margin-top: 0.2rem;
+      margin-top: 0.15rem;
+    }
+
+    .fare-includes {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #166534;
+      margin-top: 0.25rem;
     }
 
     .fare-sub {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: #78350f;
-      margin-top: 0.3rem;
+      margin-top: 0.2rem;
     }
 
     .submit-btn {
@@ -487,7 +493,7 @@
         background-position: center top;
       }
       .hero-text {
-        padding-top: 1.5rem;
+        padding-top: 1.2rem;
       }
       .hero-text h1 {
         font-size: 1.75rem;
@@ -568,7 +574,7 @@
         </div>
 
         <div class="form-group">
-          <label for="pickupSelect">Pickup Location</label>
+          <label for="pickupSelect" id="pickupLabel">Pickup Location</label>
           <select id="pickupSelect" required>
             <option value="Dharamshala">Dharamshala</option>
             <option value="McLeodganj">McLeodganj</option>
@@ -582,9 +588,10 @@
           </select>
         </div>
 
-        <div class="form-group">
+        <!-- Standard Drop Location (for One-Way & Round Trip) -->
+        <div class="form-group" id="dropGroup">
           <label for="dropSelect">Drop Location</label>
-          <select id="dropSelect" required>
+          <select id="dropSelect">
             <option value="Chandigarh Airport">Chandigarh Airport</option>
             <option value="Dharamshala">Dharamshala</option>
             <option value="McLeodganj">McLeodganj</option>
@@ -597,14 +604,26 @@
           </select>
         </div>
 
+        <!-- Tour Circuit (shown only when Tour Package is active) -->
+        <div class="form-group" id="tourCircuitGroup" style="display: none;">
+          <label for="tourCircuitSelect">Tour Destination / Circuit</label>
+          <select id="tourCircuitSelect">
+            <option value="Dharamshala & McLeodganj">Dharamshala & McLeodganj</option>
+            <option value="Dalhousie & Khajjiar">Dalhousie & Khajjiar</option>
+            <option value="Dharamshala + Dalhousie Complete">Dharamshala + Dalhousie</option>
+            <option value="Kangra Valley & Temples">Kangra Valley & Temples</option>
+            <option value="CUSTOM_TOUR">Custom Tour Plan</option>
+          </select>
+        </div>
+
         <div class="custom-box" id="customBox">
-          <div class="form-group">
+          <div class="form-group" id="customPickupWrap">
             <label for="customPickup">Custom Pickup Place</label>
             <input type="text" id="customPickup" placeholder="Pickup city / hotel / address" />
           </div>
-          <div class="form-group">
-            <label for="customDrop">Custom Drop Place</label>
-            <input type="text" id="customDrop" placeholder="Drop city / hotel / address" />
+          <div class="form-group" id="customDropWrap">
+            <label for="customDrop" id="customDropLabel">Custom Drop Place</label>
+            <input type="text" id="customDrop" placeholder="Drop city / places to visit" />
           </div>
         </div>
 
@@ -634,20 +653,21 @@
             <input type="date" id="returnDate" />
           </div>
           <div class="form-group" id="packageDaysGroup">
-            <label for="packageDays">Package Days</label>
+            <label for="packageDays">Tour Duration</label>
             <select id="packageDays">
-              <option value="2">2 Days</option>
-              <option value="3" selected>3 Days</option>
-              <option value="4">4 Days</option>
-              <option value="5">5 Days</option>
-              <option value="7">7 Days</option>
+              <option value="2">2 Days / 1 Night</option>
+              <option value="3" selected>3 Days / 2 Nights</option>
+              <option value="4">4 Days / 3 Nights</option>
+              <option value="5">5 Days / 4 Nights</option>
+              <option value="6">6 Days / 5 Nights</option>
             </select>
           </div>
         </div>
 
         <div class="fare-box">
           <div class="fare-title" id="fareRouteLabel">One-Way • Dzire / Etios (Dharamshala → Chandigarh Airport):</div>
-          <div class="fare-main" id="selectedFareText">₹4,200</div>
+          <div class="fare-main" id="selectedFareText">₹3,799</div>
+          <div class="fare-includes" id="fareIncludesText">Includes fuel & driver charges.</div>
           <div class="fare-sub">*Toll tax, parking, and state/green tax extra as per actuals.</div>
         </div>
 
@@ -665,21 +685,21 @@
 
     <div class="grid-3">
       <div class="card">
-        <h3>Clear Route Fares</h3>
-        <p style="color: var(--gray); font-size: 0.93rem;">One-Way, Round Trip, aur Tour Package ke hisaab se clear fare—koi hidden charges nahi.</p>
+        <h3>Clear Route & Package Fares</h3>
+        <p style="color: var(--gray); font-size: 0.93rem;">Transparent pricing for One-Way drops, Round Trips, and multi-day Himachal Tour Packages.</p>
       </div>
       <div class="card">
         <h3>Clean & Well-Maintained Cars</h3>
-        <p style="color: var(--gray); font-size: 0.93rem;">Neat AC vehicles with comfortable seating and luggage space.</p>
+        <p style="color: var(--gray); font-size: 0.93rem;">Neat AC vehicles with comfortable seating and ample luggage space for family trips.</p>
       </div>
       <div class="card">
         <h3>Experienced Hill Drivers</h3>
-        <p style="color: var(--gray); font-size: 0.93rem;">Himachal, Punjab, aur highway routes ke jaankar aur polite drivers.</p>
+        <p style="color: var(--gray); font-size: 0.93rem;">Polite, verified drivers experienced on Himachal mountain roads and highway routes.</p>
       </div>
     </div>
   </section>
 
-  <!-- Popular Routes (4 routes, no rate shown) -->
+  <!-- Popular Routes -->
   <section id="routes" style="padding-top: 0;">
     <div class="section-title">
       <h2>Popular Routes</h2>
@@ -701,7 +721,7 @@
     </div>
   </section>
 
-  <!-- Reviews (English) -->
+  <!-- Reviews -->
   <section id="reviews" style="padding-top: 0;">
     <div class="section-title">
       <h2>Customer Reviews</h2>
@@ -727,25 +747,25 @@
     </div>
   </section>
 
-  <!-- FAQ (English) -->
+  <!-- FAQ -->
   <section id="faq" style="padding-top: 0;">
     <div class="section-title">
       <h2>Frequently Asked Questions</h2>
-      <p>Common questions about routes, vehicles, and booking</p>
+      <p>Common questions about routes, tour packages, and booking</p>
     </div>
 
     <div class="faq-list">
       <details>
-        <summary>Are toll tax, parking, and state taxes included in the fare?</summary>
-        <p>No, toll charges, parking fees, and interstate or green taxes are payable separately based on actuals.</p>
+        <summary>What is included in a Himachal Tour Package?</summary>
+        <p>Tour packages include cab, fuel, local sightseeing, and driver allowance. Hotel stay, toll tax, parking, and state/green entry taxes are separate.</p>
       </details>
       <details>
-        <summary>What if my pickup or drop location is not in the dropdown list?</summary>
-        <p>Select Custom Pickup or Custom Drop in the booking form, enter your location details, and submit your request on WhatsApp.</p>
+        <summary>Are toll tax, parking, and state taxes included in One-Way or Round Trip fares?</summary>
+        <p>No, toll charges, parking fees, and interstate or green taxes are payable separately based on actual receipts.</p>
       </details>
       <details>
-        <summary>How do I confirm my taxi booking?</summary>
-        <p>Fill out your name, mobile number, trip type, route, vehicle, date, and time, then click Book Now on WhatsApp to send your booking details directly.</p>
+        <summary>What if my pickup, drop, or tour circuit is not in the list?</summary>
+        <p>Select Custom Pickup, Custom Drop, or Custom Tour Plan in the booking form, enter your location details, and submit your request on WhatsApp.</p>
       </details>
     </div>
   </section>
@@ -767,55 +787,101 @@
       { from: "Kangra (Gaggal Airport)", to: "McLeodganj" },
       { from: "Pathankot", to: "Dalhousie" },
       { from: "Chandigarh Airport", to: "Dharamshala" },
-      { from: "Amritsar", to: "Dharamshala" }
+      { from: "Chandigarh Airport", to: "Pathankot" }
     ];
 
-    const ROUTE_FARES = {
-      "Chandigarh Airport|Dharamshala": { dzire: 4200, ertiga: 5600, innova: 7200 },
-      "Chandigarh Airport|McLeodganj": { dzire: 4500, ertiga: 6000, innova: 7600 },
-      "Chandigarh Airport|Kangra (Gaggal Airport)": { dzire: 3900, ertiga: 5200, innova: 6800 },
-      "Chandigarh Airport|Dalhousie": { dzire: 5200, ertiga: 6900, innova: 8600 },
-      "Chandigarh Airport|Pathankot": { dzire: 4400, ertiga: 5800, innova: 7400 },
-      "Chandigarh Airport|Amritsar": { dzire: 3600, ertiga: 4800, innova: 6200 },
-      "Chandigarh Airport|Delhi Airport": { dzire: 3200, ertiga: 4300, innova: 5600 },
+    // 1. Competitive Fixed One-Way Route Fares
+    const ONE_WAY_FARES = {
+      "Chandigarh Airport|Pathankot": { dzire: 2999, ertiga: 3999, innova: 5299 },
+      "Chandigarh Airport|Amritsar": { dzire: 2999, ertiga: 3999, innova: 5299 },
+      "Chandigarh Airport|Delhi Airport": { dzire: 2999, ertiga: 3999, innova: 5199 },
+      "Chandigarh Airport|Dharamshala": { dzire: 3799, ertiga: 4999, innova: 6499 },
+      "Chandigarh Airport|McLeodganj": { dzire: 4099, ertiga: 5399, innova: 6899 },
+      "Chandigarh Airport|Kangra (Gaggal Airport)": { dzire: 3599, ertiga: 4799, innova: 6199 },
+      "Chandigarh Airport|Dalhousie": { dzire: 4699, ertiga: 6199, innova: 7799 },
 
-      "Delhi Airport|Chandigarh Airport": { dzire: 3200, ertiga: 4300, innova: 5600 },
-      "Delhi Airport|Dharamshala": { dzire: 7800, ertiga: 10200, innova: 12800 },
-      "Delhi Airport|McLeodganj": { dzire: 8100, ertiga: 10600, innova: 13200 },
-      "Delhi Airport|Kangra (Gaggal Airport)": { dzire: 7500, ertiga: 9800, innova: 12400 },
-      "Delhi Airport|Dalhousie": { dzire: 8800, ertiga: 11400, innova: 14200 },
-      "Delhi Airport|Pathankot": { dzire: 8000, ertiga: 10500, innova: 13000 },
-      "Delhi Airport|Amritsar": { dzire: 7200, ertiga: 9400, innova: 11800 },
+      "Delhi Airport|Chandigarh Airport": { dzire: 2999, ertiga: 3999, innova: 5199 },
+      "Delhi Airport|Dharamshala": { dzire: 6499, ertiga: 8699, innova: 10999 },
+      "Delhi Airport|McLeodganj": { dzire: 6799, ertiga: 8999, innova: 11399 },
+      "Delhi Airport|Kangra (Gaggal Airport)": { dzire: 6299, ertiga: 8399, innova: 10599 },
+      "Delhi Airport|Dalhousie": { dzire: 7499, ertiga: 9899, innova: 12299 },
+      "Delhi Airport|Pathankot": { dzire: 6699, ertiga: 8899, innova: 11199 },
+      "Delhi Airport|Amritsar": { dzire: 6199, ertiga: 8199, innova: 10299 },
 
-      "Pathankot|Dalhousie": { dzire: 1600, ertiga: 2200, innova: 2900 },
-      "Pathankot|Dharamshala": { dzire: 2200, ertiga: 2900, innova: 3700 },
-      "Pathankot|McLeodganj": { dzire: 2500, ertiga: 3300, innova: 4200 },
-      "Pathankot|Kangra (Gaggal Airport)": { dzire: 2000, ertiga: 2700, innova: 3500 },
-      "Pathankot|Amritsar": { dzire: 2200, ertiga: 3000, innova: 3900 },
+      "Pathankot|Dalhousie": { dzire: 1499, ertiga: 2099, innova: 2699 },
+      "Pathankot|Dharamshala": { dzire: 1999, ertiga: 2699, innova: 3499 },
+      "Pathankot|McLeodganj": { dzire: 2299, ertiga: 2999, innova: 3899 },
+      "Pathankot|Kangra (Gaggal Airport)": { dzire: 1799, ertiga: 2499, innova: 3199 },
+      "Pathankot|Amritsar": { dzire: 1999, ertiga: 2699, innova: 3499 },
 
-      "Amritsar|Dharamshala": { dzire: 3600, ertiga: 4800, innova: 6200 },
-      "Amritsar|McLeodganj": { dzire: 3900, ertiga: 5200, innova: 6600 },
-      "Amritsar|Kangra (Gaggal Airport)": { dzire: 3400, ertiga: 4500, innova: 5800 },
-      "Amritsar|Dalhousie": { dzire: 3500, ertiga: 4700, innova: 6000 },
-      "Amritsar|Pathankot": { dzire: 2200, ertiga: 3000, innova: 3900 },
+      "Amritsar|Dharamshala": { dzire: 3299, ertiga: 4399, innova: 5699 },
+      "Amritsar|McLeodganj": { dzire: 3599, ertiga: 4799, innova: 6099 },
+      "Amritsar|Kangra (Gaggal Airport)": { dzire: 3099, ertiga: 4199, innova: 5399 },
+      "Amritsar|Dalhousie": { dzire: 3199, ertiga: 4299, innova: 5499 },
 
-      "Dharamshala|McLeodganj": { dzire: 600, ertiga: 850, innova: 1150 },
-      "Dharamshala|Kangra (Gaggal Airport)": { dzire: 700, ertiga: 950, innova: 1300 },
-      "Dharamshala|Dalhousie": { dzire: 3400, ertiga: 4500, innova: 5900 },
-      "Dharamshala|Pathankot": { dzire: 2200, ertiga: 2900, innova: 3700 },
-      "Dharamshala|Amritsar": { dzire: 3600, ertiga: 4800, innova: 6200 },
+      "Dharamshala|McLeodganj": { dzire: 599, ertiga: 799, innova: 1099 },
+      "Dharamshala|Kangra (Gaggal Airport)": { dzire: 599, ertiga: 799, innova: 1099 },
+      "Dharamshala|Dalhousie": { dzire: 3099, ertiga: 4199, innova: 5399 },
 
-      "McLeodganj|Dharamshala": { dzire: 600, ertiga: 850, innova: 1150 },
-      "McLeodganj|Kangra (Gaggal Airport)": { dzire: 950, ertiga: 1300, innova: 1700 },
-      "McLeodganj|Dalhousie": { dzire: 3700, ertiga: 4900, innova: 6300 },
+      "McLeodganj|Kangra (Gaggal Airport)": { dzire: 899, ertiga: 1199, innova: 1599 },
+      "McLeodganj|Dalhousie": { dzire: 3399, ertiga: 4499, innova: 5799 },
+      "Kangra (Gaggal Airport)|Dalhousie": { dzire: 2999, ertiga: 3999, innova: 5199 }
+    };
 
-      "Kangra (Gaggal Airport)|Dharamshala": { dzire: 700, ertiga: 950, innova: 1300 },
-      "Kangra (Gaggal Airport)|McLeodganj": { dzire: 950, ertiga: 1300, innova: 1700 },
-      "Kangra (Gaggal Airport)|Dalhousie": { dzire: 3200, ertiga: 4300, innova: 5600 },
+    // 2. Round-Trip Total Distance (in KM) for internal calculation
+    const ROUND_TRIP_KM = {
+      "Chandigarh Airport|Pathankot": 480,
+      "Chandigarh Airport|Amritsar": 460,
+      "Chandigarh Airport|Delhi Airport": 520,
+      "Chandigarh Airport|Dharamshala": 500,
+      "Chandigarh Airport|McLeodganj": 520,
+      "Chandigarh Airport|Kangra (Gaggal Airport)": 470,
+      "Chandigarh Airport|Dalhousie": 630,
+      "Delhi Airport|Dharamshala": 970,
+      "Delhi Airport|McLeodganj": 990,
+      "Delhi Airport|Kangra (Gaggal Airport)": 940,
+      "Delhi Airport|Dalhousie": 1120,
+      "Delhi Airport|Pathankot": 980,
+      "Delhi Airport|Amritsar": 920,
+      "Pathankot|Dalhousie": 180,
+      "Pathankot|Dharamshala": 185,
+      "Pathankot|McLeodganj": 205,
+      "Pathankot|Kangra (Gaggal Airport)": 165,
+      "Pathankot|Amritsar": 230,
+      "Amritsar|Dharamshala": 410,
+      "Amritsar|McLeodganj": 430,
+      "Amritsar|Kangra (Gaggal Airport)": 385,
+      "Amritsar|Dalhousie": 400,
+      "Dharamshala|McLeodganj": 30,
+      "Dharamshala|Kangra (Gaggal Airport)": 35,
+      "Dharamshala|Dalhousie": 260,
+      "McLeodganj|Kangra (Gaggal Airport)": 50,
+      "McLeodganj|Dalhousie": 280,
+      "Kangra (Gaggal Airport)|Dalhousie": 240
+    };
 
-      "Dalhousie|Pathankot": { dzire: 1600, ertiga: 2200, innova: 2900 },
-      "Dalhousie|Dharamshala": { dzire: 3400, ertiga: 4500, innova: 5900 },
-      "Dalhousie|Amritsar": { dzire: 3500, ertiga: 4700, innova: 6000 }
+    // Internal rates (hidden from UI)
+    const INTERNAL_PER_KM = {
+      dzire: 13,
+      ertiga: 17,
+      innova: 22
+    };
+
+    const TOUR_DAILY_BASE = {
+      dzire: 3600,  // ~250 km/day + driver allowance
+      ertiga: 4600,
+      innova: 5900
+    };
+
+    const HUB_EXTRA_KM = {
+      "Dharamshala": 0,
+      "McLeodganj": 0,
+      "Kangra (Gaggal Airport)": 0,
+      "Dalhousie": 0,
+      "Pathankot": 180,
+      "Amritsar": 400,
+      "Chandigarh Airport": 500,
+      "Delhi Airport": 960
     };
 
     const CAR_NAMES = {
@@ -829,9 +895,16 @@
     const heroSection = document.getElementById("heroSection");
     const tripButtons = document.querySelectorAll(".trip-col-btn");
     const customerNameInput = document.getElementById("customerName");
+    const pickupLabel = document.getElementById("pickupLabel");
     const pickupSelect = document.getElementById("pickupSelect");
+    const dropGroup = document.getElementById("dropGroup");
     const dropSelect = document.getElementById("dropSelect");
+    const tourCircuitGroup = document.getElementById("tourCircuitGroup");
+    const tourCircuitSelect = document.getElementById("tourCircuitSelect");
     const customBox = document.getElementById("customBox");
+    const customPickupWrap = document.getElementById("customPickupWrap");
+    const customDropWrap = document.getElementById("customDropWrap");
+    const customDropLabel = document.getElementById("customDropLabel");
     const customPickup = document.getElementById("customPickup");
     const customDrop = document.getElementById("customDrop");
     const carSelect = document.getElementById("carSelect");
@@ -842,6 +915,7 @@
     const packageDaysSelect = document.getElementById("packageDays");
     const fareRouteLabel = document.getElementById("fareRouteLabel");
     const selectedFareText = document.getElementById("selectedFareText");
+    const fareIncludesText = document.getElementById("fareIncludesText");
     const routesBody = document.getElementById("routesBody");
 
     const today = new Date().toISOString().split("T")[0];
@@ -857,6 +931,19 @@
       } else if (selectedTripType === "Tour Package") {
         heroSection.classList.add("mode-tour-package");
       }
+    }
+
+    function getTripDaysCount() {
+      if (selectedTripType === "Tour Package") {
+        return Number(packageDaysSelect.value) || 3;
+      }
+      if (selectedTripType === "Round Trip" && dateInput.value && returnDateInput.value) {
+        const d1 = new Date(dateInput.value);
+        const d2 = new Date(returnDateInput.value);
+        const diff = Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
+        return diff >= 1 ? diff : 1;
+      }
+      return 1;
     }
 
     dateInput.addEventListener("change", () => {
@@ -877,58 +964,85 @@
       });
     });
 
-    function getBaseFares(p, d) {
-      if (p === d) return { dzire: 1500, ertiga: 2000, innova: 2600, custom: false };
-      if (ROUTE_FARES[`${p}|${d}`]) return { ...ROUTE_FARES[`${p}|${d}`], custom: false };
-      if (ROUTE_FARES[`${d}|${p}`]) return { ...ROUTE_FARES[`${d}|${p}`], custom: false };
-      return { dzire: null, ertiga: null, innova: null, custom: true };
-    }
-
-    function adjustFareForTripType(oneWayAmount, tripType, days) {
-      if (!oneWayAmount) return null;
-      if (tripType === "One-Way") return oneWayAmount;
-      if (tripType === "Round Trip") return Math.round(oneWayAmount * 1.8);
-      if (tripType === "Tour Package") return Math.round(oneWayAmount * (1.2 + (days * 0.45)));
-      return oneWayAmount;
-    }
-
-    function getFinalLocations() {
-      const isCustom = pickupSelect.value === "CUSTOM" || dropSelect.value === "CUSTOM";
-      const p = pickupSelect.value === "CUSTOM"
-        ? (customPickup.value.trim() || "Custom Pickup")
-        : pickupSelect.value;
-      const d = dropSelect.value === "CUSTOM"
-        ? (customDrop.value.trim() || "Custom Drop")
-        : dropSelect.value;
-      return { p, d, isCustom };
+    function lookupPair(map, p, d) {
+      if (map[`${p}|${d}`]) return map[`${p}|${d}`];
+      if (map[`${d}|${p}`]) return map[`${d}|${p}`];
+      return null;
     }
 
     function updateFareDisplay() {
-      const needsCustom = pickupSelect.value === "CUSTOM" || dropSelect.value === "CUSTOM";
-      customBox.classList.toggle("active", needsCustom);
+      const isTour = selectedTripType === "Tour Package";
+      const isRound = selectedTripType === "Round Trip";
 
-      const showExtra = selectedTripType === "Round Trip" || selectedTripType === "Tour Package";
+      // Toggle UI fields based on trip type
+      pickupLabel.textContent = isTour ? "Starting / Return City" : "Pickup Location";
+      dropGroup.style.display = isTour ? "none" : "flex";
+      tourCircuitGroup.style.display = isTour ? "flex" : "none";
+
+      const showExtra = isRound || isTour;
       extraTripRow.classList.toggle("active", showExtra);
-      packageDaysGroup.style.display = selectedTripType === "Tour Package" ? "flex" : "none";
+      packageDaysGroup.style.display = isTour ? "flex" : "none";
 
-      const days = Number(packageDaysSelect.value) || 3;
-      const { p, d, isCustom } = getFinalLocations();
-      const baseFares = isCustom
-        ? { dzire: null, ertiga: null, innova: null, custom: true }
-        : getBaseFares(p, d);
+      // Custom input visibility
+      const needCustomPickup = pickupSelect.value === "CUSTOM";
+      const needCustomSecond = isTour
+        ? tourCircuitSelect.value === "CUSTOM_TOUR"
+        : dropSelect.value === "CUSTOM";
+
+      customBox.classList.toggle("active", needCustomPickup || needCustomSecond);
+      customPickupWrap.style.display = needCustomPickup ? "flex" : "none";
+      customDropWrap.style.display = needCustomSecond ? "flex" : "none";
+      customDropLabel.textContent = isTour ? "Custom Tour Places" : "Custom Drop Place";
+      customDrop.placeholder = isTour ? "e.g. Manali, Kasol, Shimla" : "Drop city / hotel / address";
+
+      const p = needCustomPickup ? (customPickup.value.trim() || "Custom Pickup") : pickupSelect.value;
+      const d = isTour
+        ? (needCustomSecond ? (customDrop.value.trim() || "Custom Tour") : tourCircuitSelect.value)
+        : (needCustomSecond ? (customDrop.value.trim() || "Custom Drop") : dropSelect.value);
 
       const carKey = carSelect.value;
       const carName = CAR_NAMES[carKey];
-      const amount = adjustFareForTripType(baseFares[carKey], selectedTripType, days);
+      const days = getTripDaysCount();
 
-      const tripLabel = selectedTripType === "Tour Package"
-        ? `Tour Package (${days} Days)`
-        : selectedTripType;
+      let amount = null;
+      let labelText = "";
+      let includesText = "";
 
-      fareRouteLabel.textContent = `${tripLabel} • ${carName} (${p} → ${d}):`;
+      if (selectedTripType === "One-Way") {
+        if (!needCustomPickup && !needCustomSecond) {
+          const row = p === d ? { dzire: 1499, ertiga: 1999, innova: 2599 } : lookupPair(ONE_WAY_FARES, p, d);
+          amount = row ? row[carKey] : null;
+        }
+        labelText = `One-Way • ${carName} (${p} → ${d}):`;
+        includesText = "Includes fuel & driver charges for direct drop.";
+      } else if (selectedTripType === "Round Trip") {
+        if (!needCustomPickup && !needCustomSecond) {
+          const baseKm = p === d ? 250 : lookupPair(ROUND_TRIP_KM, p, d);
+          if (baseKm) {
+            const billableKm = Math.max(baseKm, days * 250);
+            const driverAllowance = days * (carKey === "innova" ? 450 : 350);
+            amount = Math.round((billableKm * INTERNAL_PER_KM[carKey]) + driverAllowance);
+          }
+        }
+        labelText = `Round Trip (${days} Day${days > 1 ? "s" : ""}) • ${carName} (${p} ↔ ${d}):`;
+        includesText = "Includes round-trip fuel & driver allowance.";
+      } else {
+        // Tour Package
+        if (!needCustomPickup && !needCustomSecond) {
+          const extraApproachKm = HUB_EXTRA_KM[p] ?? 0;
+          const circuitBonus = d.includes("Complete") ? 1400 : 0;
+          const rawTotal = (days * TOUR_DAILY_BASE[carKey]) + (extraApproachKm * INTERNAL_PER_KM[carKey]) + circuitBonus;
+          amount = Math.round(rawTotal / 100) * 100 - 1; // e.g., 10799
+        }
+        labelText = `Tour Package (${days} Days) • ${carName} (${p} → ${d} → ${p}):`;
+        includesText = "Includes local sightseeing, fuel & driver allowance.";
+      }
+
+      fareRouteLabel.textContent = labelText;
       selectedFareText.textContent = amount ? `₹${amount.toLocaleString("en-IN")}` : "On Request";
+      fareIncludesText.textContent = includesText;
 
-      return { p, d, carName, amount, tripLabel, days };
+      return { p, d, carName, amount, labelText, days };
     }
 
     function renderPopularRoutes() {
@@ -942,6 +1056,12 @@
           <td><button type="button" class="use-btn">Select Route</button></td>
         `;
         tr.querySelector(".use-btn").addEventListener("click", () => {
+          if (selectedTripType === "Tour Package") {
+            tripButtons.forEach((b) => b.classList.remove("active"));
+            tripButtons[0].classList.add("active");
+            selectedTripType = "One-Way";
+            syncHeroBackground();
+          }
           pickupSelect.value = route.from;
           dropSelect.value = route.to;
           updateFareDisplay();
@@ -951,19 +1071,37 @@
       });
     }
 
-    [pickupSelect, dropSelect, customPickup, customDrop, carSelect, packageDaysSelect, returnDateInput].forEach((el) => {
+    [
+      pickupSelect,
+      dropSelect,
+      tourCircuitSelect,
+      customPickup,
+      customDrop,
+      carSelect,
+      packageDaysSelect,
+      returnDateInput
+    ].forEach((el) => {
       el.addEventListener("input", updateFareDisplay);
       el.addEventListener("change", updateFareDisplay);
     });
 
     document.getElementById("bookingForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      const { p, d, carName, amount, tripLabel } = updateFareDisplay();
+      const { p, d, carName, amount, days } = updateFareDisplay();
       const fareText = amount ? `₹${amount.toLocaleString("en-IN")}` : "On Request";
       const nameVal = customerNameInput.value.trim();
       const dateVal = dateInput.value;
       const timeVal = document.getElementById("time").value;
       const phoneVal = document.getElementById("phone").value.trim();
+
+      const tripTitle = selectedTripType === "Tour Package"
+        ? `Tour Package (${days} Days)`
+        : selectedTripType;
+
+      const routeLine = selectedTripType === "Tour Package"
+        ? `*Tour Plan:* ${encodeURIComponent(p)} → ${encodeURIComponent(d)} → ${encodeURIComponent(p)}`
+        : `*Pickup:* ${encodeURIComponent(p)}%0A*Drop:* ${encodeURIComponent(d)}`;
+
       const extraInfo = (selectedTripType === "Round Trip" || selectedTripType === "Tour Package")
         ? `%0A*Return Date:* ${encodeURIComponent(returnDateInput.value)}`
         : "";
@@ -973,11 +1111,10 @@
         `----------------------------%0A` +
         `*Name:* ${encodeURIComponent(nameVal)}%0A` +
         `*Phone:* ${encodeURIComponent(phoneVal)}%0A` +
-        `*Trip Type:* ${encodeURIComponent(tripLabel)}%0A` +
-        `*Pickup:* ${encodeURIComponent(p)}%0A` +
-        `*Drop:* ${encodeURIComponent(d)}%0A` +
+        `*Trip Type:* ${encodeURIComponent(tripTitle)}%0A` +
+        `${routeLine}%0A` +
         `*Vehicle:* ${encodeURIComponent(carName)}%0A` +
-        `*Fare:* ${encodeURIComponent(fareText)}%0A` +
+        `*Estimated Fare:* ${encodeURIComponent(fareText)}%0A` +
         `*Pickup Date & Time:* ${encodeURIComponent(dateVal)} at ${encodeURIComponent(timeVal)}` +
         extraInfo;
 
