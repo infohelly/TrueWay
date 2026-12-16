@@ -1133,6 +1133,7 @@
 
     let currentTripType = "One-Way";
 
+    const bookingForm = document.getElementById("bookingForm");
     const tripOptions = document.querySelectorAll(".trip-option");
     const dropGroup = document.getElementById("dropGroup");
     const tourCircuitGroup = document.getElementById("tourCircuitGroup");
@@ -1148,6 +1149,7 @@
     const customPickup = document.getElementById("customPickup");
     const customDrop = document.getElementById("customDrop");
     const packageDays = document.getElementById("packageDays");
+    const locationError = document.getElementById("locationError");
 
     const fareRouteLabel = document.getElementById("fareRouteLabel");
     const selectedFareText = document.getElementById("selectedFareText");
@@ -1158,12 +1160,36 @@
     dateInput.value = todayStr;
     dateInput.min = todayStr;
 
+    const SAME_LOCATION_MSG = "Pickup location and drop location cannot be the same.";
+
     function formatINR(num) {
       return "₹" + Number(num).toLocaleString("en-IN");
     }
 
+    function normalizeLocation(val) {
+      return (val || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function isSamePickupAndDrop() {
+      if (currentTripType === "Tour Package") return false;
+      const p = pickupSelect.value === "CUSTOM" ? customPickup.value.trim() : pickupSelect.value;
+      const d = dropSelect.value === "CUSTOM" ? customDrop.value.trim() : dropSelect.value;
+      if (!p || !d) return false;
+      return normalizeLocation(p) === normalizeLocation(d);
+    }
+
+    function validatePickupDrop() {
+      const same = isSamePickupAndDrop();
+      dropSelect.setCustomValidity(same && dropSelect.value !== "CUSTOM" ? SAME_LOCATION_MSG : "");
+      customDrop.setCustomValidity(same && dropSelect.value === "CUSTOM" ? SAME_LOCATION_MSG : "");
+      if (locationError) {
+        locationError.style.display = same ? "block" : "none";
+      }
+      return !same;
+    }
+
     function getOneWayFareObj(from, to) {
-      if (!from || !to || from === to) return null;
+      if (!from || !to || normalizeLocation(from) === normalizeLocation(to)) return null;
       return SPECIAL_FARES[`${from}|${to}`] || SPECIAL_FARES[`${to}|${from}`] || null;
     }
 
@@ -1179,6 +1205,8 @@
     }
 
     function updateFarePreview() {
+      validatePickupDrop();
+
       const car = carSelect.value;
       const isCustomPickup = pickupSelect.value === "CUSTOM";
       const pickup = isCustomPickup
@@ -1223,10 +1251,10 @@
         return;
       }
 
-      if (!isCustomPickup && !isCustomDrop && pickup === drop) {
+      if (isSamePickupAndDrop()) {
         fareRouteLabel.textContent = `${pickup} → ${drop}`;
         selectedFareText.textContent = "Select different Drop";
-        fareIncludesText.textContent = "Pickup and drop location cannot be the same.";
+        fareIncludesText.textContent = SAME_LOCATION_MSG;
         return;
       }
 
@@ -1303,8 +1331,15 @@
       });
     });
 
-    document.getElementById("bookingForm").addEventListener("submit", function (e) {
+    bookingForm.addEventListener("submit", function (e) {
       e.preventDefault();
+
+      if (!validatePickupDrop()) {
+        const target = dropSelect.value === "CUSTOM" ? customDrop : dropSelect;
+        target.focus();
+        target.reportValidity();
+        return;
+      }
 
       const name = document.getElementById("customerName").value.trim();
       const phone = document.getElementById("phone").value.trim();
