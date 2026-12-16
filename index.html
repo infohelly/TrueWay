@@ -3,34 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TrueWay Cabs | Himachal, Chandigarh Airport & Outstation Taxi Service</title>
+  <title>TrueWay Cabs | Himachal, Chandigarh Airport &amp; Outstation Taxi Service</title>
   <meta name="description" content="24/7 reliable cab service for Chandigarh Airport, Kharar/Mohali, Delhi Airport, Amritsar, Pathankot, Dharamshala, McLeodganj, Kangra, Palampur, and Dalhousie." />
-  <meta property="og:title" content="TrueWay Cabs | Himachal & Airport Taxi Booking" />
-  <meta property="og:description" content="Clean cars, transparent route fares, Himachal tour packages & instant WhatsApp booking." />
+  <meta property="og:title" content="TrueWay Cabs | Himachal &amp; Airport Taxi Booking" />
+  <meta property="og:description" content="Clean cars, transparent route fares, Himachal tour packages &amp; instant WhatsApp booking." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1000&q=75" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&amp;fit=crop&w=1000&q=75" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <link rel="preload" as="image" href="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=800&q=75" />
-  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=75" />
-  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=75" />
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&amp;fit=crop&w=800&q=75" />
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&amp;fit=crop&w=800&q=75" />
+
   <style>
     :root {
       --primary: #f59e0b;
       --primary-dark: #d97706;
+      --primary-soft: #fef3c7;
+      --navy: #0b1324;
       --dark: #0f172a;
+      --surface: #ffffff;
       --light: #f8fafc;
+      --muted: #64748b;
       --gray: #475569;
       --border: #e2e8f0;
       --white: #ffffff;
-      --whatsapp: #22c55e;
-      --whatsapp-dark: #16a34a;
+      --whatsapp: #16a34a;
+      --whatsapp-hover: #15803d;
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 22px 48px rgba(15, 23, 42, 0.24);
     }
 
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     html {
@@ -41,15 +53,45 @@
       background-color: var(--light);
       color: var(--dark);
       line-height: 1.6;
-      padding-bottom: 70px;
+      padding-bottom: 76px;
+    }
+
+    /* Top Info Strip */
+    .top-strip {
+      background: #060b16;
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      padding: 0.45rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .top-strip-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .top-strip a {
+      color: #fbbf24;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .top-strip a:hover {
+      text-decoration: underline;
     }
 
     /* Navbar */
     header {
       background: rgba(15, 23, 42, 0.96);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
       color: var(--white);
-      padding: 0.9rem 5%;
+      padding: 0.95rem 5%;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -73,15 +115,16 @@
 
     .nav-links {
       display: flex;
-      gap: 1.4rem;
+      gap: 1.5rem;
       align-items: center;
     }
 
     .nav-links a {
       color: #cbd5e1;
       text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 500;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
     }
 
     .nav-links a:hover {
@@ -91,26 +134,31 @@
     .call-btn {
       background: var(--primary);
       color: var(--dark) !important;
-      padding: 0.5rem 1rem;
+      padding: 0.55rem 1.05rem;
       border-radius: 8px;
       font-weight: 700 !important;
-      font-size: 0.88rem !important;
+      font-size: 0.86rem !important;
+      transition: background 0.2s ease;
+    }
+
+    .call-btn:hover {
+      background: var(--primary-dark);
     }
 
     /* Hero */
     .hero {
       --hero-bg: url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=800&q=75');
-      background-color: #0f172a;
-      background-image: linear-gradient(180deg, rgba(15, 23, 42, 0.55) 0%, rgba(15, 23, 42, 0.88) 100%),
+      background-color: var(--dark);
+      background-image: linear-gradient(180deg, rgba(11, 19, 36, 0.65) 0%, rgba(11, 19, 36, 0.92) 100%),
                         var(--hero-bg);
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
       color: var(--white);
-      padding: 3rem 5%;
+      padding: 3.4rem 5%;
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
-      gap: 2.2rem;
+      gap: 2.4rem;
       align-items: center;
       transition: background-image 0.25s ease;
     }
@@ -125,46 +173,47 @@
 
     .hero-tag {
       display: inline-block;
-      background: rgba(15, 23, 42, 0.7);
+      background: rgba(15, 23, 42, 0.78);
       color: #fbbf24;
       border: 1px solid rgba(245, 158, 11, 0.5);
-      padding: 0.3rem 0.8rem;
+      padding: 0.34rem 0.85rem;
       border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 0.9rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
     }
 
     .hero-text h1 {
-      font-size: 2.35rem;
-      line-height: 1.18;
-      margin-bottom: 0.9rem;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      font-size: 2.45rem;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.95rem;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
     }
 
     .hero-text p {
-      color: #f1f5f9;
-      margin-bottom: 1.15rem;
+      color: #e2e8f0;
+      margin-bottom: 1.2rem;
       font-size: 1rem;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
     }
 
     .quick-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.1rem;
+      gap: 0.55rem;
+      margin-bottom: 1.2rem;
     }
 
     .pill-btn {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       color: #fff;
-      padding: 0.36rem 0.75rem;
+      padding: 0.4rem 0.8rem;
       border-radius: 8px;
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
 
     .pill-btn:hover {
@@ -176,10 +225,10 @@
     .hero-stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0.8rem;
-      margin-top: 1.1rem;
-      padding-top: 1.1rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      gap: 0.85rem;
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
     }
 
     .stat strong {
@@ -190,21 +239,29 @@
 
     .stat span {
       font-size: 0.8rem;
-      color: #e2e8f0;
+      color: #cbd5e1;
     }
 
     /* Booking Card */
     .booking-card {
-      background: var(--white);
+      background: var(--surface);
       color: var(--dark);
-      padding: 1.5rem;
-      border-radius: 14px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      padding: 1.65rem;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.35);
     }
 
     .booking-card h2 {
-      margin-bottom: 0.9rem;
-      font-size: 1.28rem;
+      margin-bottom: 0.25rem;
+      font-size: 1.3rem;
+      letter-spacing: -0.01em;
+    }
+
+    .booking-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
     }
 
     .trip-columns {
@@ -215,7 +272,7 @@
       background: #f1f5f9;
       padding: 0.35rem;
       border-radius: 10px;
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--border);
     }
 
     .trip-col-btn {
@@ -260,7 +317,7 @@
       gap: 0.75rem;
       background: #f8fafc;
       padding: 0.75rem;
-      border-radius: 8px;
+      border-radius: 10px;
       border: 1px dashed #cbd5e1;
     }
 
@@ -270,23 +327,25 @@
 
     label {
       font-size: 0.8rem;
-      font-weight: 600;
-      margin-bottom: 0.25rem;
+      font-weight: 700;
+      margin-bottom: 0.28rem;
       color: var(--gray);
     }
 
     input, select {
-      padding: 0.62rem 0.7rem;
+      padding: 0.65rem 0.75rem;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       font-size: 0.92rem;
       background: #fff;
       color: var(--dark);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     input:focus, select:focus {
       outline: none;
       border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16);
     }
 
     .fare-box {
@@ -294,18 +353,18 @@
       background: #fffbeb;
       border: 1px solid #fde68a;
       border-radius: 10px;
-      padding: 0.85rem 1rem;
-      margin-top: 0.2rem;
+      padding: 0.9rem 1rem;
+      margin-top: 0.15rem;
     }
 
     .fare-title {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: #92400e;
     }
 
     .fare-main {
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       font-weight: 800;
       color: var(--dark);
       margin-top: 0.15rem;
@@ -319,7 +378,7 @@
     }
 
     .fare-sub {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: #78350f;
       margin-top: 0.2rem;
     }
@@ -329,46 +388,54 @@
       background: var(--whatsapp);
       color: var(--white);
       border: none;
-      padding: 0.85rem;
+      padding: 0.88rem;
       font-size: 0.98rem;
       font-weight: 700;
-      border-radius: 8px;
+      border-radius: 10px;
       cursor: pointer;
       margin-top: 0.2rem;
+      transition: background 0.2s ease, transform 0.15s ease;
     }
 
     .submit-btn:hover {
-      background: var(--whatsapp-dark);
+      background: var(--whatsapp-hover);
+      transform: translateY(-1px);
     }
 
     /* Sections */
     section {
-      padding: 3.2rem 5%;
+      padding: 3.4rem 5%;
+    }
+
+    section:nth-of-type(even) {
+      background: #f1f5f9;
     }
 
     .section-title {
       text-align: center;
-      max-width: 680px;
-      margin: 0 auto 2rem;
+      max-width: 700px;
+      margin: 0 auto 2.2rem;
     }
 
     .section-title h2 {
-      font-size: 1.85rem;
-      margin-bottom: 0.35rem;
+      font-size: 1.9rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
     }
 
     .section-title p {
       color: var(--gray);
+      font-size: 0.96rem;
     }
 
-    /* Zero-API-Key Self-Contained Showcase Map (Pure Visual - Not Linked to Booking) */
+    /* Zero-API-Key Showcase Map */
     .zero-api-showcase-card {
       max-width: 1040px;
       margin: 0 auto;
-      background: linear-gradient(160deg, #0b1324 0%, #111c33 100%);
+      background: linear-gradient(160deg, var(--navy) 0%, #111c33 100%);
       border-radius: 20px;
-      border: 1px solid rgba(245, 158, 11, 0.25);
-      box-shadow: 0 22px 48px rgba(15, 23, 42, 0.24);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      box-shadow: var(--shadow-lg);
       overflow: hidden;
       color: var(--white);
     }
@@ -406,7 +473,7 @@
     }
 
     .zero-api-status {
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       color: #e2e8f0;
     }
 
@@ -500,28 +567,36 @@
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 1.4rem;
+      max-width: 1160px;
+      margin: 0 auto;
     }
 
     .card {
-      background: var(--white);
-      border-radius: 12px;
-      padding: 1.45rem;
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 1.5rem;
       border: 1px solid var(--border);
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
     }
 
     .car-spec-list {
       list-style: none;
-      margin-top: 0.7rem;
+      margin-top: 0.75rem;
       font-size: 0.88rem;
       color: var(--gray);
     }
 
     .car-spec-list li {
-      padding: 0.25rem 0;
-      border-bottom: 1px dashed #e2e8f0;
+      padding: 0.3rem 0;
+      border-bottom: 1px dashed var(--border);
     }
 
     .car-spec-list li:last-child {
@@ -530,44 +605,50 @@
 
     /* Popular Route & Package Cards */
     .deal-card {
-      background: var(--white);
-      border-radius: 12px;
-      padding: 1.35rem;
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 1.45rem;
       border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .deal-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
     }
 
     .deal-badge {
       display: inline-block;
       width: fit-content;
-      background: #fef3c7;
+      background: var(--primary-soft);
       color: #92400e;
       font-size: 0.74rem;
       font-weight: 700;
-      padding: 0.2rem 0.6rem;
-      border-radius: 6px;
-      margin-bottom: 0.55rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
     }
 
     .deal-card h3 {
-      font-size: 1.08rem;
+      font-size: 1.1rem;
       margin-bottom: 0.25rem;
     }
 
     .deal-meta {
       font-size: 0.85rem;
       color: var(--gray);
-      margin-bottom: 0.8rem;
+      margin-bottom: 0.85rem;
     }
 
     .deal-price {
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       font-weight: 800;
       color: var(--dark);
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.9rem;
     }
 
     .deal-price span {
@@ -581,11 +662,12 @@
       background: var(--dark);
       color: var(--white);
       border: none;
-      padding: 0.62rem 0.9rem;
+      padding: 0.68rem 0.95rem;
       border-radius: 8px;
       font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     .use-btn:hover {
@@ -608,18 +690,19 @@
 
     /* FAQ */
     .faq-list {
-      max-width: 780px;
+      max-width: 800px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 0.8rem;
+      gap: 0.85rem;
     }
 
     details {
-      background: var(--white);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem 1.2rem;
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow-sm);
     }
 
     summary {
@@ -636,15 +719,27 @@
 
     /* Footer */
     footer {
-      background: var(--dark);
+      background: var(--navy);
       color: #94a3b8;
-      padding: 2.3rem 5%;
+      padding: 2.5rem 5%;
       text-align: center;
       font-size: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     footer strong {
       color: var(--white);
+    }
+
+    .footer-contacts {
+      margin: 0.5rem 0 0.7rem;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .footer-contacts a {
+      color: #fbbf24;
+      text-decoration: none;
     }
 
     /* Mobile Bottom Bar */
@@ -659,12 +754,13 @@
       padding: 0.6rem;
       gap: 0.6rem;
       z-index: 1000;
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.1);
     }
 
     .mobile-bar a {
       flex: 1;
       text-align: center;
-      padding: 0.65rem;
+      padding: 0.68rem;
       border-radius: 8px;
       text-decoration: none;
       font-weight: 700;
@@ -697,7 +793,7 @@
         background-position: center top;
       }
       .hero-text {
-        padding-top: 1.2rem;
+        padding-top: 0.6rem;
       }
       .hero-text h1 {
         font-size: 1.75rem;
@@ -726,6 +822,14 @@
 </head>
 <body>
 
+  <div class="top-strip">
+    <span>24/7 Dispatch: Himachal, Chandigarh, Mohali/Kharar, Amritsar &amp; Delhi NCR</span>
+    <div class="top-strip-links">
+      <a href="tel:+917650907276">Call: +91 76509 07276</a>
+      <a href="https://wa.me/919592910864" target="_blank" rel="noopener">WhatsApp: +91 95929 10864</a>
+    </div>
+  </div>
+
   <header>
     <a href="#" class="logo">TrueWay<span>Cabs</span></a>
     <nav class="nav-links">
@@ -733,27 +837,27 @@
       <a href="#routes">Popular Routes</a>
       <a href="#fleet">Vehicles</a>
       <a href="#faq">FAQ</a>
-      <a href="tel:+919876543210" class="call-btn">Call Now</a>
+      <a href="tel:+917650907276" class="call-btn">Call 7650907276</a>
     </nav>
   </header>
 
   <section class="hero" id="heroSection">
     <div class="hero-text">
-      <span class="hero-tag">24/7 Airport, Outstation & Himachal Tour Cabs</span>
-      <h1>Clean Cars, Clear Fares & Instant WhatsApp Booking</h1>
+      <span class="hero-tag">24/7 Airport, Outstation &amp; Himachal Tour Cabs</span>
+      <h1>Clean Cars, Clear Fares &amp; Instant WhatsApp Booking</h1>
       <p>Direct cab service for Chandigarh Airport, Kharar / Mohali, Pathankot, Delhi Airport, Amritsar, Dharamshala, McLeodganj, Kangra (Gaggal Airport), Palampur, and Dalhousie.</p>
 
       <div class="quick-pills">
         <button type="button" class="pill-btn" data-quick-from="Chandigarh Airport" data-quick-to="Dharamshala" data-quick-type="One-Way">Chandigarh → Dharamshala</button>
         <button type="button" class="pill-btn" data-quick-from="Kangra (Gaggal Airport)" data-quick-to="McLeodganj" data-quick-type="One-Way">Gaggal → McLeodganj</button>
-        <button type="button" class="pill-btn" data-quick-from="Pathankot" data-quick-to="Dalhousie" data-quick-type="One-Way">Pathankot → Dalhousie</button>
+        <button type="button" class="pill-btn" data-quick-from="Pathankot" data-quick-to="Dalhousie" data-quick-type="One-Way">Pathankot → Dalhousie (₹2,499)</button>
         <button type="button" class="pill-btn" data-quick-from="Chandigarh Airport" data-quick-to="Dharamshala + Dalhousie Complete" data-quick-type="Tour Package">Himachal Tour Package</button>
       </div>
 
       <div class="hero-stats">
         <div class="stat">
           <strong>24/7</strong>
-          <span>Airport & Station Pickup</span>
+          <span>Airport &amp; Station Pickup</span>
         </div>
         <div class="stat">
           <strong>Instant</strong>
@@ -761,13 +865,14 @@
         </div>
         <div class="stat">
           <strong>Himachal</strong>
-          <span>Hill & Outstation Cabs</span>
+          <span>Hill &amp; Outstation Cabs</span>
         </div>
       </div>
     </div>
 
     <div class="booking-card" id="book-form">
-      <h2>Book Your Cab & Check Fare</h2>
+      <h2>Book Your Cab &amp; Check Fare</h2>
+      <p class="booking-sub">Transparent route estimates with direct WhatsApp confirmation</p>
 
       <!-- 3-Column Trip Type Bar -->
       <div class="trip-columns" role="tablist" aria-label="Trip Type">
@@ -829,10 +934,10 @@
           <label for="tourCircuitSelect">Tour Destination / Circuit</label>
           <select id="tourCircuitSelect">
             <option value="" selected disabled>Select Tour Destination</option>
-            <option value="Dharamshala & McLeodganj">Dharamshala & McLeodganj</option>
-            <option value="Dalhousie & Khajjiar">Dalhousie & Khajjiar</option>
+            <option value="Dharamshala & McLeodganj">Dharamshala &amp; McLeodganj</option>
+            <option value="Dalhousie & Khajjiar">Dalhousie &amp; Khajjiar</option>
             <option value="Dharamshala + Dalhousie Complete">Dharamshala + Dalhousie</option>
-            <option value="Kangra Valley & Temples">Kangra Valley & Temples</option>
+            <option value="Kangra Valley & Temples">Kangra Valley &amp; Temples</option>
             <option value="CUSTOM_TOUR">Custom Tour Plan</option>
           </select>
         </div>
@@ -886,7 +991,7 @@
         </div>
 
         <div class="fare-box">
-          <div class="fare-title" id="fareRouteLabel">Select Pickup & Drop locations to check fare</div>
+          <div class="fare-title" id="fareRouteLabel">Select Pickup &amp; Drop locations to check fare</div>
           <div class="fare-main" id="selectedFareText">—</div>
           <div class="fare-includes" id="fareIncludesText">Choose your locations and vehicle above.</div>
           <div class="fare-sub">*Toll tax, parking, and state/green tax extra as per actuals.</div>
@@ -897,21 +1002,21 @@
     </div>
   </section>
 
-  <!-- Zero-API-Key Self-Contained Showcase Map (Pure Visual - Not Linked to Booking) -->
+  <!-- Zero-API-Key Showcase Map -->
   <section id="network-showcase">
     <div class="section-title">
-      <h2>TrueWay Cabs Route Showcase</h2>
-      <p>Zero-API-key visual route network across all 10 hubs with live moving cab</p>
+      <h2>TrueWay Cabs Route Network</h2>
+      <p>Connecting Chandigarh, Mohali/Kharar, Delhi NCR, Amritsar, Pathankot &amp; Himachal hill stations</p>
     </div>
 
     <div class="zero-api-showcase-card">
       <div class="zero-api-top">
-        <span class="zero-api-badge"><span class="zero-api-dot"></span> Live Route Showcase • No API Key Needed</span>
-        <div class="zero-api-status" id="zeroApiRouteStatus">Cab Moving: <strong>Delhi Airport → Chandigarh Airport</strong></div>
+        <span class="zero-api-badge"><span class="zero-api-dot"></span> Live Route Network • 10 Core Hubs</span>
+        <div class="zero-api-status" id="zeroApiRouteStatus">Cab Moving: <strong>Pathankot → Dalhousie</strong></div>
       </div>
 
       <div class="zero-api-stage">
-        <svg viewBox="0 0 860 420" role="img" aria-label="TrueWay Cabs Zero-API-Key Route Showcase Map">
+        <svg viewBox="0 0 860 420" role="img" aria-label="TrueWay Cabs Route Network Map">
           <defs>
             <pattern id="navGrid" width="32" height="32" patternUnits="userSpaceOnUse">
               <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(148, 163, 184, 0.09)" stroke-width="0.8" />
@@ -931,18 +1036,15 @@
 
           <rect width="860" height="420" fill="url(#navGrid)" />
 
-          <!-- Subtle Topographic Elevation Bands (Pure Visual Depth) -->
           <path d="M 240 28 Q 470 15 730 55 Q 785 110 760 172 Q 610 195 450 162 Q 330 135 240 85 Z"
                 fill="url(#hillRidgeGrad)" stroke="rgba(45, 212, 191, 0.22)" stroke-width="1.2" />
           <path d="M 290 48 Q 480 38 690 72 Q 735 112 715 152 Q 595 170 465 144 Q 365 120 290 82 Z"
                 fill="none" stroke="rgba(45, 212, 191, 0.14)" stroke-width="1" stroke-dasharray="5,5" />
 
-          <!-- Zone Labels -->
           <text x="748" y="54" text-anchor="end" fill="rgba(153, 246, 228, 0.45)" font-size="12" font-weight="800" letter-spacing="1.5">HIMACHAL HILLS ZONE</text>
           <text x="86" y="182" fill="rgba(253, 230, 138, 0.36)" font-size="11.5" font-weight="800" letter-spacing="1.5">PUNJAB &amp; TRICITY CORRIDOR</text>
           <text x="675" y="392" text-anchor="middle" fill="rgba(148, 163, 184, 0.36)" font-size="11.5" font-weight="800" letter-spacing="1.5">NCR AIRPORT GATEWAY</text>
 
-          <!-- Connecting Network Corridors Across All 10 Hubs -->
           <g stroke="rgba(148, 163, 184, 0.25)" stroke-width="1.8" fill="none">
             <path d="M 675 352 Q 570 302 512 260" />
             <path d="M 512 260 L 448 238" />
@@ -958,9 +1060,8 @@
             <path d="M 278 162 L 532 142" />
           </g>
 
-          <!-- Primary Animated Circuit Path -->
           <path id="fullRouteLoopPath"
-                d="M 675 352 L 512 260 L 448 238 L 130 216 L 278 162 L 334 74 L 502 68 L 520 102 L 532 142 L 648 132 L 512 260 L 675 352"
+                d="M 278 162 L 334 74 L 520 102 L 512 260 L 675 352 L 448 238 L 130 216 L 278 162"
                 fill="none"
                 stroke="#f59e0b"
                 stroke-width="3"
@@ -968,72 +1069,60 @@
                 stroke-linejoin="round"
                 class="active-route-pulse" />
 
-          <!-- 10 Hub Pins -->
-          <!-- Delhi Airport -->
           <g>
             <circle cx="675" cy="352" r="10" fill="rgba(245, 158, 11, 0.25)" class="hub-ripple" />
             <circle cx="675" cy="352" r="5.5" fill="#f59e0b" stroke="#0f172a" stroke-width="2" />
             <text x="690" y="356" fill="#f8fafc" font-size="12" font-weight="700">Delhi Airport</text>
           </g>
 
-          <!-- Chandigarh Airport -->
           <g>
             <circle cx="512" cy="260" r="10" fill="rgba(245, 158, 11, 0.25)" class="hub-ripple" />
             <circle cx="512" cy="260" r="5.5" fill="#f59e0b" stroke="#0f172a" stroke-width="2" />
             <text x="527" y="264" fill="#f8fafc" font-size="12" font-weight="700">Chandigarh Airport</text>
           </g>
 
-          <!-- Kharar / Mohali -->
           <g>
             <circle cx="448" cy="238" r="5.5" fill="#f59e0b" stroke="#0f172a" stroke-width="2" />
             <text x="434" y="226" text-anchor="end" fill="#fde68a" font-size="11.5" font-weight="700">Kharar / Mohali</text>
           </g>
 
-          <!-- Amritsar -->
           <g>
             <circle cx="130" cy="216" r="5.5" fill="#f59e0b" stroke="#0f172a" stroke-width="2" />
             <text x="130" y="237" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">Amritsar</text>
           </g>
 
-          <!-- Pathankot -->
           <g>
             <circle cx="278" cy="162" r="5.5" fill="#f59e0b" stroke="#0f172a" stroke-width="2" />
             <text x="263" y="160" text-anchor="end" fill="#f8fafc" font-size="12" font-weight="700">Pathankot</text>
           </g>
 
-          <!-- Dalhousie -->
           <g>
             <circle cx="334" cy="74" r="10" fill="rgba(45, 212, 191, 0.25)" class="hub-ripple" />
             <circle cx="334" cy="74" r="5.5" fill="#2dd4bf" stroke="#0f172a" stroke-width="2" />
             <text x="334" y="57" text-anchor="middle" fill="#99f6e4" font-size="12" font-weight="700">Dalhousie</text>
           </g>
 
-          <!-- McLeodganj -->
           <g>
             <circle cx="502" cy="68" r="5.5" fill="#2dd4bf" stroke="#0f172a" stroke-width="2" />
             <text x="502" y="52" text-anchor="middle" fill="#99f6e4" font-size="12" font-weight="700">McLeodganj</text>
           </g>
 
-          <!-- Dharamshala -->
           <g>
             <circle cx="520" cy="102" r="10" fill="rgba(45, 212, 191, 0.25)" class="hub-ripple" />
             <circle cx="520" cy="102" r="5.5" fill="#2dd4bf" stroke="#0f172a" stroke-width="2" />
             <text x="535" y="106" fill="#f8fafc" font-size="12" font-weight="700">Dharamshala</text>
           </g>
 
-          <!-- Kangra (Gaggal Airport) -->
           <g>
             <circle cx="532" cy="142" r="5.5" fill="#2dd4bf" stroke="#0f172a" stroke-width="2" />
             <text x="532" y="162" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="700">Kangra (Gaggal Airport)</text>
           </g>
 
-          <!-- Palampur -->
           <g>
             <circle cx="648" cy="132" r="5.5" fill="#2dd4bf" stroke="#0f172a" stroke-width="2" />
             <text x="663" y="136" fill="#99f6e4" font-size="12" font-weight="700">Palampur</text>
           </g>
 
-          <!-- Moving Cab Along All Routes -->
           <g id="showcaseMovingCab" filter="url(#cabHalo)">
             <circle cx="0" cy="0" r="14" fill="rgba(245, 158, 11, 0.25)" />
             <rect x="-11" y="-6.5" width="22" height="13" rx="4.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.6" />
@@ -1045,719 +1134,427 @@
       <div class="zero-api-foot">
         <div class="zero-api-legend">
           <span class="zero-api-legend-item"><span class="z-amber"></span> Highway &amp; Airport Hubs</span>
-          <span class="zero-api-legend-item"><span class="z-teal"></span> Himachal Hill Hubs</span>
+          <span class="zero-api-legend-item"><span class="z-teal"></span> Himachal Hill Stations</span>
         </div>
-        <span>100% Self-Contained Showcase • Zero API Key Required</span>
+        <span>Pathankot → Dalhousie starting at ₹2,499</span>
       </div>
     </div>
   </section>
 
-  <!-- Popular Routes & Tour Deals -->
-  <section id="routes" style="padding-top: 0;">
+  <!-- Popular Routes -->
+  <section id="routes">
     <div class="section-title">
-      <h2>Popular Routes & Himachal Tour Packages</h2>
-      <p>Tap any route or package below to load it directly into the booking form</p>
+      <h2>Popular Routes &amp; Special Fares</h2>
+      <p>Click any route below to load it directly into the booking form</p>
     </div>
 
-    <div class="grid-3" id="dealsGrid"></div>
+    <div class="grid-3">
+      <div class="deal-card">
+        <div>
+          <span class="deal-badge">Special Fare</span>
+          <h3>Pathankot → Dalhousie</h3>
+          <p class="deal-meta">One-Way Hill Transfer • Sedan (Dzire / Etios)</p>
+          <div class="deal-price">₹2,499 <span>/ one-way</span></div>
+        </div>
+        <button type="button" class="use-btn" data-quick-from="Pathankot" data-quick-to="Dalhousie" data-quick-type="One-Way">Select This Route</button>
+      </div>
+
+      <div class="deal-card">
+        <div>
+          <span class="deal-badge">Airport Transfer</span>
+          <h3>Chandigarh Airport → Dharamshala</h3>
+          <p class="deal-meta">One-Way Outstation • Clean AC Cab</p>
+          <div class="deal-price">₹4,600 <span>/ one-way</span></div>
+        </div>
+        <button type="button" class="use-btn" data-quick-from="Chandigarh Airport" data-quick-to="Dharamshala" data-quick-type="One-Way">Select This Route</button>
+      </div>
+
+      <div class="deal-card">
+        <div>
+          <span class="deal-badge">Quick Hill Drop</span>
+          <h3>Kangra Airport → McLeodganj</h3>
+          <p class="deal-meta">Direct Pickup • Experienced Hill Driver</p>
+          <div class="deal-price">₹1,350 <span>/ one-way</span></div>
+        </div>
+        <button type="button" class="use-btn" data-quick-from="Kangra (Gaggal Airport)" data-quick-to="McLeodganj" data-quick-type="One-Way">Select This Route</button>
+      </div>
+    </div>
   </section>
 
-  <!-- Vehicle Comparison -->
-  <section id="fleet" style="padding-top: 0;">
+  <!-- Vehicles -->
+  <section id="fleet">
     <div class="section-title">
-      <h2>Choose The Right Cab For Your Trip</h2>
-      <p>Clean, AC vehicles suited for solo airport drops, couples, and hill families</p>
+      <h2>Well-Maintained Fleet</h2>
+      <p>Sanitized cabs with hill-experienced drivers for solo travelers, families, and groups</p>
     </div>
 
     <div class="grid-3">
       <div class="card">
-        <h3>Dzire / Etios (Sedan)</h3>
-        <p>Budget-friendly &amp; nimble on hill turns for quick airport and outstation travel.</p>
+        <h3>Sedan (Dzire / Etios)</h3>
+        <p class="deal-meta">Ideal for 1–4 passengers &amp; airport transfers</p>
         <ul class="car-spec-list">
-          <li><strong>Seating:</strong> Up to 4 Passengers</li>
-          <li><strong>Luggage:</strong> 2 Medium Bags</li>
-          <li><strong>Best For:</strong> Solo, Couples &amp; Airport Drops</li>
+          <li><strong>Seating:</strong> 4 Passengers</li>
+          <li><strong>Luggage:</strong> 2–3 Medium Bags</li>
+          <li><strong>Best For:</strong> Airport drops &amp; couples</li>
         </ul>
       </div>
 
       <div class="card">
-        <h3>Ertiga (6/7-Seater MPV)</h3>
-        <p>Extra legroom and comfortable cabin for family holidays and multi-day tours.</p>
+        <h3>SUV (Maruti Ertiga)</h3>
+        <p class="deal-meta">Comfortable space for families &amp; Himachal hills</p>
         <ul class="car-spec-list">
-          <li><strong>Seating:</strong> Up to 6 Passengers</li>
-          <li><strong>Luggage:</strong> 2–3 Bags (with folded row)</li>
-          <li><strong>Best For:</strong> Families &amp; Himachal Tours</li>
+          <li><strong>Seating:</strong> 6 Passengers</li>
+          <li><strong>Luggage:</strong> 3–4 Bags</li>
+          <li><strong>Best For:</strong> Family trips &amp; tours</li>
         </ul>
       </div>
 
       <div class="card">
-        <h3>Innova / Innova Crysta</h3>
-        <p>Spacious, high-comfort SUV for long highway runs and Himachal mountain roads.</p>
+        <h3>Premium SUV (Innova / Crysta)</h3>
+        <p class="deal-meta">Extra legroom &amp; power for long mountain stretches</p>
         <ul class="car-spec-list">
-          <li><strong>Seating:</strong> Up to 6–7 Passengers</li>
-          <li><strong>Luggage:</strong> Generous Boot Space</li>
-          <li><strong>Best For:</strong> Long Routes, Delhi/Chandigarh &amp; Groups</li>
+          <li><strong>Seating:</strong> 6–7 Passengers</li>
+          <li><strong>Luggage:</strong> 4–5 Bags</li>
+          <li><strong>Best For:</strong> Group tours &amp; long routes</li>
         </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Why Choose Us -->
-  <section id="why-us" style="padding-top: 0;">
-    <div class="section-title">
-      <h2>Why Customers Choose TrueWay Cabs</h2>
-      <p>Safe family travel, punctual airport transfers, and reliable hill & outstation rides</p>
-    </div>
-
-    <div class="grid-3">
-      <div class="card">
-        <h3>Clear Route & Package Fares</h3>
-        <p style="color: var(--gray); font-size: 0.93rem;">Transparent pricing for One-Way drops, Round Trips, and multi-day Himachal Tour Packages.</p>
-      </div>
-      <div class="card">
-        <h3>Clean & Well-Maintained Cars</h3>
-        <p style="color: var(--gray); font-size: 0.93rem;">Neat AC vehicles with comfortable seating and ample luggage space for family trips.</p>
-      </div>
-      <div class="card">
-        <h3>Experienced Hill Drivers</h3>
-        <p style="color: var(--gray); font-size: 0.93rem;">Polite, verified drivers experienced on Himachal mountain roads and highway routes.</p>
       </div>
     </div>
   </section>
 
   <!-- Reviews -->
-  <section id="reviews" style="padding-top: 0;">
+  <section id="reviews">
     <div class="section-title">
-      <h2>Customer Reviews</h2>
-      <p>Feedback from travelers booking airport and outstation cabs</p>
+      <h2>Trusted by Travelers</h2>
+      <p>Punctual pickups, courteous drivers, and clear communication</p>
     </div>
 
     <div class="grid-3">
       <div class="card">
         <div class="stars">★★★★★</div>
-        <p style="color: var(--gray); font-size: 0.92rem;">"On-time pickup from Gaggal Airport to McLeodganj. Clean car and smooth driving throughout the trip."</p>
-        <div class="reviewer">— Harpreet S.</div>
+        <p>"Booked Pathankot to Dalhousie at ₹2,499. The cab arrived on time and the driver drove safely through the hills."</p>
+        <div class="reviewer">— Rohit Sharma</div>
       </div>
+
       <div class="card">
         <div class="stars">★★★★★</div>
-        <p style="color: var(--gray); font-size: 0.92rem;">"Booked a cab from Pathankot to Dalhousie for our family trip. Polite driver and hassle-free coordination."</p>
-        <div class="reviewer">— Neha Sharma</div>
+        <p>"Smooth late-night pickup from Chandigarh Airport to Kharar/Mohali. Clean car and instant WhatsApp support."</p>
+        <div class="reviewer">— Neha Verma</div>
       </div>
+
       <div class="card">
         <div class="stars">★★★★★</div>
-        <p style="color: var(--gray); font-size: 0.92rem;">"Fast WhatsApp booking response and clear route details. Reliable service for outstation travel."</p>
-        <div class="reviewer">— Rohit Verma</div>
+        <p>"Used TrueWay Cabs for a 4-day Dharamshala and McLeodganj trip. Transparent fare and zero hassle."</p>
+        <div class="reviewer">— Gurpreet Singh</div>
       </div>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section id="faq" style="padding-top: 0;">
+  <section id="faq">
     <div class="section-title">
       <h2>Frequently Asked Questions</h2>
-      <p>Common questions about routes, tour packages, and booking</p>
+      <p>Quick answers before you book your ride</p>
     </div>
 
     <div class="faq-list">
       <details>
-        <summary>What is included in a Himachal Tour Package?</summary>
-        <p>Tour packages include cab, fuel, local sightseeing, and driver allowance. Hotel stay, toll tax, parking, and state/green entry taxes are separate.</p>
+        <summary>How do I book a cab with TrueWay Cabs?</summary>
+        <p>Fill out the booking form above and click <strong>Book Now on WhatsApp</strong> to send your trip details to <strong>+91 95929 10864</strong>, or call directly at <strong>+91 76509 07276</strong>.</p>
       </details>
       <details>
-        <summary>Are toll tax, parking, and state taxes included in One-Way or Round Trip fares?</summary>
-        <p>No, toll charges, parking fees, and interstate or green taxes are payable separately based on actual receipts.</p>
+        <summary>What is the Pathankot to Dalhousie cab fare?</summary>
+        <p>The starting one-way sedan fare for <strong>Pathankot → Dalhousie</strong> is <strong>₹2,499</strong>. Tolls, parking, and state/green taxes (if applicable) are extra as per actuals.</p>
       </details>
       <details>
-        <summary>What if my pickup, drop, or tour circuit is not in the list?</summary>
-        <p>Select Custom Pickup, Custom Drop, or Custom Tour Plan in the booking form, enter your location details, and submit your request on WhatsApp.</p>
+        <summary>Are pickups available 24/7 for airports and stations?</summary>
+        <p>Yes, we operate 24/7 across Chandigarh Airport, Kangra (Gaggal) Airport, Delhi Airport, Pathankot, Mohali/Kharar, Amritsar, and Himachal stations.</p>
       </details>
     </div>
   </section>
 
   <footer>
-    <p><strong>TrueWay Cabs</strong> — Reliable Taxi & Outstation Booking Service</p>
-    <p style="margin-top: 0.4rem;">Note: Toll tax, parking, and state/green taxes are extra as per actuals.</p>
+    <strong>TrueWay Cabs</strong> — Himachal, Airport &amp; Outstation Taxi Service
+    <div class="footer-contacts">
+      Call: <a href="tel:+917650907276">+91 76509 07276</a> &nbsp;|&nbsp;
+      WhatsApp: <a href="https://wa.me/919592910864" target="_blank" rel="noopener">+91 95929 10864</a>
+    </div>
+    <p>© 2026 TrueWay Cabs. All rights reserved.</p>
   </footer>
 
   <div class="mobile-bar">
-    <a href="tel:+919876543210" class="m-call">Call Now</a>
-    <a href="https://wa.me/919876543210?text=Hi%20TrueWay%20Cabs,%20I%20want%20to%20book%20a%20cab." target="_blank" class="m-wa">WhatsApp</a>
+    <a href="tel:+917650907276" class="m-call">Call Now</a>
+    <a href="https://wa.me/919592910864" target="_blank" rel="noopener" class="m-wa">WhatsApp</a>
   </div>
 
   <script>
-    const BUSINESS_WHATSAPP = "919876543210"; // Apna 10-digit number 91 ke saath dalein
-
-    const FEATURED_DEALS = [
-      {
-        badge: "Airport Transfer",
-        title: "Chandigarh Airport → Dharamshala",
-        meta: "One-Way Direct Drop • Fuel & Driver Included",
-        price: "₹3,799",
-        unit: "onwards (Sedan)",
-        tripType: "One-Way",
-        from: "Chandigarh Airport",
-        to: "Dharamshala"
-      },
-      {
-        badge: "Tricity Pickup",
-        title: "Kharar / Mohali → Dalhousie",
-        meta: "Doorstep Pickup • Hill-Experienced Driver",
-        price: "₹4,699",
-        unit: "onwards (Sedan)",
-        tripType: "One-Way",
-        from: "Kharar / Mohali",
-        to: "Dalhousie"
-      },
-      {
-        badge: "Instant Airport Cab",
-        title: "Kangra (Gaggal Airport) → McLeodganj",
-        meta: "Gate Pickup • On-Time Flight Tracking",
-        price: "₹899",
-        unit: "onwards (Sedan)",
-        tripType: "One-Way",
-        from: "Kangra (Gaggal Airport)",
-        to: "McLeodganj"
-      },
-      {
-        badge: "Railway Station Pickup",
-        title: "Pathankot → Dalhousie",
-        meta: "Station Exit Pickup • Direct Hill Transfer",
-        price: "₹1,499",
-        unit: "onwards (Sedan)",
-        tripType: "One-Way",
-        from: "Pathankot",
-        to: "Dalhousie"
-      },
-      {
-        badge: "3 Days / 2 Nights",
-        title: "Dharamshala & McLeodganj Tour",
-        meta: "Local Sightseeing + Fuel & Driver Allowance",
-        price: "₹10,799",
-        unit: "package estimate",
-        tripType: "Tour Package",
-        from: "Dharamshala",
-        to: "Dharamshala & McLeodganj",
-        days: "3"
-      },
-      {
-        badge: "4 Days / 3 Nights",
-        title: "Dharamshala + Dalhousie Complete",
-        meta: "Multi-Day Himachal Cab + Sightseeing",
-        price: "₹15,799",
-        unit: "package estimate",
-        tripType: "Tour Package",
-        from: "Dharamshala",
-        to: "Dharamshala + Dalhousie Complete",
-        days: "4"
-      }
-    ];
+    const WHATSAPP_NUMBER = "919592910864";
+    const CALL_NUMBER = "+917650907276";
 
     const ONE_WAY_FARES = {
-      "Chandigarh Airport|Pathankot": { dzire: 2999, ertiga: 3999, innova: 5299 },
-      "Chandigarh Airport|Amritsar": { dzire: 2999, ertiga: 3999, innova: 5299 },
-      "Chandigarh Airport|Delhi Airport": { dzire: 2999, ertiga: 3999, innova: 5199 },
-      "Chandigarh Airport|Dharamshala": { dzire: 3799, ertiga: 4999, innova: 6499 },
-      "Chandigarh Airport|McLeodganj": { dzire: 4099, ertiga: 5399, innova: 6899 },
-      "Chandigarh Airport|Kangra (Gaggal Airport)": { dzire: 3599, ertiga: 4799, innova: 6199 },
-      "Chandigarh Airport|Palampur": { dzire: 3699, ertiga: 4899, innova: 6299 },
-      "Chandigarh Airport|Dalhousie": { dzire: 4699, ertiga: 6199, innova: 7799 },
-
-      "Kharar / Mohali|Pathankot": { dzire: 2999, ertiga: 3999, innova: 5299 },
-      "Kharar / Mohali|Amritsar": { dzire: 2999, ertiga: 3999, innova: 5299 },
-      "Kharar / Mohali|Delhi Airport": { dzire: 3199, ertiga: 4199, innova: 5499 },
-      "Kharar / Mohali|Dharamshala": { dzire: 3799, ertiga: 4999, innova: 6499 },
-      "Kharar / Mohali|McLeodganj": { dzire: 4099, ertiga: 5399, innova: 6899 },
-      "Kharar / Mohali|Kangra (Gaggal Airport)": { dzire: 3599, ertiga: 4799, innova: 6199 },
-      "Kharar / Mohali|Palampur": { dzire: 3699, ertiga: 4899, innova: 6299 },
-      "Kharar / Mohali|Dalhousie": { dzire: 4699, ertiga: 6199, innova: 7799 },
-      "Kharar / Mohali|Chandigarh Airport": { dzire: 699, ertiga: 899, innova: 1199 },
-
-      "Delhi Airport|Chandigarh Airport": { dzire: 2999, ertiga: 3999, innova: 5199 },
-      "Delhi Airport|Dharamshala": { dzire: 6499, ertiga: 8699, innova: 10999 },
-      "Delhi Airport|McLeodganj": { dzire: 6799, ertiga: 8999, innova: 11399 },
-      "Delhi Airport|Kangra (Gaggal Airport)": { dzire: 6299, ertiga: 8399, innova: 10599 },
-      "Delhi Airport|Palampur": { dzire: 6399, ertiga: 8499, innova: 10699 },
-      "Delhi Airport|Dalhousie": { dzire: 7499, ertiga: 9899, innova: 12299 },
-      "Delhi Airport|Pathankot": { dzire: 6699, ertiga: 8899, innova: 11199 },
-      "Delhi Airport|Amritsar": { dzire: 6199, ertiga: 8199, innova: 10299 },
-
-      "Pathankot|Dalhousie": { dzire: 1499, ertiga: 2099, innova: 2699 },
-      "Pathankot|Dharamshala": { dzire: 1999, ertiga: 2699, innova: 3499 },
-      "Pathankot|McLeodganj": { dzire: 2299, ertiga: 2999, innova: 3899 },
-      "Pathankot|Kangra (Gaggal Airport)": { dzire: 1799, ertiga: 2499, innova: 3199 },
-      "Pathankot|Palampur": { dzire: 2399, ertiga: 3199, innova: 4099 },
-      "Pathankot|Amritsar": { dzire: 1999, ertiga: 2699, innova: 3499 },
-
-      "Amritsar|Dharamshala": { dzire: 3299, ertiga: 4399, innova: 5699 },
-      "Amritsar|McLeodganj": { dzire: 3599, ertiga: 4799, innova: 6099 },
-      "Amritsar|Kangra (Gaggal Airport)": { dzire: 3099, ertiga: 4199, innova: 5399 },
-      "Amritsar|Palampur": { dzire: 3599, ertiga: 4799, innova: 6099 },
-      "Amritsar|Dalhousie": { dzire: 3199, ertiga: 4299, innova: 5499 },
-
-      "Dharamshala|McLeodganj": { dzire: 599, ertiga: 799, innova: 1099 },
-      "Dharamshala|Kangra (Gaggal Airport)": { dzire: 599, ertiga: 799, innova: 1099 },
-      "Dharamshala|Palampur": { dzire: 1199, ertiga: 1599, innova: 2099 },
-      "Dharamshala|Dalhousie": { dzire: 3099, ertiga: 4199, innova: 5399 },
-
-      "McLeodganj|Kangra (Gaggal Airport)": { dzire: 899, ertiga: 1199, innova: 1599 },
-      "McLeodganj|Palampur": { dzire: 1499, ertiga: 1999, innova: 2599 },
-      "McLeodganj|Dalhousie": { dzire: 3399, ertiga: 4499, innova: 5799 },
-
-      "Kangra (Gaggal Airport)|Palampur": { dzire: 1199, ertiga: 1599, innova: 2099 },
-      "Kangra (Gaggal Airport)|Dalhousie": { dzire: 2999, ertiga: 3999, innova: 5199 },
-      "Palampur|Dalhousie": { dzire: 3699, ertiga: 4899, innova: 6299 }
+      "Pathankot|Dalhousie": { dzire: 2499, ertiga: 3299, innova: 4299 },
+      "Dalhousie|Pathankot": { dzire: 2499, ertiga: 3299, innova: 4299 },
+      "Chandigarh Airport|Dharamshala": { dzire: 4600, ertiga: 5800, innova: 7400 },
+      "Dharamshala|Chandigarh Airport": { dzire: 4600, ertiga: 5800, innova: 7400 },
+      "Kangra (Gaggal Airport)|McLeodganj": { dzire: 1350, ertiga: 1800, innova: 2400 },
+      "McLeodganj|Kangra (Gaggal Airport)": { dzire: 1350, ertiga: 1800, innova: 2400 },
+      "Chandigarh Airport|Kharar / Mohali": { dzire: 950, ertiga: 1350, innova: 1800 },
+      "Kharar / Mohali|Chandigarh Airport": { dzire: 950, ertiga: 1350, innova: 1800 }
     };
 
-    const ROUND_TRIP_KM = {
-      "Chandigarh Airport|Pathankot": 480,
-      "Chandigarh Airport|Amritsar": 460,
-      "Chandigarh Airport|Delhi Airport": 520,
-      "Chandigarh Airport|Dharamshala": 500,
-      "Chandigarh Airport|McLeodganj": 520,
-      "Chandigarh Airport|Kangra (Gaggal Airport)": 470,
-      "Chandigarh Airport|Palampur": 490,
-      "Chandigarh Airport|Dalhousie": 630,
-
-      "Kharar / Mohali|Pathankot": 470,
-      "Kharar / Mohali|Amritsar": 450,
-      "Kharar / Mohali|Delhi Airport": 540,
-      "Kharar / Mohali|Dharamshala": 490,
-      "Kharar / Mohali|McLeodganj": 510,
-      "Kharar / Mohali|Kangra (Gaggal Airport)": 460,
-      "Kharar / Mohali|Palampur": 480,
-      "Kharar / Mohali|Dalhousie": 620,
-      "Kharar / Mohali|Chandigarh Airport": 45,
-
-      "Delhi Airport|Dharamshala": 970,
-      "Delhi Airport|McLeodganj": 990,
-      "Delhi Airport|Kangra (Gaggal Airport)": 940,
-      "Delhi Airport|Palampur": 960,
-      "Delhi Airport|Dalhousie": 1120,
-      "Delhi Airport|Pathankot": 980,
-      "Delhi Airport|Amritsar": 920,
-
-      "Pathankot|Dalhousie": 180,
-      "Pathankot|Dharamshala": 185,
-      "Pathankot|McLeodganj": 205,
-      "Pathankot|Kangra (Gaggal Airport)": 165,
-      "Pathankot|Palampur": 230,
-      "Pathankot|Amritsar": 230,
-
-      "Amritsar|Dharamshala": 410,
-      "Amritsar|McLeodganj": 430,
-      "Amritsar|Kangra (Gaggal Airport)": 385,
-      "Amritsar|Palampur": 450,
-      "Amritsar|Dalhousie": 400,
-
-      "Dharamshala|McLeodganj": 30,
-      "Dharamshala|Kangra (Gaggal Airport)": 35,
-      "Dharamshala|Palampur": 80,
-      "Dharamshala|Dalhousie": 260,
-
-      "McLeodganj|Kangra (Gaggal Airport)": 50,
-      "McLeodganj|Palampur": 95,
-      "McLeodganj|Dalhousie": 280,
-
-      "Kangra (Gaggal Airport)|Palampur": 75,
-      "Kangra (Gaggal Airport)|Dalhousie": 240,
-      "Palampur|Dalhousie": 310
+    const TOUR_BASE_FARES = {
+      "Dharamshala & McLeodganj": { dzire: 3200, ertiga: 4200, innova: 5500 },
+      "Dalhousie & Khajjiar": { dzire: 3400, ertiga: 4400, innova: 5800 },
+      "Dharamshala + Dalhousie Complete": { dzire: 3600, ertiga: 4700, innova: 6200 },
+      "Kangra Valley & Temples": { dzire: 3100, ertiga: 4100, innova: 5400 }
     };
 
-    const SAME_CITY_FARE = { dzire: 1499, ertiga: 1999, innova: 2599 };
-    const INTERNAL_PER_KM = { dzire: 13, ertiga: 17, innova: 22 };
-    const TOUR_DAILY_BASE = { dzire: 3600, ertiga: 4600, innova: 5900 };
-
-    const HUB_EXTRA_KM = {
-      "Dharamshala": 0,
-      "McLeodganj": 0,
-      "Kangra (Gaggal Airport)": 0,
-      "Palampur": 0,
-      "Dalhousie": 0,
-      "Pathankot": 180,
-      "Amritsar": 400,
-      "Chandigarh Airport": 500,
-      "Kharar / Mohali": 490,
-      "Delhi Airport": 960
-    };
-
-    const CAR_NAMES = {
-      dzire: "Dzire / Etios",
-      ertiga: "Ertiga",
-      innova: "Innova / Innova Crysta"
-    };
-
-    let selectedTripType = "One-Way";
+    let currentTripType = "One-Way";
 
     const heroSection = document.getElementById("heroSection");
-    const tripButtons = document.querySelectorAll(".trip-col-btn");
-    const customerNameInput = document.getElementById("customerName");
-    const pickupLabel = document.getElementById("pickupLabel");
-    const pickupSelect = document.getElementById("pickupSelect");
+    const tripBtns = document.querySelectorAll(".trip-col-btn");
     const dropGroup = document.getElementById("dropGroup");
-    const dropSelect = document.getElementById("dropSelect");
     const tourCircuitGroup = document.getElementById("tourCircuitGroup");
+    const extraTripRow = document.getElementById("extraTripRow");
+    const packageDaysGroup = document.getElementById("packageDaysGroup");
+    const pickupSelect = document.getElementById("pickupSelect");
+    const dropSelect = document.getElementById("dropSelect");
     const tourCircuitSelect = document.getElementById("tourCircuitSelect");
+    const carSelect = document.getElementById("carSelect");
     const customBox = document.getElementById("customBox");
     const customPickupWrap = document.getElementById("customPickupWrap");
     const customDropWrap = document.getElementById("customDropWrap");
-    const customDropLabel = document.getElementById("customDropLabel");
     const customPickup = document.getElementById("customPickup");
     const customDrop = document.getElementById("customDrop");
-    const carSelect = document.getElementById("carSelect");
-    const dateInput = document.getElementById("date");
-    const extraTripRow = document.getElementById("extraTripRow");
-    const returnDateInput = document.getElementById("returnDate");
-    const packageDaysGroup = document.getElementById("packageDaysGroup");
-    const packageDaysSelect = document.getElementById("packageDays");
+    const packageDays = document.getElementById("packageDays");
+
     const fareRouteLabel = document.getElementById("fareRouteLabel");
     const selectedFareText = document.getElementById("selectedFareText");
     const fareIncludesText = document.getElementById("fareIncludesText");
-    const dealsGrid = document.getElementById("dealsGrid");
 
-    function formatLocalDate(dt) {
-      const y = dt.getFullYear();
-      const m = String(dt.getMonth() + 1).padStart(2, "0");
-      const d = String(dt.getDate()).padStart(2, "0");
-      return `${y}-${m}-${d}`;
+    // Set default pickup date to today
+    const dateInput = document.getElementById("date");
+    const todayStr = new Date().toISOString().split("T")[0];
+    dateInput.value = todayStr;
+    dateInput.min = todayStr;
+
+    function formatINR(num) {
+      return "₹" + Number(num).toLocaleString("en-IN");
     }
 
-    function getTodayIso() {
-      return formatLocalDate(new Date());
+    function updateCustomFields() {
+      const showCustomPickup = pickupSelect.value === "CUSTOM";
+      const showCustomDrop =
+        (currentTripType !== "Tour Package" && dropSelect.value === "CUSTOM") ||
+        (currentTripType === "Tour Package" && tourCircuitSelect.value === "CUSTOM_TOUR");
+
+      customPickupWrap.style.display = showCustomPickup ? "flex" : "none";
+      customDropWrap.style.display = showCustomDrop ? "flex" : "none";
+      customBox.classList.toggle("active", showCustomPickup || showCustomDrop);
     }
 
-    function addDaysToIso(isoDate, daysToAdd) {
-      const parts = isoDate.split("-");
-      if (parts.length !== 3) return isoDate;
-      const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]) + daysToAdd);
-      if (Number.isNaN(dt.getTime())) return isoDate;
-      return formatLocalDate(dt);
-    }
+    function updateFarePreview() {
+      const car = carSelect.value;
+      const pickup = pickupSelect.value === "CUSTOM"
+        ? (customPickup.value.trim() || "Custom Pickup")
+        : pickupSelect.value;
 
-    const today = getTodayIso();
-    dateInput.min = today;
-    dateInput.value = today;
-    returnDateInput.min = today;
-    returnDateInput.value = today;
+      if (currentTripType === "Tour Package") {
+        const circuit = tourCircuitSelect.value === "CUSTOM_TOUR"
+          ? (customDrop.value.trim() || "Custom Tour")
+          : tourCircuitSelect.value;
+        const days = parseInt(packageDays.value || "3", 10);
 
-    function syncReturnDateWithTour() {
-      if (!dateInput.value) return;
-      returnDateInput.min = dateInput.value;
-      if (selectedTripType === "Tour Package") {
-        const days = Number(packageDaysSelect.value) || 3;
-        returnDateInput.value = addDaysToIso(dateInput.value, Math.max(0, days - 1));
-      } else if (returnDateInput.value < returnDateInput.min) {
-        returnDateInput.value = returnDateInput.min;
-      }
-    }
-
-    function syncHeroBackground() {
-      heroSection.classList.remove("mode-round-trip", "mode-tour-package");
-      if (selectedTripType === "Round Trip") {
-        heroSection.classList.add("mode-round-trip");
-      } else if (selectedTripType === "Tour Package") {
-        heroSection.classList.add("mode-tour-package");
-      }
-    }
-
-    function setTripMode(mode) {
-      selectedTripType = mode;
-      tripButtons.forEach((b) => {
-        b.classList.toggle("active", b.dataset.trip === mode);
-      });
-      syncHeroBackground();
-      syncReturnDateWithTour();
-    }
-
-    function loadPresetIntoForm({ tripType, from, to, days }) {
-      setTripMode(tripType || "One-Way");
-      if (from) pickupSelect.value = from;
-      if (tripType === "Tour Package") {
-        if (to) tourCircuitSelect.value = to;
-        if (days) {
-          packageDaysSelect.value = days;
-          syncReturnDateWithTour();
+        if (!pickup || !circuit) {
+          fareRouteLabel.textContent = "Select Pickup & Tour Circuit to estimate fare";
+          selectedFareText.textContent = "—";
+          fareIncludesText.textContent = "Choose your pickup, circuit, days, and vehicle above.";
+          return;
         }
-      } else if (to) {
-        dropSelect.value = to;
-      }
-      updateFareDisplay();
-      document.getElementById("book-form").scrollIntoView({ behavior: "smooth" });
-    }
 
-    function getTripDaysCount() {
-      if (selectedTripType === "Tour Package") {
-        return Number(packageDaysSelect.value) || 3;
-      }
-      if (selectedTripType === "Round Trip" && dateInput.value && returnDateInput.value) {
-        const p1 = dateInput.value.split("-");
-        const p2 = returnDateInput.value.split("-");
-        if (p1.length === 3 && p2.length === 3) {
-          const d1 = new Date(Number(p1[0]), Number(p1[1]) - 1, Number(p1[2]));
-          const d2 = new Date(Number(p2[0]), Number(p2[1]) - 1, Number(p2[2]));
-          const diff = Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
-          return diff >= 1 ? diff : 1;
+        fareRouteLabel.textContent = `${pickup} → ${circuit} (${days} Days)`;
+        const perDay = TOUR_BASE_FARES[circuit];
+        if (perDay && perDay[car]) {
+          selectedFareText.textContent = formatINR(perDay[car] * days) + " (Approx.)";
+          fareIncludesText.textContent = `Includes ${days}-day cab & driver allowance (${formatINR(perDay[car])}/day).`;
+        } else {
+          selectedFareText.textContent = "Custom Quote on WhatsApp";
+          fareIncludesText.textContent = "We will share exact package pricing based on your itinerary.";
         }
+        return;
       }
-      return 1;
-    }
 
-    dateInput.addEventListener("change", () => {
-      syncReturnDateWithTour();
-      updateFareDisplay();
-    });
+      const drop = dropSelect.value === "CUSTOM"
+        ? (customDrop.value.trim() || "Custom Drop")
+        : dropSelect.value;
 
-    packageDaysSelect.addEventListener("change", () => {
-      syncReturnDateWithTour();
-      updateFareDisplay();
-    });
-
-    tripButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        setTripMode(btn.dataset.trip);
-        updateFareDisplay();
-      });
-    });
-
-    document.querySelectorAll(".pill-btn").forEach((pill) => {
-      pill.addEventListener("click", () => {
-        loadPresetIntoForm({
-          tripType: pill.dataset.quickType,
-          from: pill.dataset.quickFrom,
-          to: pill.dataset.quickTo
-        });
-      });
-    });
-
-    function lookupPair(map, p, d) {
-      return map[`${p}|${d}`] || map[`${d}|${p}`] || null;
-    }
-
-    function updateFareDisplay() {
-      const isTour = selectedTripType === "Tour Package";
-      const isRound = selectedTripType === "Round Trip";
-
-      pickupLabel.textContent = isTour ? "Starting / Return City" : "Pickup Location";
-      dropGroup.style.display = isTour ? "none" : "flex";
-      tourCircuitGroup.style.display = isTour ? "flex" : "none";
-
-      dropSelect.required = !isTour;
-      tourCircuitSelect.required = isTour;
-
-      extraTripRow.classList.toggle("active", isRound || isTour);
-      packageDaysGroup.style.display = isTour ? "flex" : "none";
-
-      const rawPickup = pickupSelect.value;
-      const rawSecond = isTour ? tourCircuitSelect.value : dropSelect.value;
-
-      const needCustomPickup = rawPickup === "CUSTOM";
-      const needCustomSecond = isTour ? rawSecond === "CUSTOM_TOUR" : rawSecond === "CUSTOM";
-
-      customBox.classList.toggle("active", needCustomPickup || needCustomSecond);
-      customPickupWrap.style.display = needCustomPickup ? "flex" : "none";
-      customDropWrap.style.display = needCustomSecond ? "flex" : "none";
-      customDropLabel.textContent = isTour ? "Custom Tour Places" : "Custom Drop Place";
-      customDrop.placeholder = isTour ? "e.g. Manali, Kasol, Shimla" : "Drop city / hotel / address";
-
-      if (!rawPickup || !rawSecond) {
-        fareRouteLabel.textContent = isTour
-          ? "Select Starting City & Tour Destination to check fare"
-          : "Select Pickup & Drop locations to check fare";
+      if (!pickup || !drop) {
+        fareRouteLabel.textContent = "Select Pickup & Drop locations to check fare";
         selectedFareText.textContent = "—";
         fareIncludesText.textContent = "Choose your locations and vehicle above.";
-        return { ready: false };
+        return;
       }
 
-      const p = needCustomPickup ? (customPickup.value.trim() || "Custom Pickup") : rawPickup;
-      const d = isTour
-        ? (needCustomSecond ? (customDrop.value.trim() || "Custom Tour") : rawSecond)
-        : (needCustomSecond ? (customDrop.value.trim() || "Custom Drop") : rawSecond);
+      fareRouteLabel.textContent = `${pickup} → ${drop} (${currentTripType})`;
+      const exact = ONE_WAY_FARES[`${pickup}|${drop}`];
 
-      const carKey = carSelect.value;
-      const carName = CAR_NAMES[carKey];
-      const days = getTripDaysCount();
-
-      let amount = null;
-      let labelText = "";
-      let includesText = "";
-
-      if (selectedTripType === "One-Way") {
-        if (p === d) {
-          amount = SAME_CITY_FARE[carKey];
-          labelText = `Local / Half-Day Cab (${p}) • ${carName}:`;
-          includesText = "Same pickup & drop selected — local/half-day usage estimate (fuel & driver included).";
-        } else {
-          if (!needCustomPickup && !needCustomSecond) {
-            const row = lookupPair(ONE_WAY_FARES, p, d);
-            amount = row ? row[carKey] : null;
-          }
-          labelText = `One-Way • ${carName} (${p} → ${d}):`;
-          includesText = "Includes fuel & driver charges for direct drop.";
-        }
-      } else if (selectedTripType === "Round Trip") {
-        if (p === d) {
-          const billableKm = days * 250;
-          const driverAllowance = days * (carKey === "innova" ? 450 : 350);
-          amount = Math.round((billableKm * INTERNAL_PER_KM[carKey]) + driverAllowance);
-          labelText = `Local / Day Cab (${days} Day${days > 1 ? "s" : ""}) in ${p} • ${carName}:`;
-          includesText = "Includes local running fuel & driver allowance.";
-        } else {
-          if (!needCustomPickup && !needCustomSecond) {
-            const baseKm = lookupPair(ROUND_TRIP_KM, p, d);
-            if (baseKm) {
-              const billableKm = Math.max(baseKm, days * 250);
-              const driverAllowance = days * (carKey === "innova" ? 450 : 350);
-              amount = Math.round((billableKm * INTERNAL_PER_KM[carKey]) + driverAllowance);
-            }
-          }
-          labelText = `Round Trip (${days} Day${days > 1 ? "s" : ""}) • ${carName} (${p} ↔ ${d}):`;
-          includesText = "Includes round-trip fuel & driver allowance.";
-        }
+      if (exact && exact[car] && currentTripType === "One-Way") {
+        selectedFareText.textContent = formatINR(exact[car]);
+        fareIncludesText.textContent = "Direct one-way fare • Driver allowance included.";
+      } else if (exact && exact[car] && currentTripType === "Round Trip") {
+        const roundFare = Math.round(exact[car] * 1.85);
+        selectedFareText.textContent = formatINR(roundFare) + " (Approx.)";
+        fareIncludesText.textContent = "Estimated round-trip cab fare • Driver allowance included.";
       } else {
-        if (!needCustomPickup && !needCustomSecond) {
-          const extraApproachKm = HUB_EXTRA_KM[p] ?? 0;
-          const circuitBonus = d.includes("Complete") ? 1400 : 0;
-          const rawTotal = (days * TOUR_DAILY_BASE[carKey]) + (extraApproachKm * INTERNAL_PER_KM[carKey]) + circuitBonus;
-          amount = Math.round(rawTotal / 100) * 100 - 1;
-        }
-        labelText = `Tour Package (${days} Days) • ${carName} (${p} → ${d} → ${p}):`;
-        includesText = "Includes local sightseeing, fuel & driver allowance.";
+        selectedFareText.textContent = "Fare on WhatsApp";
+        fareIncludesText.textContent = "Instant quote available on WhatsApp for this route & vehicle.";
       }
-
-      fareRouteLabel.textContent = labelText;
-      selectedFareText.textContent = amount ? `₹${amount.toLocaleString("en-IN")}` : "On Request";
-      fareIncludesText.textContent = includesText;
-
-      return { ready: true, p, d, carName, amount, days };
     }
 
-    function renderDealCards() {
-      dealsGrid.innerHTML = "";
-      FEATURED_DEALS.forEach((deal) => {
-        const card = document.createElement("div");
-        card.className = "deal-card";
-        card.innerHTML = `
-          <div>
-            <span class="deal-badge">${deal.badge}</span>
-            <h3>${deal.title}</h3>
-            <div class="deal-meta">${deal.meta}</div>
-          </div>
-          <div>
-            <div class="deal-price">${deal.price} <span>${deal.unit}</span></div>
-            <button type="button" class="use-btn">Select & Book</button>
-          </div>
-        `;
-        card.querySelector(".use-btn").addEventListener("click", () => {
-          loadPresetIntoForm(deal);
-        });
-        dealsGrid.appendChild(card);
+    function setTripType(type) {
+      currentTripType = type;
+      tripBtns.forEach(btn => btn.classList.toggle("active", btn.dataset.trip === type));
+
+      heroSection.classList.remove("mode-round-trip", "mode-tour-package");
+      if (type === "Round Trip") heroSection.classList.add("mode-round-trip");
+      if (type === "Tour Package") heroSection.classList.add("mode-tour-package");
+
+      const isTour = type === "Tour Package";
+      dropGroup.style.display = isTour ? "none" : "flex";
+      dropSelect.required = !isTour;
+      tourCircuitGroup.style.display = isTour ? "flex" : "none";
+      tourCircuitSelect.required = isTour;
+
+      extraTripRow.classList.toggle("active", type === "Round Trip" || isTour);
+      packageDaysGroup.style.display = isTour ? "flex" : "none";
+
+      updateCustomFields();
+      updateFarePreview();
+    }
+
+    tripBtns.forEach(btn => {
+      btn.addEventListener("click", () => setTripType(btn.dataset.trip));
+    });
+
+    [pickupSelect, dropSelect, tourCircuitSelect].forEach(sel => {
+      sel.addEventListener("change", () => {
+        updateCustomFields();
+        updateFarePreview();
       });
-    }
+    });
 
-    function applyUrlPresets() {
-      const params = new URLSearchParams(window.location.search);
-      const from = params.get("from");
-      const to = params.get("to");
-      const type = params.get("type");
-      const days = params.get("days");
-      if (from || to || type) {
-        loadPresetIntoForm({ tripType: type || "One-Way", from, to, days });
-      }
-    }
+    [carSelect, customPickup, customDrop, packageDays].forEach(el => {
+      el.addEventListener("input", updateFarePreview);
+      el.addEventListener("change", updateFarePreview);
+    });
 
-    // 100% Zero-API-Key Moving Cab Along All Routes
-    function startZeroApiRouteCab() {
-      const pathEl = document.getElementById("fullRouteLoopPath");
-      const cabEl = document.getElementById("showcaseMovingCab");
-      const statusEl = document.getElementById("zeroApiRouteStatus");
-      if (!pathEl || !cabEl) return;
+    document.querySelectorAll("[data-quick-from]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const from = btn.dataset.quickFrom;
+        const to = btn.dataset.quickTo;
+        const type = btn.dataset.quickType || "One-Way";
 
-      const totalLen = pathEl.getTotalLength();
-      const routeLegs = [
-        "Delhi Airport → Chandigarh Airport",
-        "Chandigarh Airport → Kharar / Mohali",
-        "Kharar / Mohali → Amritsar",
-        "Amritsar → Pathankot",
-        "Pathankot → Dalhousie",
-        "Dalhousie → McLeodganj",
-        "McLeodganj → Dharamshala",
-        "Dharamshala → Kangra (Gaggal Airport)",
-        "Kangra → Palampur",
-        "Palampur → Chandigarh & Delhi"
-      ];
-
-      let startTs = null;
-      const cycleMs = 24000;
-
-      function animate(ts) {
-        if (!startTs) startTs = ts;
-        const progress = ((ts - startTs) % cycleMs) / cycleMs;
-        const dist = progress * totalLen;
-        const pt = pathEl.getPointAtLength(dist);
-        const ahead = pathEl.getPointAtLength(Math.min(totalLen, dist + 3));
-        const angle = Math.atan2(ahead.y - pt.y, ahead.x - pt.x) * (180 / Math.PI);
-
-        cabEl.setAttribute("transform", `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${angle.toFixed(1)})`);
-
-        if (statusEl) {
-          const idx = Math.min(routeLegs.length - 1, Math.floor(progress * routeLegs.length));
-          statusEl.innerHTML = `Cab Moving: <strong>${routeLegs[idx]}</strong>`;
+        setTripType(type);
+        if ([...pickupSelect.options].some(o => o.value === from)) {
+          pickupSelect.value = from;
+        }
+        if (type === "Tour Package") {
+          if ([...tourCircuitSelect.options].some(o => o.value === to)) {
+            tourCircuitSelect.value = to;
+          }
+        } else if ([...dropSelect.options].some(o => o.value === to)) {
+          dropSelect.value = to;
         }
 
-        requestAnimationFrame(animate);
-      }
-
-      requestAnimationFrame(animate);
-    }
-
-    [pickupSelect, dropSelect, tourCircuitSelect, customPickup, customDrop, carSelect, returnDateInput].forEach((el) => {
-      el.addEventListener("input", updateFareDisplay);
-      el.addEventListener("change", updateFareDisplay);
+        updateCustomFields();
+        updateFarePreview();
+        document.getElementById("book-form").scrollIntoView({ behavior: "smooth" });
+      });
     });
 
     document.getElementById("bookingForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      const res = updateFareDisplay();
-      if (!res.ready) {
-        alert("Please select your Pickup and Drop locations first.");
-        return;
+
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const pickup = pickupSelect.value === "CUSTOM" ? customPickup.value.trim() : pickupSelect.value;
+      const carText = carSelect.options[carSelect.selectedIndex].text;
+      const date = document.getElementById("date").value;
+      const time = document.getElementById("time").value;
+      const fareText = selectedFareText.textContent;
+
+      let destinationLine = "";
+      let extraLine = "";
+
+      if (currentTripType === "Tour Package") {
+        const circuit = tourCircuitSelect.value === "CUSTOM_TOUR"
+          ? customDrop.value.trim()
+          : tourCircuitSelect.value;
+        destinationLine = `*Tour Circuit:* ${circuit}`;
+        extraLine = `*Duration:* ${packageDays.options[packageDays.selectedIndex].text}\n`;
+      } else {
+        const drop = dropSelect.value === "CUSTOM" ? customDrop.value.trim() : dropSelect.value;
+        destinationLine = `*Drop:* ${drop}`;
+        const retDate = document.getElementById("returnDate").value;
+        if (currentTripType === "Round Trip" && retDate) {
+          extraLine = `*Return Date:* ${retDate}\n`;
+        }
       }
 
-      const { p, d, carName, amount, days } = res;
-      const fareText = amount ? `₹${amount.toLocaleString("en-IN")}` : "On Request";
-      const nameVal = customerNameInput.value.trim();
-      const dateVal = dateInput.value;
-      const timeVal = document.getElementById("time").value;
-      const phoneVal = document.getElementById("phone").value.trim();
+      const message =
+        `Hello *TrueWay Cabs*, I want to book a cab:\n\n` +
+        `*Name:* ${name}\n` +
+        `*Phone:* ${phone}\n` +
+        `*Trip Type:* ${currentTripType}\n` +
+        `*Pickup:* ${pickup}\n` +
+        `${destinationLine}\n` +
+        `*Vehicle:* ${carText}\n` +
+        `*Pickup Date & Time:* ${date} at ${time}\n` +
+        `${extraLine}` +
+        `*Estimated Fare:* ${fareText}`;
 
-      const tripTitle = selectedTripType === "Tour Package" ? `Tour Package (${days} Days)` : selectedTripType;
-      const routeLine = selectedTripType === "Tour Package"
-        ? `*Tour Plan:* ${encodeURIComponent(p)} → ${encodeURIComponent(d)} → ${encodeURIComponent(p)}`
-        : `*Pickup:* ${encodeURIComponent(p)}%0A*Drop:* ${encodeURIComponent(d)}`;
-      const extraInfo = (selectedTripType === "Round Trip" || selectedTripType === "Tour Package")
-        ? `%0A*Return Date:* ${encodeURIComponent(returnDateInput.value)}`
-        : "";
-
-      const msg =
-        `*TrueWay Cabs - Booking Request*%0A` +
-        `----------------------------%0A` +
-        `*Name:* ${encodeURIComponent(nameVal)}%0A` +
-        `*Phone:* ${encodeURIComponent(phoneVal)}%0A` +
-        `*Trip Type:* ${encodeURIComponent(tripTitle)}%0A` +
-        `${routeLine}%0A` +
-        `*Vehicle:* ${encodeURIComponent(carName)}%0A` +
-        `*Estimated Fare:* ${encodeURIComponent(fareText)}%0A` +
-        `*Pickup Date & Time:* ${encodeURIComponent(dateVal)} at ${encodeURIComponent(timeVal)}` +
-        extraInfo;
-
-      window.open(`https://wa.me/${BUSINESS_WHATSAPP}?text=${msg}`, "_blank");
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener");
     });
 
-    syncHeroBackground();
-    syncReturnDateWithTour();
-    renderDealCards();
-    updateFareDisplay();
-    applyUrlPresets();
-    startZeroApiRouteCab();
+    // Smooth SVG Cab Animation Along Route Loop
+    (function animateShowcaseCab() {
+      const path = document.getElementById("fullRouteLoopPath");
+      const cab = document.getElementById("showcaseMovingCab");
+      const statusEl = document.getElementById("zeroApiRouteStatus");
+      if (!path || !cab || typeof path.getTotalLength !== "function") return;
+
+      const totalLen = path.getTotalLength();
+      const segments = [
+        { stop: 0.14, label: "Pathankot → Dalhousie" },
+        { stop: 0.30, label: "Dalhousie → Dharamshala" },
+        { stop: 0.48, label: "Dharamshala → Chandigarh Airport" },
+        { stop: 0.65, label: "Chandigarh Airport → Delhi Airport" },
+        { stop: 0.82, label: "Delhi NCR → Kharar / Mohali" },
+        { stop: 1.00, label: "Mohali → Amritsar → Pathankot" }
+      ];
+
+      let progress = 0;
+      let lastTime = null;
+
+      function step(timestamp) {
+        if (!lastTime) lastTime = timestamp;
+        const dt = (timestamp - lastTime) / 1000;
+        lastTime = timestamp;
+
+        progress = (progress + dt * 0.045) % 1;
+        const pt = path.getPointAtLength(progress * totalLen);
+        cab.setAttribute("transform", `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+
+        const activeSeg = segments.find(s => progress <= s.stop) || segments[0];
+        if (statusEl) {
+          statusEl.innerHTML = `Cab Moving: <strong>${activeSeg.label}</strong>`;
+        }
+
+        requestAnimationFrame(step);
+      }
+
+      requestAnimationFrame(step);
+    })();
   </script>
 </body>
 </html>
