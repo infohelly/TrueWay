@@ -309,25 +309,39 @@
       box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
     }
 
-    .trip-note-box {
+    .fare-box {
       grid-column: span 2;
       background: var(--gold-tint);
       border: 1px solid var(--gold-line);
       border-radius: 10px;
-      padding: 0.85rem 1rem;
+      padding: 0.9rem 1rem;
       margin-top: 0.1rem;
     }
 
-    .trip-note-title {
-      font-size: 0.82rem;
+    .fare-route {
+      font-size: 0.8rem;
       font-weight: 700;
       color: #92400e;
     }
 
-    .trip-note-sub {
+    .fare-price {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 0.15rem;
+    }
+
+    .fare-meta {
       font-size: 0.78rem;
+      font-weight: 600;
+      color: #166534;
+      margin-top: 0.2rem;
+    }
+
+    .fare-disclaimer {
+      font-size: 0.73rem;
       color: #78350f;
-      margin-top: 0.18rem;
+      margin-top: 0.2rem;
     }
 
     .wa-submit {
@@ -576,7 +590,7 @@
       .form-grid, .extra-panel, .custom-panel {
         grid-template-columns: 1fr;
       }
-      .input-group.span-2, .extra-panel, .custom-panel, .trip-note-box, .wa-submit {
+      .input-group.span-2, .extra-panel, .custom-panel, .fare-box, .wa-submit {
         grid-column: span 1;
       }
       .mobile-actions {
@@ -618,7 +632,7 @@
 
       <div class="booking-card" id="book-form">
         <h2>Book Your Cab</h2>
-        <p class="booking-hint">Enter trip details and confirm directly on WhatsApp</p>
+        <p class="booking-hint">Select pickup &amp; drop locations to see instant fare estimate</p>
 
         <div class="trip-switch" role="tablist" aria-label="Trip Type">
           <button type="button" class="trip-option active" data-trip="One-Way">One-Way</button>
@@ -730,9 +744,11 @@
             </div>
           </div>
 
-          <div class="trip-note-box">
-            <div class="trip-note-title" id="tripSummaryTitle">Instant WhatsApp Booking</div>
-            <div class="trip-note-sub" id="tripSummarySub">Submit your details to get cab availability &amp; exact quote on WhatsApp.</div>
+          <div class="fare-box">
+            <div class="fare-route" id="fareRouteLabel">Select pickup and drop to see fare</div>
+            <div class="fare-price" id="selectedFareText">—</div>
+            <div class="fare-meta" id="fareIncludesText">Choose route and vehicle above.</div>
+            <div class="fare-disclaimer">*Toll tax, parking, and state/green tax extra as per actuals.</div>
           </div>
 
           <button type="submit" class="wa-submit">Book Now on WhatsApp</button>
@@ -882,7 +898,7 @@
       <div class="section-header">
         <span class="section-tag">FAQ</span>
         <h2>Frequently Asked Questions</h2>
-        <p>Quick answers on taxi booking, driver details, and trip rules.</p>
+        <p>Quick answers on taxi booking, driver details, and route fares.</p>
       </div>
 
       <div class="faq-stack">
@@ -897,8 +913,8 @@
         </details>
 
         <details>
-          <summary>Are tolls, parking, and state taxes separate?</summary>
-          <p>Toll tax, parking charges, and state/green entry taxes apply as per actuals depending on your route.</p>
+          <summary>Are tolls, parking, and state taxes included?</summary>
+          <p>Displayed fares show the route cab estimate; toll tax, parking charges, and state/green entry taxes are extra as per actuals.</p>
         </details>
 
         <details>
@@ -929,6 +945,58 @@
 
   <script>
     const WHATSAPP_NUMBER = "919592910864";
+
+    const SPECIAL_FARES = {
+      "Pathankot|Dalhousie": { dzire: 2499, ertiga: 3299, innova: 4299 },
+      "Pathankot|Dharamshala": { dzire: 2899, ertiga: 3799, innova: 4899 },
+      "Pathankot|McLeodganj": { dzire: 3199, ertiga: 4199, innova: 5399 },
+      "Pathankot|Palampur": { dzire: 3299, ertiga: 4299, innova: 5499 },
+      "Pathankot|Amritsar": { dzire: 2699, ertiga: 3499, innova: 4499 },
+      "Pathankot|Chandigarh Airport": { dzire: 4499, ertiga: 5699, innova: 7299 },
+      "Pathankot|Kharar / Mohali": { dzire: 4299, ertiga: 5499, innova: 6999 },
+      "Pathankot|Delhi Airport": { dzire: 7999, ertiga: 9999, innova: 12999 },
+
+      "Chandigarh Airport|Dharamshala": { dzire: 4600, ertiga: 5800, innova: 7400 },
+      "Chandigarh Airport|McLeodganj": { dzire: 4900, ertiga: 6100, innova: 7800 },
+      "Chandigarh Airport|Palampur": { dzire: 4700, ertiga: 5900, innova: 7500 },
+      "Chandigarh Airport|Dalhousie": { dzire: 5699, ertiga: 7199, innova: 9199 },
+      "Chandigarh Airport|Kharar / Mohali": { dzire: 950, ertiga: 1350, innova: 1800 },
+      "Chandigarh Airport|Amritsar": { dzire: 4299, ertiga: 5499, innova: 6999 },
+      "Chandigarh Airport|Delhi Airport": { dzire: 4499, ertiga: 5699, innova: 7299 },
+
+      "Kharar / Mohali|Dharamshala": { dzire: 4499, ertiga: 5699, innova: 7299 },
+      "Kharar / Mohali|McLeodganj": { dzire: 4799, ertiga: 5999, innova: 7699 },
+      "Kharar / Mohali|Palampur": { dzire: 4599, ertiga: 5799, innova: 7399 },
+      "Kharar / Mohali|Dalhousie": { dzire: 5499, ertiga: 6999, innova: 8999 },
+      "Kharar / Mohali|Amritsar": { dzire: 3999, ertiga: 5199, innova: 6699 },
+      "Kharar / Mohali|Delhi Airport": { dzire: 4699, ertiga: 5899, innova: 7499 },
+
+      "Amritsar|Dalhousie": { dzire: 3999, ertiga: 5199, innova: 6699 },
+      "Amritsar|Dharamshala": { dzire: 4199, ertiga: 5399, innova: 6899 },
+      "Amritsar|McLeodganj": { dzire: 4499, ertiga: 5699, innova: 7299 },
+      "Amritsar|Palampur": { dzire: 4599, ertiga: 5799, innova: 7399 },
+      "Amritsar|Delhi Airport": { dzire: 7499, ertiga: 9499, innova: 12299 },
+
+      "Delhi Airport|Dharamshala": { dzire: 8499, ertiga: 10699, innova: 13699 },
+      "Delhi Airport|McLeodganj": { dzire: 8799, ertiga: 10999, innova: 13999 },
+      "Delhi Airport|Palampur": { dzire: 8699, ertiga: 10899, innova: 13899 },
+      "Delhi Airport|Dalhousie": { dzire: 9499, ertiga: 11999, innova: 15299 },
+
+      "Dharamshala|McLeodganj": { dzire: 900, ertiga: 1250, innova: 1650 },
+      "Dharamshala|Palampur": { dzire: 1499, ertiga: 1999, innova: 2599 },
+      "Dharamshala|Dalhousie": { dzire: 3699, ertiga: 4699, innova: 5999 },
+      "McLeodganj|Palampur": { dzire: 1799, ertiga: 2299, innova: 2999 },
+      "McLeodganj|Dalhousie": { dzire: 3899, ertiga: 4899, innova: 6299 },
+      "Palampur|Dalhousie": { dzire: 4199, ertiga: 5299, innova: 6799 }
+    };
+
+    const TOUR_BASE_FARES = {
+      "Dharamshala & McLeodganj": { dzire: 3200, ertiga: 4200, innova: 5500 },
+      "Dalhousie & Khajjiar": { dzire: 3400, ertiga: 4400, innova: 5800 },
+      "Dharamshala + Dalhousie Complete": { dzire: 3600, ertiga: 4700, innova: 6200 },
+      "Kangra Valley & Temples": { dzire: 3100, ertiga: 4100, innova: 5400 }
+    };
+
     let currentTripType = "One-Way";
 
     const tripOptions = document.querySelectorAll(".trip-option");
@@ -947,13 +1015,23 @@
     const customDrop = document.getElementById("customDrop");
     const packageDays = document.getElementById("packageDays");
 
-    const tripSummaryTitle = document.getElementById("tripSummaryTitle");
-    const tripSummarySub = document.getElementById("tripSummarySub");
+    const fareRouteLabel = document.getElementById("fareRouteLabel");
+    const selectedFareText = document.getElementById("selectedFareText");
+    const fareIncludesText = document.getElementById("fareIncludesText");
 
     const dateInput = document.getElementById("date");
     const todayStr = new Date().toISOString().split("T")[0];
     dateInput.value = todayStr;
     dateInput.min = todayStr;
+
+    function formatINR(num) {
+      return "₹" + Number(num).toLocaleString("en-IN");
+    }
+
+    function getOneWayFareObj(from, to) {
+      if (!from || !to || from === to) return null;
+      return SPECIAL_FARES[`${from}|${to}`] || SPECIAL_FARES[`${to}|${from}`] || null;
+    }
 
     function updateCustomFields() {
       const showCustomPickup = pickupSelect.value === "CUSTOM";
@@ -966,27 +1044,72 @@
       customBox.classList.toggle("show", showCustomPickup || showCustomDrop);
     }
 
-    function updateSummaryPreview() {
-      const pickup = pickupSelect.value === "CUSTOM"
+    function updateFarePreview() {
+      const car = carSelect.value;
+      const isCustomPickup = pickupSelect.value === "CUSTOM";
+      const pickup = isCustomPickup
         ? (customPickup.value.trim() || "Custom Pickup")
-        : (pickupSelect.value || "Pickup");
+        : pickupSelect.value;
 
       if (currentTripType === "Tour Package") {
-        const circuit = tourCircuitSelect.value === "CUSTOM_TOUR"
+        const isCustomTour = tourCircuitSelect.value === "CUSTOM_TOUR";
+        const circuit = isCustomTour
           ? (customDrop.value.trim() || "Custom Tour")
-          : (tourCircuitSelect.value || "Tour Circuit");
-        const daysText = packageDays.options[packageDays.selectedIndex].text;
-        tripSummaryTitle.textContent = `${currentTripType}: ${pickup} → ${circuit}`;
-        tripSummarySub.textContent = `Duration: ${daysText} • Instant quote & confirmation on WhatsApp.`;
+          : tourCircuitSelect.value;
+        const days = parseInt(packageDays.value || "3", 10);
+
+        if (!pickupSelect.value || !tourCircuitSelect.value) {
+          fareRouteLabel.textContent = "Select pickup and tour circuit";
+          selectedFareText.textContent = "—";
+          fareIncludesText.textContent = "Choose pickup, circuit, days, and vehicle above.";
+          return;
+        }
+
+        fareRouteLabel.textContent = `${pickup} → ${circuit} (${days} Days)`;
+        const perDay = TOUR_BASE_FARES[circuit];
+        if (perDay && perDay[car]) {
+          selectedFareText.textContent = formatINR(perDay[car] * days) + " (Approx.)";
+          fareIncludesText.textContent = `Estimated ${days}-day cab fare (${formatINR(perDay[car])}/day).`;
+        } else {
+          selectedFareText.textContent = "Custom Quote on WhatsApp";
+          fareIncludesText.textContent = "Exact package fare shared on WhatsApp for custom itinerary.";
+        }
         return;
       }
 
-      const drop = dropSelect.value === "CUSTOM"
+      const isCustomDrop = dropSelect.value === "CUSTOM";
+      const drop = isCustomDrop
         ? (customDrop.value.trim() || "Custom Drop")
-        : (dropSelect.value || "Drop");
+        : dropSelect.value;
 
-      tripSummaryTitle.textContent = `${currentTripType}: ${pickup} → ${drop}`;
-      tripSummarySub.textContent = "Submit your details to check cab availability & fare on WhatsApp.";
+      if (!pickupSelect.value || !dropSelect.value) {
+        fareRouteLabel.textContent = "Select pickup and drop to check fare";
+        selectedFareText.textContent = "—";
+        fareIncludesText.textContent = "Choose route and vehicle above.";
+        return;
+      }
+
+      if (!isCustomPickup && !isCustomDrop && pickup === drop) {
+        fareRouteLabel.textContent = `${pickup} → ${drop}`;
+        selectedFareText.textContent = "Select different Drop";
+        fareIncludesText.textContent = "Pickup and drop location cannot be the same.";
+        return;
+      }
+
+      fareRouteLabel.textContent = `${pickup} → ${drop} (${currentTripType})`;
+      const fareObj = (!isCustomPickup && !isCustomDrop) ? getOneWayFareObj(pickup, drop) : null;
+
+      if (fareObj && fareObj[car] && currentTripType === "One-Way") {
+        selectedFareText.textContent = formatINR(fareObj[car]);
+        fareIncludesText.textContent = "One-way cab fare • Driver allowance included.";
+      } else if (fareObj && fareObj[car] && currentTripType === "Round Trip") {
+        const roundFare = Math.round(fareObj[car] * 1.85);
+        selectedFareText.textContent = formatINR(roundFare) + " (Approx.)";
+        fareIncludesText.textContent = "Estimated round-trip cab fare • Driver allowance included.";
+      } else {
+        selectedFareText.textContent = "Custom Quote on WhatsApp";
+        fareIncludesText.textContent = "Exact fare shared on WhatsApp for custom location.";
+      }
     }
 
     function setTripType(type) {
@@ -1003,7 +1126,7 @@
       packageDaysGroup.style.display = isTour ? "flex" : "none";
 
       updateCustomFields();
-      updateSummaryPreview();
+      updateFarePreview();
     }
 
     tripOptions.forEach(btn => {
@@ -1013,13 +1136,13 @@
     [pickupSelect, dropSelect, tourCircuitSelect].forEach(sel => {
       sel.addEventListener("change", () => {
         updateCustomFields();
-        updateSummaryPreview();
+        updateFarePreview();
       });
     });
 
     [carSelect, customPickup, customDrop, packageDays].forEach(el => {
-      el.addEventListener("input", updateSummaryPreview);
-      el.addEventListener("change", updateSummaryPreview);
+      el.addEventListener("input", updateFarePreview);
+      el.addEventListener("change", updateFarePreview);
     });
 
     document.querySelectorAll("[data-quick-from]").forEach(btn => {
@@ -1041,7 +1164,7 @@
         }
 
         updateCustomFields();
-        updateSummaryPreview();
+        updateFarePreview();
         document.getElementById("book-form").scrollIntoView({ behavior: "smooth" });
       });
     });
@@ -1055,6 +1178,7 @@
       const carText = carSelect.options[carSelect.selectedIndex].text;
       const date = document.getElementById("date").value;
       const time = document.getElementById("time").value;
+      const fareText = selectedFareText.textContent;
 
       let destinationLine = "";
       let extraLine = "";
@@ -1083,7 +1207,8 @@
         `${destinationLine}\n` +
         `*Vehicle:* ${carText}\n` +
         `*Pickup Date & Time:* ${date} at ${time}\n` +
-        `${extraLine}`;
+        `${extraLine}` +
+        `*Estimated Fare:* ${fareText}`;
 
       const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
       window.open(url, "_blank", "noopener");
