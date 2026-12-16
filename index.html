@@ -1159,10 +1159,30 @@
     const selectedFareText = document.getElementById("selectedFareText");
     const fareIncludesText = document.getElementById("fareIncludesText");
 
+    function getLocalDateStr(d = new Date()) {
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
     const dateInput = document.getElementById("date");
-    const todayStr = new Date().toISOString().split("T")[0];
+    const returnDateInput = document.getElementById("returnDate");
+    const todayStr = getLocalDateStr();
     dateInput.value = todayStr;
     dateInput.min = todayStr;
+    if (returnDateInput) {
+      returnDateInput.min = todayStr;
+    }
+
+    dateInput.addEventListener("change", () => {
+      if (returnDateInput) {
+        returnDateInput.min = dateInput.value || todayStr;
+        if (returnDateInput.value && dateInput.value && returnDateInput.value < dateInput.value) {
+          returnDateInput.value = dateInput.value;
+        }
+      }
+    });
 
     const SAME_LOCATION_MSG = "Pickup location and drop location cannot be the same.";
 
@@ -1365,7 +1385,7 @@
       } else {
         const drop = dropSelect.value === "CUSTOM" ? customDrop.value.trim() : dropSelect.value;
         destinationLine = `*Drop:* ${drop}`;
-        const retDate = document.getElementById("returnDate").value;
+        const retDate = returnDateInput ? returnDateInput.value : "";
         if (currentTripType === "Round Trip" && retDate) {
           extraLine = `*Return Date:* ${retDate}\n`;
         }
