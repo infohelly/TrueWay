@@ -774,118 +774,122 @@
         </div>
 
         <form id="bookingForm" class="form-grid">
-          <div class="input-group">
-            <label for="customerName">Your Name</label>
-            <input type="text" id="customerName" placeholder="Full name" required />
-          </div>
+  <div class="input-group">
+    <label for="customerName">Your Name</label>
+    <input type="text" id="customerName" placeholder="Full name" required />
+  </div>
 
-          <div class="input-group">
-            <label for="phone">Mobile Number</label>
-            <input type="tel" id="phone" placeholder="10-digit number" pattern="[0-9]{10}" required />
-          </div>
+  <div class="input-group">
+    <label for="phone">Mobile Number</label>
+    <input type="tel" id="phone" placeholder="10-digit number" pattern="[0-9]{10}" required />
+  </div>
 
-          <div class="input-group">
-            <label for="pickupSelect">Pickup Location</label>
-            <select id="pickupSelect" required>
-              <option value="" selected disabled>Select Pickup</option>
-              <option value="Pathankot">Pathankot</option>
-              <option value="Dalhousie">Dalhousie</option>
-              <option value="Dharamshala">Dharamshala</option>
-              <option value="McLeodganj">McLeodganj</option>
-              <option value="Palampur">Palampur</option>
-              <option value="Chandigarh Airport">Chandigarh Airport</option>
-              <option value="Kharar / Mohali">Kharar / Mohali</option>
-              <option value="Delhi Airport">Delhi Airport</option>
-              <option value="Amritsar">Amritsar</option>
-              <option value="CUSTOM">Custom Pickup</option>
-            </select>
-          </div>
+  <div class="input-group">
+    <label for="pickupSelect">Pickup Location</label>
+    <select id="pickupSelect" required>
+      <option value="" selected disabled>Select Pickup</option>
+      <option value="Pathankot">Pathankot</option>
+      <option value="Dalhousie">Dalhousie</option>
+      <option value="Dharamshala">Dharamshala</option>
+      <option value="McLeodganj">McLeodganj</option>
+      <option value="Palampur">Palampur</option>
+      <option value="Chandigarh Airport">Chandigarh Airport</option>
+      <option value="Kharar / Mohali">Kharar / Mohali</option>
+      <option value="Delhi Airport">Delhi Airport</option>
+      <option value="Amritsar">Amritsar</option>
+      <option value="CUSTOM">Custom Pickup</option>
+    </select>
+  </div>
 
-          <div class="input-group" id="dropGroup">
-            <label for="dropSelect">Drop Location</label>
-            <select id="dropSelect" required>
-              <option value="" selected disabled>Select Drop</option>
-              <option value="Dalhousie">Dalhousie</option>
-              <option value="Dharamshala">Dharamshala</option>
-              <option value="McLeodganj">McLeodganj</option>
-              <option value="Palampur">Palampur</option>
-              <option value="Pathankot">Pathankot</option>
-              <option value="Chandigarh Airport">Chandigarh Airport</option>
-              <option value="Kharar / Mohali">Kharar / Mohali</option>
-              <option value="Delhi Airport">Delhi Airport</option>
-              <option value="Amritsar">Amritsar</option>
-              <option value="CUSTOM">Custom Drop</option>
-            </select>
-          </div>
+  <div class="input-group" id="dropGroup">
+    <label for="dropSelect">Drop Location</label>
+    <select id="dropSelect" required>
+      <option value="" selected disabled>Select Drop</option>
+      <option value="Dalhousie">Dalhousie</option>
+      <option value="Dharamshala">Dharamshala</option>
+      <option value="McLeodganj">McLeodganj</option>
+      <option value="Palampur">Palampur</option>
+      <option value="Pathankot">Pathankot</option>
+      <option value="Chandigarh Airport">Chandigarh Airport</option>
+      <option value="Kharar / Mohali">Kharar / Mohali</option>
+      <option value="Delhi Airport">Delhi Airport</option>
+      <option value="Amritsar">Amritsar</option>
+      <option value="CUSTOM">Custom Drop</option>
+    </select>
+  </div>
 
-          <div class="input-group" id="tourCircuitGroup" style="display: none;">
-            <label for="tourCircuitSelect">Tour Circuit</label>
-            <select id="tourCircuitSelect">
-              <option value="" selected disabled>Select Circuit</option>
-              <option value="Dharamshala & McLeodganj">Dharamshala &amp; McLeodganj</option>
-              <option value="Dalhousie & Khajjiar">Dalhousie &amp; Khajjiar</option>
-              <option value="Dharamshala + Dalhousie Complete">Dharamshala + Dalhousie</option>
-              <option value="Kangra Valley & Temples">Kangra Valley &amp; Temples</option>
-              <option value="CUSTOM_TOUR">Custom Tour Plan</option>
-            </select>
-          </div>
+  <div class="input-group" id="tourCircuitGroup" style="display: none;">
+    <label for="tourCircuitSelect">Tour Circuit</label>
+    <select id="tourCircuitSelect">
+      <option value="" selected disabled>Select Circuit</option>
+      <option value="Dharamshala & McLeodganj">Dharamshala &amp; McLeodganj</option>
+      <option value="Dalhousie & Khajjiar">Dalhousie &amp; Khajjiar</option>
+      <option value="Dharamshala + Dalhousie Complete">Dharamshala + Dalhousie</option>
+      <option value="Kangra Valley & Temples">Kangra Valley &amp; Temples</option>
+      <option value="CUSTOM_TOUR">Custom Tour Plan</option>
+    </select>
+  </div>
 
-          <div class="custom-panel" id="customBox">
-            <div class="input-group" id="customPickupWrap">
-              <label for="customPickup">Custom Pickup</label>
-              <input type="text" id="customPickup" placeholder="City / hotel / address" />
-            </div>
-            <div class="input-group" id="customDropWrap">
-              <label for="customDrop">Custom Drop / Plan</label>
-              <input type="text" id="customDrop" placeholder="Drop location or stops" />
-            </div>
-          </div>
+  <div class="custom-panel" id="customBox">
+    <div class="input-group" id="customPickupWrap">
+      <label for="customPickup">Custom Pickup</label>
+      <input type="text" id="customPickup" placeholder="City / hotel / address" />
+    </div>
+    <div class="input-group" id="customDropWrap">
+      <label for="customDrop">Custom Drop / Plan</label>
+      <input type="text" id="customDrop" placeholder="Drop location or stops" />
+    </div>
+  </div>
 
-          <div class="input-group">
-            <label for="carSelect">Vehicle</label>
-            <select id="carSelect" required>
-              <option value="dzire">Sedan (Dzire / Etios)</option>
-              <option value="ertiga">SUV (Maruti Ertiga)</option>
-              <option value="innova">Premium SUV (Innova / Crysta)</option>
-            </select>
-          </div>
+  <p id="locationError" role="alert" style="display: none; grid-column: span 2; color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; padding: 0.55rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; margin: 0;">
+    Pickup location and drop location cannot be the same.
+  </p>
 
-          <div class="input-group">
-            <label for="date">Pickup Date</label>
-            <input type="date" id="date" required />
-          </div>
+  <div class="input-group">
+    <label for="carSelect">Vehicle</label>
+    <select id="carSelect" required>
+      <option value="dzire">Sedan (Dzire / Etios)</option>
+      <option value="ertiga">SUV (Maruti Ertiga)</option>
+      <option value="innova">Premium SUV (Innova / Crysta)</option>
+    </select>
+  </div>
 
-          <div class="input-group span-2">
-            <label for="time">Pickup Time</label>
-            <input type="time" id="time" value="08:00" required />
-          </div>
+  <div class="input-group">
+    <label for="date">Pickup Date</label>
+    <input type="date" id="date" required />
+  </div>
 
-          <div class="extra-panel" id="extraTripRow">
-            <div class="input-group">
-              <label for="returnDate">Return Date</label>
-              <input type="date" id="returnDate" />
-            </div>
-            <div class="input-group" id="packageDaysGroup">
-              <label for="packageDays">Duration</label>
-              <select id="packageDays">
-                <option value="2">2 Days / 1 Night</option>
-                <option value="3" selected>3 Days / 2 Nights</option>
-                <option value="4">4 Days / 3 Nights</option>
-                <option value="5">5 Days / 4 Nights</option>
-                <option value="6">6 Days / 5 Nights</option>
-              </select>
-            </div>
-          </div>
+  <div class="input-group span-2">
+    <label for="time">Pickup Time</label>
+    <input type="time" id="time" value="08:00" required />
+  </div>
 
-          <div class="fare-box">
-            <div class="fare-route" id="fareRouteLabel">Select pickup and drop to see fare</div>
-            <div class="fare-price" id="selectedFareText">—</div>
-            <div class="fare-meta" id="fareIncludesText">Choose route and vehicle above.</div>
-            <div class="fare-disclaimer">*Toll tax, parking, and state/green tax extra as per actuals.</div>
-          </div>
+  <div class="extra-panel" id="extraTripRow">
+    <div class="input-group">
+      <label for="returnDate">Return Date</label>
+      <input type="date" id="returnDate" />
+    </div>
+    <div class="input-group" id="packageDaysGroup">
+      <label for="packageDays">Duration</label>
+      <select id="packageDays">
+        <option value="2">2 Days / 1 Night</option>
+        <option value="3" selected>3 Days / 2 Nights</option>
+        <option value="4">4 Days / 3 Nights</option>
+        <option value="5">5 Days / 4 Nights</option>
+        <option value="6">6 Days / 5 Nights</option>
+      </select>
+    </div>
+  </div>
 
-          <button type="submit" class="wa-submit">Book Now on WhatsApp</button>
-        </form>
+  <div class="fare-box">
+    <div class="fare-route" id="fareRouteLabel">Select pickup and drop to see fare</div>
+    <div class="fare-price" id="selectedFareText">—</div>
+    <div class="fare-meta" id="fareIncludesText">Choose route and vehicle above.</div>
+    <div class="fare-disclaimer">*Toll tax, parking, and state/green tax extra as per actuals.</div>
+  </div>
+
+  <button type="submit" class="wa-submit">Book Now on WhatsApp</button>
+</form>
       </div>
     </div>
   </section>
