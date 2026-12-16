@@ -14,9 +14,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=800&q=75" />
-  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=75" />
-  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=75" />
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&amp;fit=crop&w=800&q=75" />
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&amp;fit=crop&w=800&q=75" />
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&amp;fit=crop&w=800&q=75" />
 
   <style>
     :root {
@@ -857,7 +857,7 @@
 
       <div class="quick-pills">
         <button type="button" class="pill-btn" data-quick-from="Chandigarh Airport" data-quick-to="Dharamshala" data-quick-type="One-Way">Chandigarh → Dharamshala</button>
-        <button type="button" class="pill-btn" data-quick-from="Pathankot" data-quick-to="Dharamshala" data-quick-type="One-Way">Pathankot → Dharamshala</button>
+        <button type="button" class="pill-btn" data-quick-from="Pathankot" data-quick-to="Dharamshala" data-quick-type="One-Way">Pathankot → Dharamshala (₹2,899)</button>
         <button type="button" class="pill-btn" data-quick-from="Pathankot" data-quick-to="Dalhousie" data-quick-type="One-Way">Pathankot → Dalhousie (₹2,499)</button>
         <button type="button" class="pill-btn" data-quick-from="Chandigarh Airport" data-quick-to="Dharamshala + Dalhousie Complete" data-quick-type="Tour Package">Himachal Tour Package</button>
       </div>
@@ -1136,7 +1136,7 @@
           <span class="zero-api-legend-item"><span class="z-amber"></span> Highway &amp; Airport Hubs</span>
           <span class="zero-api-legend-item"><span class="z-teal"></span> Himachal Hill Stations</span>
         </div>
-        <span>Pathankot → Dalhousie starting at ₹2,499</span>
+        <span>Dalhousie from ₹2,499 • Dharamshala from ₹2,899</span>
       </div>
     </div>
   </section>
@@ -1161,22 +1161,22 @@
 
       <div class="deal-card">
         <div>
+          <span class="deal-badge">Hill Transfer</span>
+          <h3>Pathankot → Dharamshala</h3>
+          <p class="deal-meta">Valley &amp; Hill Route • Sedan (Dzire / Etios)</p>
+          <div class="deal-price">₹2,899 <span>/ one-way</span></div>
+        </div>
+        <button type="button" class="use-btn" data-quick-from="Pathankot" data-quick-to="Dharamshala" data-quick-type="One-Way">Select This Route</button>
+      </div>
+
+      <div class="deal-card">
+        <div>
           <span class="deal-badge">Airport Transfer</span>
           <h3>Chandigarh Airport → Dharamshala</h3>
           <p class="deal-meta">One-Way Outstation • Clean AC Cab</p>
           <div class="deal-price">₹4,600 <span>/ one-way</span></div>
         </div>
         <button type="button" class="use-btn" data-quick-from="Chandigarh Airport" data-quick-to="Dharamshala" data-quick-type="One-Way">Select This Route</button>
-      </div>
-
-      <div class="deal-card">
-        <div>
-          <span class="deal-badge">Hill Transfer</span>
-          <h3>Pathankot → Dharamshala</h3>
-          <p class="deal-meta">Direct Pickup • Experienced Hill Driver</p>
-          <div class="deal-price">₹2,499 <span>/ one-way</span></div>
-        </div>
-        <button type="button" class="use-btn" data-quick-from="Pathankot" data-quick-to="Dharamshala" data-quick-type="One-Way">Select This Route</button>
       </div>
     </div>
   </section>
@@ -1305,8 +1305,8 @@
     const ONE_WAY_FARES = {
       "Pathankot|Dalhousie": { dzire: 2499, ertiga: 3299, innova: 4299 },
       "Dalhousie|Pathankot": { dzire: 2499, ertiga: 3299, innova: 4299 },
-      "Pathankot|Dharamshala": { dzire: 2499, ertiga: 3299, innova: 4299 },
-      "Dharamshala|Pathankot": { dzire: 2499, ertiga: 3299, innova: 4299 },
+      "Pathankot|Dharamshala": { dzire: 2899, ertiga: 3799, innova: 4899 },
+      "Dharamshala|Pathankot": { dzire: 2899, ertiga: 3799, innova: 4899 },
       "Chandigarh Airport|Dharamshala": { dzire: 4600, ertiga: 5800, innova: 7400 },
       "Dharamshala|Chandigarh Airport": { dzire: 4600, ertiga: 5800, innova: 7400 },
       "Chandigarh Airport|Kharar / Mohali": { dzire: 950, ertiga: 1350, innova: 1800 },
