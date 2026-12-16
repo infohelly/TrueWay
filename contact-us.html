@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Himexo Cab &amp; Outstation Service</title>
+  <meta name="description" content="Get in touch with Himexo for 24/7 outstation cab bookings, tour packages, and support across Himachal, Chandigarh, Mohali, Pathankot, Amritsar, and Delhi NCR." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --ink-soft: #475569;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --navy: #0b1324;
+      --gold: #f59e0b;
+      --gold-dark: #d97706;
+      --gold-tint: #fffbeb;
+      --gold-line: #fde68a;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 9px;
+      --shadow-card: 0 6px 24px rgba(15, 23, 42, 0.05);
+      --shadow-hero: 0 24px 55px rgba(2, 6, 23, 0.35);
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: 76px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 5%;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: #060b16;
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      padding: 0.48rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 1.1rem;
+    }
+
+    .topbar a {
+      color: #fcd34d;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .topbar a:hover {
+      text-decoration: underline;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(11, 19, 36, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-inner {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .logo {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+    }
+
+    .nav-menu a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.active {
+      color: #ffffff;
+    }
+
+    .nav-call {
+      background: var(--gold);
+      color: var(--ink) !important;
+      padding: 0.56rem 1.15rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem !important;
+      font-weight: 700 !important;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .nav-call:hover {
+      background: var(--gold-dark);
+    }
+
+    /* Page Banner */
+    .page-hero {
+      background:
+        radial-gradient(circle at 82% 18%, rgba(245, 158, 11, 0.2), transparent 44%),
+        linear-gradient(155deg, var(--navy) 0%, #13203a 100%);
+      color: #ffffff;
+      padding: 3rem 0 3.4rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.65rem);
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+    }
+
+    .page-hero h1 span {
+      color: var(--gold);
+    }
+
+    .page-hero p {
+      color: #cbd5e1;
+      font-size: 1rem;
+      max-width: 620px;
+    }
+
+    /* Main Content Layout */
+    .section {
+      padding: 3.4rem 0;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .contact-layout > * {
+      min-width: 0;
+    }
+
+    /* Left Info Stack */
+    .info-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .info-card h2 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.35rem;
+    }
+
+    .info-card p {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      margin-bottom: 0.85rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0.6rem 1.05rem;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--wa);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--wa-dark);
+    }
+
+    .btn-secondary {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-secondary:hover {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    .hub-list {
+      list-style: none;
+      font-size: 0.89rem;
+      color: var(--ink-soft);
+    }
+
+    .hub-list li {
+      padding: 0.48rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hub-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    /* Right Form Card */
+    .form-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 1.85rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .form-card h2 {
+      font-size: 1.4rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.25rem;
+    }
+
+    .form-sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 1.3rem;
+    }
+
+    .contact-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-bottom: 0.3rem;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      max-width: 100%;
+      padding: 0.68rem 0.78rem;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      color: var(--ink);
+      background: #ffffff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input,
+    select {
+      min-height: 44px;
+    }
+
+    textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--gold-dark);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+    }
+
+    .note-box {
+      grid-column: 1 / -1;
+      background: var(--gold-tint);
+      border: 1px solid var(--gold-line);
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.8rem;
+      color: #78350f;
+    }
+
+    .status-msg {
+      display: none;
+      grid-column: 1 / -1;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      padding: 0.7rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .submit-btn {
+      grid-column: 1 / -1;
+      width: 100%;
+      min-height: 48px;
+      background: var(--wa);
+      color: #ffffff;
+      border: none;
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .submit-btn:hover {
+      background: var(--wa-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--navy);
+      color: #94a3b8;
+      padding: 2.3rem 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .footer-grid strong {
+      color: #ffffff;
+      font-size: 1.08rem;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .footer-links {
+      text-align: right;
+    }
+
+    .footer-links a {
+      color: #fcd34d;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Floating WhatsApp */
+    .wabx {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+
+    .wabx a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 55px;
+      height: 55px;
+      background: #25D366;
+      border-radius: 50%;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s ease;
+    }
+
+    .wabx a:hover {
+      transform: scale(1.08);
+    }
+
+    .wabx svg {
+      width: 28px;
+      height: 28px;
+      fill: #ffffff;
+    }
+
+    /* Mobile Action Bar */
+    .mobile-actions {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--line);
+      padding: 0.55rem;
+      gap: 0.55rem;
+      z-index: 999;
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    .mobile-actions a {
+      flex: 1;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .mob-call {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .mob-wa {
+      background: var(--wa);
+      color: #ffffff;
+    }
+
+    /* Tablet & Smaller Desktop */
+    @media (max-width: 960px) {
+      .contact-layout,
+      .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+      }
+
+      .footer-links {
+        text-align: left;
+      }
+
+      .nav-menu a:not(.nav-call) {
+        display: none;
+      }
+    }
+
+    /* Mobile Screens */
+    @media (max-width: 600px) {
+      body {
+        padding-bottom: 84px;
+      }
+
+      .topbar {
+        font-size: 0.74rem;
+      }
+
+      .nav-inner {
+        height: 62px;
+      }
+
+      .logo {
+        font-size: 1.3rem;
+      }
+
+      .page-hero {
+        padding: 2.2rem 0 2.5rem;
+      }
+
+      .section {
+        padding: 2.3rem 0;
+      }
+
+      .info-card,
+      .form-card {
+        padding: 1.2rem;
+        border-radius: var(--radius-md);
+      }
+
+      .contact-form {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.75rem;
+      }
+
+      .field.full,
+      .note-box,
+      .status-msg,
+      .submit-btn {
+        grid-column: 1 / -1;
+      }
+
+      .btn-row {
+        flex-direction: column;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+      }
+
+      .wabx {
+        bottom: 78px;
+        right: 16px;
+      }
+
+      .wabx a {
+        width: 50px;
+        height: 50px;
+      }
+
+      .wabx svg {
+        width: 25px;
+        height: 25px;
+      }
+
+      .mobile-actions {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>24/7 Support: Himachal • Chandigarh • Mohali • Pathankot • Amritsar • Delhi NCR</span>
+      <div class="topbar-actions">
+        <a href="tel:+917650907276">Call Support</a>
+        <a href="https://wa.me/919592910864" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><span class="logo-dot"></span>Himexo</a>
+      <nav class="nav-menu">
+        <a href="index.html#routes">Routes</a>
+        <a href="index.html#vehicles">Vehicles</a>
+        <a href="contact.html" class="active">Contact</a>
+        <a href="tel:+917650907276" class="nav-call">Call Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="hero-badge">24/7 Dispatch &amp; Customer Care</div>
+      <h1>Contact <span>Himexo</span></h1>
+      <p>Need a custom cab quote, tour itinerary, schedule change, or booking help? Call, message on WhatsApp, or send your inquiry below.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-layout">
+
+      <div class="info-stack">
+        <div class="info-card">
+          <h2>Direct Support &amp; Booking</h2>
+          <p>Fastest response for immediate pickups, airport transfers, and tour availability.</p>
+          <div class="btn-row">
+            <a href="https://wa.me/919592910864" target="_blank" rel="noopener" class="btn-primary">Chat on WhatsApp</a>
+            <a href="tel:+917650907276" class="btn-secondary">Call +91 76509 07276</a>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h2>Primary Coverage Hubs</h2>
+          <ul class="hub-list">
+            <li><strong>Himachal Pradesh:</strong> Dharamshala, McLeodganj, Palampur, Dalhousie &amp; Khajjiar</li>
+            <li><strong>Punjab &amp; Tricity:</strong> Pathankot, Chandigarh Airport, Kharar / Mohali &amp; Amritsar</li>
+            <li><strong>Delhi NCR:</strong> Delhi Airport pickups, drops &amp; outstation trips</li>
+            <li><strong>Availability:</strong> Open 24 hours, 7 days a week</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h2>Send an Inquiry</h2>
+        <p class="form-sub">Fill your details and send directly to our WhatsApp desk</p>
+
+        <form id="contactForm" class="contact-form">
+          <div class="field">
+            <label for="cName">Your Name</label>
+            <input type="text" id="cName" placeholder="Full name" required />
+          </div>
+
+          <div class="field">
+            <label for="cPhone">Mobile Number</label>
+            <input type="tel" id="cPhone" placeholder="10-digit number" pattern="[0-9]{10}" inputmode="numeric" required />
+          </div>
+
+          <div class="field">
+            <label for="cTopic">Inquiry Type</label>
+            <select id="cTopic" required>
+              <option value="Cab Booking / Fare Inquiry" selected>Cab Booking / Fare Inquiry</option>
+              <option value="Himachal Tour Package">Himachal Tour Package</option>
+              <option value="Airport / Station Pickup">Airport / Station Pickup</option>
+              <option value="Booking Update / Support">Booking Update / Support</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="cCity">City / Route (Optional)</label>
+            <input type="text" id="cCity" placeholder="e.g., Pathankot to Dalhousie" />
+          </div>
+
+          <div class="field full">
+            <label for="cMessage">Message</label>
+            <textarea id="cMessage" placeholder="Share travel date, passengers, vehicle preference, or your question..." required></textarea>
+          </div>
+
+          <div class="note-box">
+            Clicking <strong>Send on WhatsApp</strong> opens WhatsApp with your inquiry pre-filled so you can confirm details quickly.
+          </div>
+
+          <div id="cStatus" class="status-msg" role="status">
+            Opening WhatsApp with your inquiry message...
+          </div>
+
+          <button type="submit" class="submit-btn">Send on WhatsApp</button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Himexo</strong>
+        <span>Himachal Pradesh, Chandigarh, Mohali, Pathankot, Amritsar &amp; Delhi NCR Taxi Service</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        &nbsp;•&nbsp;
+        <a href="tel:+917650907276">Call Support</a>
+        &nbsp;•&nbsp;
+        <a href="https://wa.me/919592910864" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="wabx">
+    <a href="https://wa.me/919592910864" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 2.667C8.636 2.667 2.667 8.636 2.667 16c0 2.354.614 4.652 1.78 6.678L2.56 29.44l6.942-1.82A13.266 13.266 0 0 0 16 29.333C23.364 29.333 29.333 23.364 29.333 16S23.364 2.667 16 2.667zm0 24.222a10.82 10.82 0 0 1-5.515-1.508l-.396-.235-4.12 1.08 1.1-4.016-.258-.412A10.835 10.835 0 0 1 5.111 16c0-6.004 4.885-10.889 10.889-10.889S26.889 9.996 26.889 16 22.004 26.889 16 26.889zm5.97-8.155c-.327-.164-1.936-.955-2.236-1.064-.3-.11-.518-.164-.736.164-.218.327-.845 1.064-1.036 1.282-.191.218-.382.246-.71.082-.327-.164-1.382-.51-2.632-1.625-.973-.868-1.63-1.94-1.82-2.268-.191-.327-.02-.504.143-.667.147-.147.327-.382.49-.573.164-.191.218-.327.327-.545.11-.218.055-.41-.027-.573-.082-.164-.736-1.774-1.01-2.428-.266-.637-.536-.55-.736-.56l-.627-.011c-.218 0-.573.082-.873.41-.3.327-1.145 1.119-1.145 2.728s1.173 3.164 1.336 3.382c.164.218 2.309 3.525 5.593 4.944.782.338 1.392.54 1.868.691.785.25 1.5.215 2.065.13.63-.094 1.936-.791 2.209-1.555.273-.764.273-1.418.191-1.555-.082-.136-.3-.218-.627-.382z"/>
+      </svg>
+    </a>
+  </div>
+
+  <div class="mobile-actions">
+    <a href="tel:+917650907276" class="mob-call">Call Now</a>
+    <a href="https://wa.me/919592910864" target="_blank" rel="noopener" class="mob-wa">WhatsApp</a>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "919592910864";
+    const contactForm = document.getElementById("contactForm");
+    const cStatus = document.getElementById("cStatus");
+
+    contactForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("cName").value.trim();
+      const phone = document.getElementById("cPhone").value.trim();
+      const topic = document.getElementById("cTopic").value;
+      const city = document.getElementById("cCity").value.trim();
+      const messageText = document.getElementById("cMessage").value.trim();
+
+      const msg =
+        `Hello *Himexo*, I have an inquiry:\n\n` +
+        `*Name:* ${name}\n` +
+        `*Phone:* ${phone}\n` +
+        `*Topic:* ${topic}\n` +
+        (city ? `*City / Route:* ${city}\n` : "") +
+        `*Message:* ${messageText}`;
+
+      cStatus.style.display = "block";
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
