@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Himexo | Himachal &amp; Outstation Taxi Service</title>
-  <meta name="description" content="Direct cab service for Chandigarh Airport, Kharar/Mohali, Delhi Airport, Amritsar, Pathankot, Dharamshala, McLeodganj, Palampur, and Dalhousie." />
+  <meta name="description" content="24/7 cab service for Chandigarh Airport, Kharar/Mohali, Delhi Airport, Amritsar, Pathankot, Dharamshala, McLeodganj, Palampur, and Dalhousie." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,7 +12,7 @@
 
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #f5f7fa;
       --card: #ffffff;
       --ink: #0f172a;
       --ink-soft: #475569;
@@ -57,9 +57,41 @@
       padding: 0 5%;
     }
 
+    /* Top Bar */
+    .topbar {
+      background: #060b16;
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      padding: 0.48rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 1.1rem;
+    }
+
+    .topbar a {
+      color: #fcd34d;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .topbar a:hover {
+      text-decoration: underline;
+    }
+
     /* Navbar */
     .navbar {
-      background: rgba(11, 19, 36, 0.95);
+      background: rgba(11, 19, 36, 0.96);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       position: sticky;
@@ -130,7 +162,7 @@
         radial-gradient(circle at 82% 18%, rgba(245, 158, 11, 0.2), transparent 44%),
         linear-gradient(155deg, var(--navy) 0%, #13203a 100%);
       color: #ffffff;
-      padding: 3.6rem 0 4.2rem;
+      padding: 3.5rem 0 4.1rem;
     }
 
     .hero-grid {
@@ -151,14 +183,14 @@
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
-      margin-bottom: 1.1rem;
+      margin-bottom: 1.05rem;
     }
 
     .hero h1 {
-      font-size: 2.65rem;
-      line-height: 1.12;
+      font-size: 2.55rem;
+      line-height: 1.13;
       letter-spacing: -0.03em;
-      margin-bottom: 1rem;
+      margin-bottom: 0.95rem;
       font-weight: 800;
     }
 
@@ -168,23 +200,48 @@
 
     .hero-sub {
       color: #cbd5e1;
-      font-size: 1.02rem;
+      font-size: 1rem;
       max-width: 540px;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .trust-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 0.7rem 0.8rem;
+    }
+
+    .trust-item strong {
+      display: block;
+      font-size: 0.92rem;
+      color: #ffffff;
+    }
+
+    .trust-item span {
+      font-size: 0.76rem;
+      color: #cbd5e1;
     }
 
     .quick-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 0.55rem;
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.5rem;
     }
 
     .quick-btn {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.16);
       color: #f8fafc;
-      padding: 0.5rem 0.9rem;
+      padding: 0.48rem 0.85rem;
       border-radius: var(--radius-sm);
       font-size: 0.8rem;
       font-weight: 600;
@@ -200,7 +257,7 @@
 
     .hero-banner-img {
       width: 100%;
-      height: 230px;
+      height: 210px;
       object-fit: cover;
       border-radius: var(--radius-md);
       border: 1px solid rgba(255, 255, 255, 0.15);
@@ -365,7 +422,7 @@
 
     /* Page Sections */
     .section {
-      padding: 3.8rem 0;
+      padding: 3.75rem 0;
     }
 
     .section-alt {
@@ -375,7 +432,7 @@
     }
 
     .section-header {
-      max-width: 640px;
+      max-width: 660px;
       margin-bottom: 2.2rem;
     }
 
@@ -506,21 +563,26 @@
     .footer {
       background: var(--navy);
       color: #94a3b8;
-      padding: 2.4rem 0;
+      padding: 2.5rem 0;
       font-size: 0.9rem;
     }
 
-    .footer-row {
-      display: flex;
-      justify-content: space-between;
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 1.5rem;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
     }
 
-    .footer-row strong {
+    .footer-grid strong {
       color: #ffffff;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .footer-links {
+      text-align: right;
     }
 
     .footer-links a {
@@ -569,8 +631,11 @@
     }
 
     @media (max-width: 920px) {
-      .hero-grid {
+      .hero-grid, .footer-grid {
         grid-template-columns: 1fr;
+      }
+      .footer-links {
+        text-align: left;
       }
       .nav-menu a:not(.nav-call) {
         display: none;
@@ -583,6 +648,9 @@
       }
       .hero h1 {
         font-size: 1.92rem;
+      }
+      .trust-strip {
+        grid-template-columns: 1fr;
       }
       .booking-card {
         padding: 1.25rem;
@@ -601,6 +669,16 @@
 </head>
 <body>
 
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>24/7 Dispatch: Himachal Pradesh, Chandigarh, Mohali, Pathankot, Amritsar &amp; Delhi NCR</span>
+      <div class="topbar-actions">
+        <a href="tel:+917650907276">Call Support</a>
+        <a href="https://wa.me/919592910864" target="_blank" rel="noopener">WhatsApp Booking</a>
+      </div>
+    </div>
+  </div>
+
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#" class="logo"><span class="logo-dot"></span>Himexo</a>
@@ -618,8 +696,23 @@
     <div class="container hero-grid">
       <div>
         <div class="hero-badge">Himachal • Chandigarh • Mohali • Pathankot • Amritsar • Delhi</div>
-        <h1>Comfortable Outstation &amp; Hill Cabs With <span>Himexo</span></h1>
-        <p class="hero-sub">One-way drops, round trips, and Himachal tour cabs with clean vehicles and instant WhatsApp booking.</p>
+        <h1>Dependable Outstation &amp; Hill Cabs With <span>Himexo</span></h1>
+        <p class="hero-sub">Direct one-way drops, round trips, and Himachal tour cabs with clean cars, experienced hill drivers, and instant WhatsApp booking.</p>
+
+        <div class="trust-strip">
+          <div class="trust-item">
+            <strong>24/7 Service</strong>
+            <span>Airport &amp; rail pickups</span>
+          </div>
+          <div class="trust-item">
+            <strong>Hill Ready</strong>
+            <span>Mountain route drivers</span>
+          </div>
+          <div class="trust-item">
+            <strong>Direct Booking</strong>
+            <span>Instant WhatsApp quote</span>
+          </div>
+        </div>
 
         <div class="quick-bar">
           <button type="button" class="quick-btn" data-quick-from="Pathankot" data-quick-to="Dalhousie" data-quick-type="One-Way">Pathankot → Dalhousie</button>
@@ -632,7 +725,7 @@
 
       <div class="booking-card" id="book-form">
         <h2>Book Your Cab</h2>
-        <p class="booking-hint">Select pickup &amp; drop locations to see instant fare estimate</p>
+        <p class="booking-hint">Select pickup &amp; drop locations to check fare and book on WhatsApp</p>
 
         <div class="trip-switch" role="tablist" aria-label="Trip Type">
           <button type="button" class="trip-option active" data-trip="One-Way">One-Way</button>
@@ -711,9 +804,9 @@
           <div class="input-group">
             <label for="carSelect">Vehicle</label>
             <select id="carSelect" required>
-              <option value="dzire">Dzire / Etios</option>
-              <option value="ertiga">Ertiga</option>
-              <option value="innova">Innova / Innova Crysta</option>
+              <option value="dzire">Sedan (Dzire / Etios)</option>
+              <option value="ertiga">SUV (Maruti Ertiga)</option>
+              <option value="innova">Premium SUV (Innova / Crysta)</option>
             </select>
           </div>
 
@@ -855,7 +948,7 @@
       <div class="cards-3">
         <div class="surface-card">
           <div>
-            <h3>Dzire / Etios</h3>
+            <h3>Sedan (Dzire / Etios)</h3>
             <p class="card-desc">Sedan for city, airport &amp; hill drops</p>
             <ul class="detail-list">
               <li><strong>Passengers:</strong> Up to 4</li>
@@ -867,7 +960,7 @@
 
         <div class="surface-card">
           <div>
-            <h3>Maruti Ertiga</h3>
+            <h3>SUV (Maruti Ertiga)</h3>
             <p class="card-desc">6-seater SUV for families &amp; hill trips</p>
             <ul class="detail-list">
               <li><strong>Passengers:</strong> Up to 6</li>
@@ -879,7 +972,7 @@
 
         <div class="surface-card">
           <div>
-            <h3>Innova / Innova Crysta</h3>
+            <h3>Premium SUV (Innova / Crysta)</h3>
             <p class="card-desc">Spacious SUV for long mountain routes</p>
             <ul class="detail-list">
               <li><strong>Passengers:</strong> Up to 6–7</li>
@@ -926,9 +1019,10 @@
   </section>
 
   <footer class="footer">
-    <div class="container footer-row">
+    <div class="container footer-grid">
       <div>
-        <strong>Himexo</strong> — Outstation &amp; Himachal Taxi Service
+        <strong>Himexo</strong>
+        <span>Himachal Pradesh, Chandigarh, Mohali, Pathankot, Amritsar &amp; Delhi NCR Taxi Service</span>
       </div>
       <div class="footer-links">
         <a href="tel:+917650907276">Call Support</a>
